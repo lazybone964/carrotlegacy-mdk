@@ -1,0 +1,44 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "enigmaticlegacy"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ACI",
+    "FBH",
+    "ECG"
+  ],
+  "key": {
+    "A": {
+      "item": "enigmaticlegacy:avarice_scroll"
+    },
+    "B": {
+      "item": "minecraft:carrot"
+    },
+    "C": {
+      "item": "enigmaticlegacy:cosmic_heart"
+    },
+    "E": {
+      "item": "enigmaticlegacy:cursed_scroll"
+    },
+    "F": {
+      "item": "enigmaticlegacy:escape_scroll"
+    },
+    "G": {
+      "item": "enigmaticlegacy:fabulous_scroll"
+    },
+    "H": {
+      "item": "enigmaticlegacy:heaven_scroll"
+    },
+    "I": {
+      "item": "enigmaticlegacy:xp_scroll"
+    }
+  },
+  "result": {
+    "item": "carrotlegacy:scroll_carrot",
+    "count": 1
+  }
+}

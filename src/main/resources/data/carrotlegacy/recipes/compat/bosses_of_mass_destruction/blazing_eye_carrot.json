@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [{"type":"forge:mod_loaded","modid":"bosses_of_mass_destruction"}],
+  "pattern":["III","ICI","III"],
+  "key":{"C":{"item":"minecraft:carrot"},"I":{"item":"bosses_of_mass_destruction:blazing_eye"}},
+  "result":{"item":"carrotlegacy:blazing_eye_carrot","count":1}
+}

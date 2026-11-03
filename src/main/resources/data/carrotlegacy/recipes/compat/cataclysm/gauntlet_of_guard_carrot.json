@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "cataclysm"
+    }
+  ],
+  "pattern": [
+    "III",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "C": {"item": "minecraft:carrot"},
+    "I": {"item": "cataclysm:gauntlet_of_guard"}
+  },
+  "result": {
+    "item": "carrotlegacy:gauntlet_of_guard_carrot",
+    "count": 1
+  }
+}

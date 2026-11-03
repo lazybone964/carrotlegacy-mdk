@@ -1,0 +1,44 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "enigmaticlegacy"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ACH",
+    "DBG",
+    "ECF"
+  ],
+  "key": {
+    "A": {
+      "item": "enigmaticlegacy:golem_heart"
+    },
+    "B": {
+      "item": "minecraft:carrot"
+    },
+    "C": {
+      "item": "enigmaticlegacy:cosmic_heart"
+    },
+    "D": {
+      "item": "enigmaticlegacy:angel_blessing"
+    },
+    "E": {
+      "item": "enigmaticlegacy:ocean_stone"
+    },
+    "F": {
+      "item": "enigmaticlegacy:blazing_core"
+    },
+    "G": {
+      "item": "enigmaticlegacy:eye_of_nebula"
+    },
+    "H": {
+      "item": "enigmaticlegacy:void_pearl"
+    }
+  },
+  "result": {
+    "item": "carrotlegacy:artifact_stone_carrot",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "cataclysm"
+    }
+  ],
+  "pattern": [
+    "III",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "C": {"item": "minecraft:carrot"},
+    "I": {"item": "cataclysm:witherite_ingot"}
+  },
+  "result": {
+    "item": "carrotlegacy:witherite_ingot_carrot",
+    "count": 1
+  }
+}

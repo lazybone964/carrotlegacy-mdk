@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [{"type":"forge:mod_loaded","modid":"bosses_of_mass_destruction"}],
+  "pattern":["III","ICI","III"],
+  "key":{"C":{"item":"minecraft:carrot"},"I":{"item":"bosses_of_mass_destruction:obsidian_heart"}},
+  "result":{"item":"carrotlegacy:obsidian_heart_carrot","count":1}
+}

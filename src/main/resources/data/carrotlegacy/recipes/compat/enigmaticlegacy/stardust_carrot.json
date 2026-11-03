@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "enigmaticlegacy"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "enigmaticlegacy:astral_dust"
+    },
+    "B": {
+      "item": "minecraft:carrot"
+    }
+  },
+  "result": {
+    "item": "carrotlegacy:stardust_carrot",
+    "count": 1
+  }
+}

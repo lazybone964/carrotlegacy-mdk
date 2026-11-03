@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "celestial_core"
+    }
+  ],
+  "pattern": [
+    "XXX",
+    "XCX",
+    "XXX"
+  ],
+  "key": {
+    "C": {"item":"minecraft:carrot"},
+    "X": {"item":"celestial_core:death_essence"}
+  },
+  "result": {
+    "item": "carrotlegacy:death_essence_carrot",
+    "count": 1
+  }
+}

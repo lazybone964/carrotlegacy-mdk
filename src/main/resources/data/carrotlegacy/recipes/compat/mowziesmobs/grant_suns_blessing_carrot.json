@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [{"type":"forge:mod_loaded","modid":"mowziesmobs"}],
+  "pattern":["III","ICI","III"],
+  "key":{"C":{"item":"minecraft:carrot"},"I":{"item":"mowziesmobs:grant_suns_blessing"}},
+  "result":{"item":"carrotlegacy:grant_suns_blessing_carrot","count":1}
+}

@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "enigmaticlegacy"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "enigmaticlegacy:etherium_block"
+    },
+    "B": {
+      "item": "carrotlegacy:etherium_carrot"
+    }
+  },
+  "result": {
+    "item": "carrotlegacy:enchanted_etherium_carrot",
+    "count": 1
+  }
+}

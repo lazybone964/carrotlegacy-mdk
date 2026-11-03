@@ -1,0 +1,217 @@
+package com.lazybones.carrotlegacy.datagen.providers;
+
+import com.lazybones.carrotlegacy.CarrotLegacy;
+import net.minecraft.data.PackOutput;
+import net.minecraftforge.common.data.LanguageProvider;
+
+public class ModLanguageENProvider extends LanguageProvider {
+    public ModLanguageENProvider(PackOutput output) {
+        super(output, CarrotLegacy.MOD_ID, "en_us");
+    }
+
+    @Override
+    protected void addTranslations() {
+        add("itemGroup.carrotlegacy.carrot_legacy","Carrot Legacy");
+        //物品
+        add("item.carrotlegacy.coal_carrot","Coal Carrot");
+        add("item.carrotlegacy.enchanted_coal_carrot","Enchanted Coal Carrot");
+        add("item.carrotlegacy.copper_carrot","Copper Carrot");
+        add("item.carrotlegacy.enchanted_copper_carrot","Enchanted Copper Carrot");
+        add("item.carrotlegacy.iron_carrot","Iron Carrot");
+        add("item.carrotlegacy.enchanted_iron_carrot","Enchanted Iron Carrot");
+        add("item.carrotlegacy.lapis_carrot","Lapis Carrot");
+        add("item.carrotlegacy.enchanted_lapis_carrot","Enchanted Lapis Carrot");
+        add("item.carrotlegacy.redstone_carrot","Redstone Carrot");
+        add("item.carrotlegacy.enchanted_redstone_carrot","Enchanted Redstone Carrot");
+        add("item.carrotlegacy.amethyst_carrot","Amethyst Carrot");
+        add("item.carrotlegacy.enchanted_amethyst_carrot","Enchanted Amethyst Carrot");
+        add("item.carrotlegacy.diamond_carrot","Diamond Carrot");
+        add("item.carrotlegacy.enchanted_diamond_carrot","Enchanted Diamond Carrot");
+        add("item.carrotlegacy.emerald_carrot","Emerald Carrot");
+        add("item.carrotlegacy.enchanted_emerald_carrot","Enchanted Emerald Carrot");
+        add("item.carrotlegacy.netherite_carrot","Netherite Carrot");
+        add("item.carrotlegacy.enchanted_netherite_carrot","Enchanted Netherite Carrot");
+        add("item.carrotlegacy.enchanted_golden_carrot","Enchanted Golden Carrot");
+        add("item.carrotlegacy.nether_star_carrot","Nether Star Carrot");
+        add("item.carrotlegacy.echo_shard_carrot","Echo Shard Carrot");
+        add("item.carrotlegacy.dragon_egg_carrot","Dragon Egg Carrot");
+        add("item.carrotlegacy.heart_of_the_sea_carrot","Heart of the Sea Carrot");
+        add("item.carrotlegacy.obsidian_carrot","Obsidian Carrot");
+        add("item.carrotlegacy.crying_obsidian_carrot","Crying Obsidian Carrot");
+        // ===== Twilight Forest Compat Items =====
+        add("item.carrotlegacy.ironwood_carrot","Ironwood Carrot");
+        add("item.carrotlegacy.enchanted_ironwood_carrot","Enchanted Ironwood Carrot");
+        add("item.carrotlegacy.steeleaf_carrot","Steeleaf Carrot");
+        add("item.carrotlegacy.enchanted_steeleaf_carrot","Enchanted Steeleaf Carrot");
+        add("item.carrotlegacy.fiery_carrot","Fiery Carrot");
+        add("item.carrotlegacy.enchanted_fiery_carrot","Enchanted Fiery Carrot");
+        add("item.carrotlegacy.knightmetal_carrot","Knightmetal Carrot");
+        add("item.carrotlegacy.enchanted_knightmetal_carrot","Enchanted Knightmetal Carrot");
+        add("item.carrotlegacy.naga_carrot","Naga Carrot");
+        add("item.carrotlegacy.lich_carrot","Lich Carrot");
+        add("item.carrotlegacy.hydra_carrot","Hydra Carrot");
+        add("item.carrotlegacy.minotaur_carrot","Minotaur Carrot");
+        add("item.carrotlegacy.phantom_knight_carrot","Phantom Knight Carrot");
+        add("item.carrotlegacy.twilight_ghast_carrot","Ur-Ghast Carrot");
+        add("item.carrotlegacy.snow_yeti_carrot","Snow Yeti Carrot");
+        add("item.carrotlegacy.snow_queen_carrot","Snow Queen Carrot");
+        add("item.carrotlegacy.cloud_carrot","Cloud Carrot");
+        // ========= Enigmatic Legacy Compat 【英文翻译】 =========
+        add("attribute.carrotlegacy.generic_lifesteal_percent","Melee Lifesteal Multiplier");
+
+        add("item.carrotlegacy.etherium_carrot","Etherium Carrot");
+        add("item.carrotlegacy.enchanted_etherium_carrot","Enchanted Etherium Carrot");
+
+        add("item.carrotlegacy.stardust_carrot","Stardust Carrot");
+        add("item.carrotlegacy.enchanted_stardust_carrot","Enchanted Stardust Carrot");
+
+        add("item.carrotlegacy.infernium_carrot","Infernium Carrot");
+        add("item.carrotlegacy.enchanted_infernium_carrot","Enchanted Infernium Carrot");
+
+        add("item.carrotlegacy.artifact_stone_carrot","Artifact‑Stone Carrot");
+        add("item.carrotlegacy.scroll_carrot","Scroll Carrot");
+        add("item.carrotlegacy.ancient_tome_carrot","Ancient‑Tome Carrot");
+        add("item.carrotlegacy.elixir_carrot","Elixir Carrot");
+        add("item.carrotlegacy.cosmic_accessory_carrot","Cosmic Accessory Carrot");
+        // ========= Celestial Core 星月核心 联动物品【英文】 =========
+        add("item.carrotlegacy.death_essence_carrot","Death Essence Carrot");
+        add("item.carrotlegacy.earth_core_carrot","Earth Core Carrot");
+        add("item.carrotlegacy.fire_essence_carrot","Fire Essence Carrot");
+        add("item.carrotlegacy.guardian_ocean_ingot_carrot","Guardian‑Ocean Ingot Carrot");
+        add("item.carrotlegacy.guardian_ocean_block_carrot","Enchanted Guardian‑Ocean Block Carrot");
+        add("item.carrotlegacy.heart_fragment_carrot","Heart Fragment Carrot");
+        add("item.carrotlegacy.light_fragment_carrot","Light Fragment Carrot");
+        add("item.carrotlegacy.midnight_fragment_carrot","Midnight Fragment Carrot");
+        add("item.carrotlegacy.ocean_essence_carrot","Ocean Essence Carrot");
+        add("item.carrotlegacy.pure_nether_star_carrot","Pure Nether Star Carrot");
+        add("item.carrotlegacy.sakura_fragment_carrot","Sakura Fragment Carrot");
+        add("item.carrotlegacy.sakura_steel_carrot","Sakura Steel Carrot");
+        add("item.carrotlegacy.sakura_steel_block_carrot","Enchanted Sakura Steel Block Carrot");
+        add("item.carrotlegacy.shulker_scrap_carrot","Shulker Scrap Carrot");
+        add("item.carrotlegacy.soaring_wings_carrot","Soaring Wings Carrot");
+        add("item.carrotlegacy.the_end_dust_carrot","The End Dust Carrot");
+        add("item.carrotlegacy.virtual_gold_ingot_carrot","Virtual‑Gold Ingot Carrot");
+        add("item.carrotlegacy.virtual_gold_block_carrot","Enchanted Virtual‑Gold Block Carrot");
+        add("item.carrotlegacy.warden_sclerite_carrot","Warden Sclerite Carrot");
+        // ========= Cataclysm 灾变联动【英文】 =========
+        add("item.carrotlegacy.abyssal_egg_carrot","Abyssal Egg Carrot");
+        add("item.carrotlegacy.ancient_metal_ingot_carrot","Ancient Metal Ingot Carrot");
+        add("item.carrotlegacy.ancient_metal_block_carrot","Enchanted Ancient Metal Block Carrot");
+        add("item.carrotlegacy.cursium_ingot_carrot","Cursium Ingot Carrot");
+        add("item.carrotlegacy.cursium_block_carrot","Enchanted Cursium Block Carrot");
+        add("item.carrotlegacy.essence_of_the_storm_carrot","Essence of the Storm Carrot");
+        add("item.carrotlegacy.gauntlet_of_guard_carrot","Gauntlet of Guard Carrot");
+        add("item.carrotlegacy.ignitium_ingot_carrot","Ignitium Ingot Carrot");
+        add("item.carrotlegacy.ignitium_block_carrot","Enchanted Ignitium Block Carrot");
+        add("item.carrotlegacy.monstrous_horn_carrot","Monstrous Horn Carrot");
+        add("item.carrotlegacy.witherite_ingot_carrot","Witherite Ingot Carrot");
+        add("item.carrotlegacy.witherite_block_carrot","Enchanted Witherite Block Carrot");
+
+        //新增两个属性翻译
+        add("attribute.carrotlegacy.generic_regeneration_percent","Natural Regeneration Multiplier");
+        add("attribute.carrotlegacy.generic_fall_damage_resist_percent","Fall Damage Resistance Multiplier");
+
+
+        //属性
+        add("attribute.carrotlegacy.generic_armor_percent","Armor Multiplier");
+        add("attribute.carrotlegacy.generic_toughness_percent","Armor Toughness Multiplier");
+        add("attribute.carrotlegacy.generic_all_damage","All Damage Multiplier");
+        add("attribute.carrotlegacy.generic_luck_percent","Luck Multiplier");
+        add("attribute.carrotlegacy.generic_magic_damage_percent","Magic Damage Multiplier");
+        add("attribute.carrotlegacy.generic_mining_speed_percent","Mining Speed Bonus");
+        add("attribute.carrotlegacy.generic_fire_damage_resist_percent","Fire Damage Resistance Multiplier");
+        add("attribute.carrotlegacy.generic_elytra_speed_percent","Elytra Flight Speed Multiplier");
+        add("attribute.carrotlegacy.generic_fly_speed_percent","Flight Speed Multiplier");
+        add("attribute.carrotlegacy.generic_swim_speed_percent","Swim Speed Multiplier");
+        add("attribute.carrotlegacy.generic_aquatic_damage_percent","Under‑Water Attack Damage Multiplier");
+        add("attribute.carrotlegacy.generic_all_damage_resist_percent","All Damage Resistance Multiplier");
+        add("attribute.carrotlegacy.generic_explosion_resist_percent","Explosion Damage Resistance Multiplier");
+        add("attribute.carrotlegacy.generic_nether_damage_resist_percent","Nether Damage Resistance Multiplier");
+        add("attribute.carrotlegacy.generic_burning_target_damage_percent","Damage Multiplier vs Burning Targets");
+        add("attribute.carrotlegacy.generic_wither_damage_resist_percent","Wither Damage Resistance Multiplier");
+        add("attribute.carrotlegacy.generic_day_damage_percent","Day‑time Damage Multiplier");
+        add("attribute.carrotlegacy.generic_night_damage_percent","Night‑time Damage Multiplier");
+        add("attribute.carrotlegacy.generic_undead_damage_percent","Undead Damage Multiplier");
+        // ========= IceAndFire 冰火传说联动【英文】 =========
+        add("item.carrotlegacy.dragonbone_carrot","Dragonbone Carrot");
+        add("item.carrotlegacy.dragonbone_block_carrot","Enchanted Dragonbone Block Carrot");
+        add("item.carrotlegacy.dragonsteel_fire_ingot_carrot","Dragonsteel‑Fire Ingot Carrot");
+        add("item.carrotlegacy.dragonsteel_fire_block_carrot","Enchanted Dragonsteel‑Fire Block Carrot");
+        add("item.carrotlegacy.dragonsteel_ice_ingot_carrot","Dragonsteel‑Ice Ingot Carrot");
+        add("item.carrotlegacy.dragonsteel_ice_block_carrot","Enchanted Dragonsteel‑Ice Block Carrot");
+        add("item.carrotlegacy.dragonsteel_lightning_ingot_carrot","Dragonsteel‑Lightning Ingot Carrot");
+        add("item.carrotlegacy.dragonsteel_lightning_block_carrot","Enchanted Dragonsteel‑Lightning Block Carrot");
+        add("item.carrotlegacy.fire_dragon_blood_carrot","Fire Dragon Blood Carrot");
+        add("item.carrotlegacy.ice_dragon_blood_carrot","Ice Dragon Blood Carrot");
+        add("item.carrotlegacy.lightning_dragon_blood_carrot","Lightning Dragon Blood Carrot");
+        add("item.carrotlegacy.cyclops_eye_carrot","Cyclops Eye Carrot");
+        add("item.carrotlegacy.deathworm_tooth_carrot","Deathworm Tooth Carrot");
+        add("item.carrotlegacy.gorgon_head_carrot","Gorgon Head Carrot");
+        add("item.carrotlegacy.hippocampus_fin_carrot","Hippocampus Fin Carrot");
+        add("item.carrotlegacy.hydra_heart_carrot","Hydra Heart Carrot");
+        add("item.carrotlegacy.sea_serpent_tooth_carrot","Sea Serpent Tooth Carrot");
+        add("item.carrotlegacy.siren_tear_carrot","Siren Tear Carrot");
+        add("item.carrotlegacy.troll_skull_carrot","Troll Skull Carrot");
+        add("item.carrotlegacy.silver_ingot_carrot","Silver Ingot Carrot");
+        add("item.carrotlegacy.silver_block_carrot","Enchanted Silver Block Carrot");
+        // ========= l2complements 莱特兰扩展【英文】 =========
+        add("item.carrotlegacy.eternium_ingot_carrot","Eternium Ingot Carrot");
+        add("item.carrotlegacy.eternium_block_carrot","Enchanted Eternium Block Carrot");
+        add("item.carrotlegacy.poseidite_ingot_carrot","Poseidite Ingot Carrot");
+        add("item.carrotlegacy.poseidite_block_carrot","Enchanted Poseidite Block Carrot");
+        add("item.carrotlegacy.sculkium_ingot_carrot","Sculkium Ingot Carrot");
+        add("item.carrotlegacy.sculkium_block_carrot","Enchanted Sculkium Block Carrot");
+        add("item.carrotlegacy.shulkerate_ingot_carrot","Shulkerate Ingot Carrot");
+        add("item.carrotlegacy.shulkerate_block_carrot","Enchanted Shulkerate Block Carrot");
+        // ========= MeetYourFight 迎战强敌【英文】 =========
+        add("item.carrotlegacy.mossy_tooth_carrot","Mossy Tooth Carrot");
+        add("item.carrotlegacy.phantoplasm_carrot","Phantoplasm Carrot");
+        add("item.carrotlegacy.fortunes_favor_carrot","Fortune's Favor Carrot");
+        add("item.carrotlegacy.violet_bloom_carrot","Violet Bloom Carrot");
+        // ========= Aquaculture2 水产业2【英文】 =========
+        add("item.carrotlegacy.neptunium_ingot_carrot","Neptunium Ingot Carrot");
+        add("item.carrotlegacy.neptunium_block_carrot","Enchanted Neptunium Block Carrot");
+        // ========= LegendaryMonsters 传奇怪物【英文】 =========
+        add("item.carrotlegacy.air_rune_carrot","Air Rune Carrot");
+        add("item.carrotlegacy.corrupted_soul_carrot","Corrupted Soul Carrot");
+        add("item.carrotlegacy.anchor_handle_carrot","Anchor Handle Carrot");
+        add("item.carrotlegacy.chorus_crystal_carrot","Chorus Crystal Carrot");
+        add("item.carrotlegacy.crystal_of_sandstorm_carrot","Crystal Of Sandstorm Carrot");
+        add("item.carrotlegacy.dinosaur_bone_carrot","Dinosaur Bone Carrot");
+        add("item.carrotlegacy.entity_warper_carrot","Entity Warper Carrot");
+        add("item.carrotlegacy.large_shulker_shell_carrot","Large Shulker Shell Carrot");
+        add("item.carrotlegacy.lava_eaters_skin_carrot","Lava Eaters Skin Carrot");
+        add("item.carrotlegacy.nature_crystal_lush_carrot","Nature Crystal Lush Carrot");
+        add("item.carrotlegacy.portal_shard_carrot","Portal Shard Carrot");
+        add("item.carrotlegacy.primal_ice_shard_carrot","Primal Ice Shard Carrot");
+        add("item.carrotlegacy.withered_bone_carrot","Withered Bone Carrot");
+        // ========= MowziesMobs 穆兹生物【英文】 =========
+        add("item.carrotlegacy.grant_suns_blessing_carrot","Sun's Blessing Carrot");
+        add("item.carrotlegacy.icecrystal_carrot","Ice Crystal Carrot");
+        add("item.carrotlegacy.wrought_helmet_carrot","Wrought Helmet Carrot");
+        // EEEAB's Mobs
+        add("item.carrotlegacy.chain_gear_carrot","Chain Gear Carrot");
+        add("item.carrotlegacy.guardian_core_carrot","Guardian Core Carrot");
+        add("item.carrotlegacy.guardian_cube_carrot","Guardian Cube Carrot");
+
+        //Tooltip
+        add("tooltip.carrotlegacy.eat_once","Can only gain permanent bonus once per player");
+        add("tooltip.carrotlegacy.ate_new","You have absorbed the power of %s!");
+        add("tooltip.carrotlegacy.already_ate","You have already absorbed the power of %s. Only temporary effects apply.");
+
+        // ===== Special Slowing Carrots =====
+        add("item.carrotlegacy.slow_move_carrot","Sluggish Carrot");
+        add("item.carrotlegacy.slow_swim_carrot","Waterlogged Carrot");
+        add("tooltip.carrotlegacy.slow_move_desc","Permanently reduces movement speed by 90%. Stacks each time.");
+        add("tooltip.carrotlegacy.slow_swim_desc","Permanently reduces swim speed by 90%. Stacks each time.");
+        add("tooltip.carrotlegacy.slow_move_applied","Your movement becomes sluggish... (slow stacks: %s)");
+        add("tooltip.carrotlegacy.slow_swim_applied","Your body feels heavy in water... (swim slow stacks: %s)");
+
+        // ===== Commands for slowness stacks =====
+        add("commands.carrotlegacy.clearslow.move","Cleared %s's movement slowness stacks");
+        add("commands.carrotlegacy.clearslow.swim","Cleared %s's swim slowness stacks");
+        add("commands.carrotlegacy.query.move","%s's movement slow stacks: %s");
+        add("commands.carrotlegacy.query.swim","%s's swim slow stacks: %s");
+        add("commands.carrotlegacy.reload","Reloaded bonus config; refreshed %s online player(s)");
+    }
+}

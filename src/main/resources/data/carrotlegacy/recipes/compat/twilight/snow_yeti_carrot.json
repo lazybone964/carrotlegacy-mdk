@@ -1,0 +1,21 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        { "type": "forge:mod_loaded", "modid": "twilightforest" }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": ["FTF", "F#F", "FFF"],
+        "key": {
+          "F": { "item": "twilightforest:alpha_yeti_fur" },
+          "T": { "item": "twilightforest:alpha_yeti_trophy" },
+          "#": { "item": "minecraft:carrot" }
+        },
+        "result": { "item": "carrotlegacy:snow_yeti_carrot" }
+      }
+    }
+  ]
+}

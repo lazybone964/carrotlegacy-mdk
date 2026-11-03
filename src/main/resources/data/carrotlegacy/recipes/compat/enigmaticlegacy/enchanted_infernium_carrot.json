@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "enigmaticlegacy"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "enigmaticlegacy:evil_ingot"
+    },
+    "B": {
+      "item": "carrotlegacy:infernium_carrot"
+    }
+  },
+  "result": {
+    "item": "carrotlegacy:enchanted_infernium_carrot",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "l2complements"
+    }
+  ],
+  "pattern": [
+    "III",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "C": {"item":"minecraft:carrot"},
+    "I": {"item":"l2complements:eternium_ingot"}
+  },
+  "result": {
+    "item": "carrotlegacy:eternium_ingot_carrot",
+    "count": 1
+  }
+}

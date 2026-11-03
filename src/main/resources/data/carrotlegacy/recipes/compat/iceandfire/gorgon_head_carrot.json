@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ],
+  "pattern": [
+    "III",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "C": {"item":"minecraft:carrot"},
+    "I": {"item":"iceandfire:gorgon_head"}
+  },
+  "result": {
+    "item": "carrotlegacy:gorgon_head_carrot",
+    "count": 1
+  }
+}

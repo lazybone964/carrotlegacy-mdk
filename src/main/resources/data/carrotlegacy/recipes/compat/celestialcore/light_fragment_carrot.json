@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "celestial_core"
+    }
+  ],
+  "pattern": [
+    "XXX",
+    "XCX",
+    "XXX"
+  ],
+  "key": {
+    "C": {"item":"minecraft:carrot"},
+    "X": {"item":"celestial_core:light_fragment"}
+  },
+  "result": {
+    "item": "carrotlegacy:light_fragment_carrot",
+    "count": 1
+  }
+}

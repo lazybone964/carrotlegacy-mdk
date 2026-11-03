@@ -1,0 +1,21 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        { "type": "forge:mod_loaded", "modid": "twilightforest" }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": ["STS", "S#S", "SSS"],
+        "key": {
+          "S": { "item": "twilightforest:naga_scale" },
+          "T": { "item": "twilightforest:naga_trophy" },
+          "#": { "item": "minecraft:carrot" }
+        },
+        "result": { "item": "carrotlegacy:naga_carrot" }
+      }
+    }
+  ]
+}

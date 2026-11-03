@@ -1,0 +1,22 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        { "type": "forge:mod_loaded", "modid": "twilightforest" }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": ["HTH", "B#B", "HBH"],
+        "key": {
+          "H": { "item": "twilightforest:hydra_chop" },
+          "T": { "item": "twilightforest:hydra_trophy" },
+          "B": { "item": "twilightforest:fiery_blood" },
+          "#": { "item": "minecraft:carrot" }
+        },
+        "result": { "item": "carrotlegacy:hydra_carrot" }
+      }
+    }
+  ]
+}

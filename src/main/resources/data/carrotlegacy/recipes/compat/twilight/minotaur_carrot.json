@@ -1,0 +1,22 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        { "type": "forge:mod_loaded", "modid": "twilightforest" }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": ["MAM", "A#A", "MTM"],
+        "key": {
+          "M": { "item": "twilightforest:meef_stroganoff" },
+          "A": { "item": "twilightforest:diamond_minotaur_axe" },
+          "T": { "item": "twilightforest:maze_wafer" },
+          "#": { "item": "minecraft:carrot" }
+        },
+        "result": { "item": "carrotlegacy:minotaur_carrot" }
+      }
+    }
+  ]
+}

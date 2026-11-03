@@ -1,0 +1,22 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        { "type": "forge:mod_loaded", "modid": "twilightforest" }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": ["ITI", "B#B", "IBI"],
+        "key": {
+          "I": { "item": "minecraft:blue_ice" },
+          "T": { "item": "twilightforest:snow_queen_trophy" },
+          "B": { "item": "twilightforest:triple_bow" },
+          "#": { "item": "minecraft:carrot" }
+        },
+        "result": { "item": "carrotlegacy:snow_queen_carrot" }
+      }
+    }
+  ]
+}

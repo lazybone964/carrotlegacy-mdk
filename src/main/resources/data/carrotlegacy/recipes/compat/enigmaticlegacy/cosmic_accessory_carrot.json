@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "enigmaticlegacy"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CAC",
+    "DBF",
+    "CEC"
+  ],
+  "key": {
+    "A": {"item":"enigmaticlegacy:the_infinitum"},
+    "B": {"item":"minecraft:carrot"},
+    "C": {"item":"enigmaticlegacy:cosmic_heart"},
+    "D": {"item":"enigmaticlegacy:eldritch_pan"},
+    "E": {"item":"enigmaticlegacy:eldritch_amulet"},
+    "F": {"item":"enigmaticlegacy:desolation_ring"}
+  },
+  "result": {
+    "item": "carrotlegacy:cosmic_accessory_carrot",
+    "count":1
+  }
+}

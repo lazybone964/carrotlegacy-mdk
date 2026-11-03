@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "celestial_core"
+    }
+  ],
+  "pattern": [
+    "XXX",
+    "XCX",
+    "XXX"
+  ],
+  "key": {
+    "C": {"item":"minecraft:carrot"},
+    "X": {"item":"celestial_core:guardian_ocean_block"}
+  },
+  "result": {
+    "item": "carrotlegacy:guardian_ocean_block_carrot",
+    "count": 1
+  }
+}

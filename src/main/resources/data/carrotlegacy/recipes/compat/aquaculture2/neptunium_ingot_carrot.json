@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [{"type":"forge:mod_loaded","modid":"aquaculture"}],
+  "pattern":["III","ICI","III"],
+  "key":{"C":{"item":"minecraft:carrot"},"I":{"item":"aquaculture:neptunium_ingot"}},
+  "result":{"item":"carrotlegacy:neptunium_ingot_carrot","count":1}
+}

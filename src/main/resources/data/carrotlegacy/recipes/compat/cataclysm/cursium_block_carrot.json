@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "cataclysm"
+    }
+  ],
+  "pattern": [
+    "III",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "C": {"item": "minecraft:carrot"},
+    "I": {"item": "cataclysm:cursium_block"}
+  },
+  "result": {
+    "item": "carrotlegacy:cursium_block_carrot",
+    "count": 1
+  }
+}

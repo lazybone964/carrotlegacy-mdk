@@ -1,0 +1,47 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "enigmaticlegacy"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ACI",
+    "DBH",
+    "EFG"
+  ],
+  "key": {
+    "A": {
+      "item": "enigmaticlegacy:the_acknowledgment"
+    },
+    "B": {
+      "item": "minecraft:carrot"
+    },
+    "C": {
+      "item": "enigmaticlegacy:cosmic_heart"
+    },
+    "D": {
+      "item": "enigmaticlegacy:the_twist"
+    },
+    "E": {
+      "item": "enigmaticlegacy:corrupted_tome"
+    },
+    "F": {
+      "item": "enigmaticlegacy:tattered_tome"
+    },
+    "G": {
+      "item": "enigmaticlegacy:withered_tome"
+    },
+    "H": {
+      "item": "enigmaticlegacy:animal_guidebook"
+    },
+    "I": {
+      "item": "enigmaticlegacy:hunter_guidebook"
+    }
+  },
+  "result": {
+    "item": "carrotlegacy:ancient_tome_carrot",
+    "count": 1
+  }
+}

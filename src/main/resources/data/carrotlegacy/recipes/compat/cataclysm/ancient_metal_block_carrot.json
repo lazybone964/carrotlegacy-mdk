@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "cataclysm"
+    }
+  ],
+  "pattern": [
+    "III",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "C": {"item": "minecraft:carrot"},
+    "I": {"item": "cataclysm:ancient_metal_block"}
+  },
+  "result": {
+    "item": "carrotlegacy:ancient_metal_block_carrot",
+    "count": 1
+  }
+}

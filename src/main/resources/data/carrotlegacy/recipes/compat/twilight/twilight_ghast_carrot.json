@@ -1,0 +1,21 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        { "type": "forge:mod_loaded", "modid": "twilightforest" }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": ["GTG", "G#G", "GGG"],
+        "key": {
+          "G": { "item": "twilightforest:fiery_tears" },
+          "T": { "item": "twilightforest:ur_ghast_trophy" },
+          "#": { "item": "minecraft:carrot" }
+        },
+        "result": { "item": "carrotlegacy:twilight_ghast_carrot" }
+      }
+    }
+  ]
+}

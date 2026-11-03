@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "carrotlegacy:item/compat/legendarymonsters/nature_crystal_lush_carrot"
+  }
+}

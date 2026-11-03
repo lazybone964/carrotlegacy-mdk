@@ -1,0 +1,89 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "chance": 0.5,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "carrotlegacy:enchanted_coal_carrot",
+          "quality": 1,
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "carrotlegacy:enchanted_copper_carrot",
+          "quality": 1,
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "carrotlegacy:enchanted_iron_carrot",
+          "quality": 1,
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "carrotlegacy:enchanted_lapis_carrot",
+          "quality": 2,
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "carrotlegacy:enchanted_redstone_carrot",
+          "quality": 2,
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "carrotlegacy:enchanted_amethyst_carrot",
+          "quality": 2,
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "carrotlegacy:enchanted_golden_carrot",
+          "quality": 3,
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "carrotlegacy:enchanted_diamond_carrot",
+          "quality": 3,
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "carrotlegacy:enchanted_emerald_carrot",
+          "quality": 3,
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "carrotlegacy:enchanted_netherite_carrot",
+          "quality": 4,
+          "weight": 2
+        }
+      ],
+      "functions": [
+        {
+          "add": false,
+          "count": 1.0,
+          "function": "minecraft:set_count"
+        }
+      ],
+      "rolls": {
+        "type": "minecraft:uniform",
+        "max": 1.0,
+        "min": 0.0
+      }
+    }
+  ],
+  "random_sequence": "carrotlegacy:chests/carrot_loot"
+}

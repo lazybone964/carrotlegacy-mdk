@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ],
+  "pattern": [
+    "III",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "C": {"item":"minecraft:carrot"},
+    "I": {"item":"iceandfire:troll_skull"}
+  },
+  "result": {
+    "item": "carrotlegacy:troll_skull_carrot",
+    "count": 1
+  }
+}

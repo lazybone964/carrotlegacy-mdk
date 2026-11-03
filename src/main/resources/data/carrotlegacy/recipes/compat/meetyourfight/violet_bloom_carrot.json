@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [{"type":"forge:mod_loaded","modid":"meetyourfight"}],
+  "pattern":["III","ICI","III"],
+  "key":{"C":{"item":"minecraft:carrot"},"I":{"item":"meetyourfight:violet_bloom"}},
+  "result":{"item":"carrotlegacy:violet_bloom_carrot","count":1}
+}

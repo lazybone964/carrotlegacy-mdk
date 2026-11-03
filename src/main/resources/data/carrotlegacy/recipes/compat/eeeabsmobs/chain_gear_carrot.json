@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [{"type":"forge:mod_loaded","modid":"eeeabsmobs"}],
+  "pattern":["III","ICI","III"],
+  "key":{"C":{"item":"minecraft:carrot"},"I":{"item":"eeeabsmobs:chain_gear"}},
+  "result":{"item":"carrotlegacy:chain_gear_carrot","count":1}
+}
