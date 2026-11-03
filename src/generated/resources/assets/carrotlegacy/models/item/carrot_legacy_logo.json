@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "carrotlegacy:item/carrot_legacy_logo"
+  }
+}
