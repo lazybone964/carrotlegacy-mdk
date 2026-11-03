@@ -312,4 +312,8 @@ public class ModItems {
         CARROT_ITEMS.add(SLOW_MOVE_CARROT);
         CARROT_ITEMS.add(SLOW_SWIM_CARROT);
     }
+
+    // ========================= 模组Logo（仅作创造标签图标，不加入创造标签与CARROT_ITEMS） =========================
+    public static final RegistryObject<Item> CARROT_LEGACY_LOGO = ITEMS.register("carrot_legacy_logo",
+            () -> new Item(new Item.Properties()));
 }

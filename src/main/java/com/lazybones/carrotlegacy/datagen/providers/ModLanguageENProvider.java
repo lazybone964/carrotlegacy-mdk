@@ -12,6 +12,8 @@ public class ModLanguageENProvider extends LanguageProvider {
     @Override
     protected void addTranslations() {
         add("itemGroup.carrotlegacy.carrot_legacy","Carrot Legacy");
+        //Mod Logo (creative tab icon only)
+        add("item.carrotlegacy.carrot_legacy_logo","Carrot Legacy Logo");
         //物品
         add("item.carrotlegacy.coal_carrot","Coal Carrot");
         add("item.carrotlegacy.enchanted_coal_carrot","Enchanted Coal Carrot");

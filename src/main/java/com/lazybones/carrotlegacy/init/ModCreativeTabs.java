@@ -14,7 +14,7 @@ public class ModCreativeTabs {
 
     public static final RegistryObject<CreativeModeTab> CARROT_LEGACY_TAB = CREATIVE_TABS.register("carrot_legacy_tab",
             () -> CreativeModeTab.builder()
-                    .icon(() -> new ItemStack(ModItems.COAL_CARROT.get())) //标签图标：煤炭胡萝卜
+                    .icon(() -> new ItemStack(ModItems.CARROT_LEGACY_LOGO.get())) //标签图标：模组Logo
                     .title(Component.translatable("itemGroup.carrotlegacy.carrot_legacy"))
                     .displayItems((params, output) -> {
                         // 循环把全部胡萝卜输出到创造标签

@@ -52,6 +52,9 @@ public class ModItemModelProvider extends ItemModelProvider {
         // =========特殊减速胡萝卜，贴图ID与物品ID一一对应=========
         basicItem(ModItems.SLOW_MOVE_CARROT.get());
         basicItem(ModItems.SLOW_SWIM_CARROT.get());
+
+        // =========模组Logo，仅作创造标签图标=========
+        basicItem(ModItems.CARROT_LEGACY_LOGO.get());
     }
 
     /**

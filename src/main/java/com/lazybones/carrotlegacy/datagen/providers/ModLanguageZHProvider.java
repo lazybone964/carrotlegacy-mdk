@@ -12,6 +12,8 @@ public class ModLanguageZHProvider extends LanguageProvider {
     @Override
     protected void addTranslations() {
         add("itemGroup.carrotlegacy.carrot_legacy","胡萝卜遗泽");
+        //模组Logo（仅作创造标签图标）
+        add("item.carrotlegacy.carrot_legacy_logo","胡萝卜遗产Logo");
         //物品
         add("item.carrotlegacy.coal_carrot","煤炭胡萝卜");
         add("item.carrotlegacy.enchanted_coal_carrot","附魔煤炭胡萝卜");
