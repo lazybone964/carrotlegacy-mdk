@@ -4,6 +4,10 @@
     {
       "type": "forge:mod_loaded",
       "modid": "iceandfire"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "iceandfire:hydra_heart"
     }
   ],
   "pattern": [
@@ -12,8 +16,12 @@
     "III"
   ],
   "key": {
-    "C": {"item":"minecraft:carrot"},
-    "I": {"item":"iceandfire:hydra_heart"}
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "I": {
+      "item": "iceandfire:hydra_heart"
+    }
   },
   "result": {
     "item": "carrotlegacy:hydra_heart_carrot",

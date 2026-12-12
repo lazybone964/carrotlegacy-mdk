@@ -3,6 +3,26 @@
     {
       "type": "forge:mod_loaded",
       "modid": "enigmaticlegacy"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:cosmic_heart"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:desolation_ring"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:eldritch_amulet"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:eldritch_pan"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:the_infinitum"
     }
   ],
   "type": "minecraft:crafting_shaped",
@@ -12,15 +32,27 @@
     "CEC"
   ],
   "key": {
-    "A": {"item":"enigmaticlegacy:the_infinitum"},
-    "B": {"item":"minecraft:carrot"},
-    "C": {"item":"enigmaticlegacy:cosmic_heart"},
-    "D": {"item":"enigmaticlegacy:eldritch_pan"},
-    "E": {"item":"enigmaticlegacy:eldritch_amulet"},
-    "F": {"item":"enigmaticlegacy:desolation_ring"}
+    "A": {
+      "item": "enigmaticlegacy:the_infinitum"
+    },
+    "B": {
+      "item": "minecraft:carrot"
+    },
+    "C": {
+      "item": "enigmaticlegacy:cosmic_heart"
+    },
+    "D": {
+      "item": "enigmaticlegacy:eldritch_pan"
+    },
+    "E": {
+      "item": "enigmaticlegacy:eldritch_amulet"
+    },
+    "F": {
+      "item": "enigmaticlegacy:desolation_ring"
+    }
   },
   "result": {
     "item": "carrotlegacy:cosmic_accessory_carrot",
-    "count":1
+    "count": 1
   }
 }

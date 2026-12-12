@@ -3,18 +3,41 @@
   "recipes": [
     {
       "conditions": [
-        { "type": "forge:mod_loaded", "modid": "twilightforest" }
+        {
+          "type": "forge:mod_loaded",
+          "modid": "twilightforest"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "twilightforest:alpha_yeti_fur"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "twilightforest:alpha_yeti_trophy"
+        }
       ],
       "recipe": {
         "type": "minecraft:crafting_shaped",
         "category": "misc",
-        "pattern": ["FTF", "F#F", "FFF"],
+        "pattern": [
+          "FTF",
+          "F#F",
+          "FFF"
+        ],
         "key": {
-          "F": { "item": "twilightforest:alpha_yeti_fur" },
-          "T": { "item": "twilightforest:alpha_yeti_trophy" },
-          "#": { "item": "minecraft:carrot" }
+          "F": {
+            "item": "twilightforest:alpha_yeti_fur"
+          },
+          "T": {
+            "item": "twilightforest:alpha_yeti_trophy"
+          },
+          "#": {
+            "item": "minecraft:carrot"
+          }
         },
-        "result": { "item": "carrotlegacy:snow_yeti_carrot" }
+        "result": {
+          "item": "carrotlegacy:snow_yeti_carrot"
+        }
       }
     }
   ]

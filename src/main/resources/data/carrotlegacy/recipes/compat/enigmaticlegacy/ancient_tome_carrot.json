@@ -3,6 +3,38 @@
     {
       "type": "forge:mod_loaded",
       "modid": "enigmaticlegacy"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:animal_guidebook"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:corrupted_tome"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:cosmic_heart"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:hunter_guidebook"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:tattered_tome"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:the_acknowledgment"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:the_twist"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:withered_tome"
     }
   ],
   "type": "minecraft:crafting_shaped",

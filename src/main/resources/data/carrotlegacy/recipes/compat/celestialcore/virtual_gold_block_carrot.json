@@ -4,6 +4,10 @@
     {
       "type": "forge:mod_loaded",
       "modid": "celestial_core"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "celestial_core:virtual_gold_block"
     }
   ],
   "pattern": [
@@ -12,8 +16,12 @@
     "XXX"
   ],
   "key": {
-    "C": {"item":"minecraft:carrot"},
-    "X": {"item":"celestial_core:virtual_gold_block"}
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "X": {
+      "item": "celestial_core:virtual_gold_block"
+    }
   },
   "result": {
     "item": "carrotlegacy:virtual_gold_block_carrot",

@@ -4,6 +4,10 @@
     {
       "type": "forge:mod_loaded",
       "modid": "iceandfire"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "iceandfire:hippocampus_fin"
     }
   ],
   "pattern": [
@@ -12,8 +16,12 @@
     "III"
   ],
   "key": {
-    "C": {"item":"minecraft:carrot"},
-    "I": {"item":"iceandfire:hippocampus_fin"}
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "I": {
+      "item": "iceandfire:hippocampus_fin"
+    }
   },
   "result": {
     "item": "carrotlegacy:hippocampus_fin_carrot",

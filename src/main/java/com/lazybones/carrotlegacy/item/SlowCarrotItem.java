@@ -15,13 +15,17 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /**
- * 特殊减速胡萝卜。
+ * 特殊上限胡萝卜。
  * <p>
- * 与其它"每根永久加成只能获取一次"的胡萝卜不同：这类胡萝卜每食用一根都会永久减少指定速度属性，
- * 且效果可重复获取、无限叠加，用于平衡吃掉大量加移速胡萝卜后过高的速度。
+ * 与其它"每根永久加成只能获取一次"的胡萝卜不同：这类胡萝卜每食用一根都会永久调整指定速度属性的上限，
+ * 且可重复获取、无限叠加，用于平衡吃掉大量加移速胡萝卜后过高的速度。
+ * <ul>
+ *     <li>迟缓胡萝卜：第 1 根把移动速度上限压到 0.05，此后每根 +0.05</li>
+ *     <li>滞水胡萝卜：第 1 根把游泳速度倍率上限压到 1.0（原速），此后每根 +0.1</li>
+ * </ul>
  */
 public class SlowCarrotItem extends Item {
-    /** true = 减少游泳速度；false = 减少移动速度 */
+    /** true = 限制游泳速度；false = 限制移动速度 */
     private final boolean swimSpeed;
 
     public SlowCarrotItem(Properties properties, boolean swimSpeed) {
@@ -57,11 +61,12 @@ public class SlowCarrotItem extends Item {
         if (level.isClientSide()) {
             return retStack;
         }
-        // 每次食用都直接叠加一层减速
+        // 每次食用都叠加一层上限（数值由 CarrotAttributeHelper 计算）
         int stacks = CarrotAttributeHelper.addSlowStack(player, swimSpeed);
+        double cap = CarrotAttributeHelper.getSlowCap(stacks, swimSpeed);
         player.displayClientMessage(Component.translatable(
                 swimSpeed ? "tooltip.carrotlegacy.slow_swim_applied" : "tooltip.carrotlegacy.slow_move_applied",
-                stacks), true);
+                String.format(java.util.Locale.ROOT, "%.2f", cap)), true);
         return retStack;
     }
 

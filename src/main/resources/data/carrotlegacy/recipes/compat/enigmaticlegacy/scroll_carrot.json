@@ -3,6 +3,34 @@
     {
       "type": "forge:mod_loaded",
       "modid": "enigmaticlegacy"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:avarice_scroll"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:cosmic_heart"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:cursed_scroll"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:escape_scroll"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:fabulous_scroll"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:heaven_scroll"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:xp_scroll"
     }
   ],
   "type": "minecraft:crafting_shaped",

@@ -4,6 +4,10 @@
     {
       "type": "forge:mod_loaded",
       "modid": "iceandfire"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "iceandfire:silver_block"
     }
   ],
   "pattern": [
@@ -12,8 +16,12 @@
     "III"
   ],
   "key": {
-    "C": {"item":"minecraft:carrot"},
-    "I": {"item":"iceandfire:silver_block"}
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "I": {
+      "item": "iceandfire:silver_block"
+    }
   },
   "result": {
     "item": "carrotlegacy:silver_block_carrot",

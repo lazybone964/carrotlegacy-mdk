@@ -4,6 +4,10 @@
     {
       "type": "forge:mod_loaded",
       "modid": "celestial_core"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "celestial_core:light_fragment"
     }
   ],
   "pattern": [
@@ -12,8 +16,12 @@
     "XXX"
   ],
   "key": {
-    "C": {"item":"minecraft:carrot"},
-    "X": {"item":"celestial_core:light_fragment"}
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "X": {
+      "item": "celestial_core:light_fragment"
+    }
   },
   "result": {
     "item": "carrotlegacy:light_fragment_carrot",

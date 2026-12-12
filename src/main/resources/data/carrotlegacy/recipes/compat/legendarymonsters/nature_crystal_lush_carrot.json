@@ -1,7 +1,30 @@
 {
   "type": "minecraft:crafting_shaped",
-  "conditions": [{"type":"forge:mod_loaded","modid":"legendary_monsters"}],
-  "pattern":["III","ICI","III"],
-  "key":{"C":{"item":"minecraft:carrot"},"I":{"item":"legendary_monsters:nature_crystal_lush"}},
-  "result":{"item":"carrotlegacy:nature_crystal_lush_carrot","count":1}
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "legendary_monsters"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "legendary_monsters:nature_crystal"
+    }
+  ],
+  "pattern": [
+    "III",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "I": {
+      "item": "legendary_monsters:nature_crystal"
+    }
+  },
+  "result": {
+    "item": "carrotlegacy:nature_crystal_lush_carrot",
+    "count": 1
+  }
 }

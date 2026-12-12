@@ -4,6 +4,10 @@
     {
       "type": "forge:mod_loaded",
       "modid": "l2complements"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "l2complements:sculkium_ingot"
     }
   ],
   "pattern": [
@@ -12,8 +16,12 @@
     "III"
   ],
   "key": {
-    "C": {"item":"minecraft:carrot"},
-    "I": {"item":"l2complements:sculkium_ingot"}
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "I": {
+      "item": "l2complements:sculkium_ingot"
+    }
   },
   "result": {
     "item": "carrotlegacy:sculkium_ingot_carrot",

@@ -1,7 +1,30 @@
 {
   "type": "minecraft:crafting_shaped",
-  "conditions": [{"type":"forge:mod_loaded","modid":"mowziesmobs"}],
-  "pattern":["III","ICI","III"],
-  "key":{"C":{"item":"minecraft:carrot"},"I":{"item":"mowziesmobs:wrought_helmet"}},
-  "result":{"item":"carrotlegacy:wrought_helmet_carrot","count":1}
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mowziesmobs"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "mowziesmobs:wrought_helmet"
+    }
+  ],
+  "pattern": [
+    "III",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "I": {
+      "item": "mowziesmobs:wrought_helmet"
+    }
+  },
+  "result": {
+    "item": "carrotlegacy:wrought_helmet_carrot",
+    "count": 1
+  }
 }

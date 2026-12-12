@@ -4,6 +4,10 @@
     {
       "type": "forge:mod_loaded",
       "modid": "cataclysm"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "cataclysm:ancient_metal_ingot"
     }
   ],
   "pattern": [
@@ -12,8 +16,12 @@
     "III"
   ],
   "key": {
-    "C": {"item": "minecraft:carrot"},
-    "I": {"item": "cataclysm:ancient_metal_ingot"}
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "I": {
+      "item": "cataclysm:ancient_metal_ingot"
+    }
   },
   "result": {
     "item": "carrotlegacy:ancient_metal_ingot_carrot",

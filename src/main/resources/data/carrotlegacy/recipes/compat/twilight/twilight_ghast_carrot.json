@@ -3,18 +3,41 @@
   "recipes": [
     {
       "conditions": [
-        { "type": "forge:mod_loaded", "modid": "twilightforest" }
+        {
+          "type": "forge:mod_loaded",
+          "modid": "twilightforest"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "twilightforest:fiery_tears"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "twilightforest:ur_ghast_trophy"
+        }
       ],
       "recipe": {
         "type": "minecraft:crafting_shaped",
         "category": "misc",
-        "pattern": ["GTG", "G#G", "GGG"],
+        "pattern": [
+          "GTG",
+          "G#G",
+          "GGG"
+        ],
         "key": {
-          "G": { "item": "twilightforest:fiery_tears" },
-          "T": { "item": "twilightforest:ur_ghast_trophy" },
-          "#": { "item": "minecraft:carrot" }
+          "G": {
+            "item": "twilightforest:fiery_tears"
+          },
+          "T": {
+            "item": "twilightforest:ur_ghast_trophy"
+          },
+          "#": {
+            "item": "minecraft:carrot"
+          }
         },
-        "result": { "item": "carrotlegacy:twilight_ghast_carrot" }
+        "result": {
+          "item": "carrotlegacy:twilight_ghast_carrot"
+        }
       }
     }
   ]

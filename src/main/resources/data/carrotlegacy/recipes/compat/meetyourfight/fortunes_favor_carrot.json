@@ -1,7 +1,30 @@
 {
   "type": "minecraft:crafting_shaped",
-  "conditions": [{"type":"forge:mod_loaded","modid":"meetyourfight"}],
-  "pattern":["III","ICI","III"],
-  "key":{"C":{"item":"minecraft:carrot"},"I":{"item":"meetyourfight:fortunes_favor"}},
-  "result":{"item":"carrotlegacy:fortunes_favor_carrot","count":1}
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "meetyourfight"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "meetyourfight:fortunes_favor"
+    }
+  ],
+  "pattern": [
+    "III",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "I": {
+      "item": "meetyourfight:fortunes_favor"
+    }
+  },
+  "result": {
+    "item": "carrotlegacy:fortunes_favor_carrot",
+    "count": 1
+  }
 }

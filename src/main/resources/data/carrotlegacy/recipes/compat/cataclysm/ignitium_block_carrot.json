@@ -4,6 +4,10 @@
     {
       "type": "forge:mod_loaded",
       "modid": "cataclysm"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "cataclysm:ignitium_block"
     }
   ],
   "pattern": [
@@ -12,8 +16,12 @@
     "III"
   ],
   "key": {
-    "C": {"item": "minecraft:carrot"},
-    "I": {"item": "cataclysm:ignitium_block"}
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "I": {
+      "item": "cataclysm:ignitium_block"
+    }
   },
   "result": {
     "item": "carrotlegacy:ignitium_block_carrot",

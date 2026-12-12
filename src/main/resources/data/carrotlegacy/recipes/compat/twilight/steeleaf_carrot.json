@@ -3,17 +3,34 @@
   "recipes": [
     {
       "conditions": [
-        { "type": "forge:mod_loaded", "modid": "twilightforest" }
+        {
+          "type": "forge:mod_loaded",
+          "modid": "twilightforest"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "twilightforest:steeleaf_ingot"
+        }
       ],
       "recipe": {
         "type": "minecraft:crafting_shaped",
         "category": "misc",
-        "pattern": ["AAA", "A#A", "AAA"],
+        "pattern": [
+          "AAA",
+          "A#A",
+          "AAA"
+        ],
         "key": {
-          "A": { "item": "twilightforest:steeleaf_ingot" },
-          "#": { "item": "minecraft:carrot" }
+          "A": {
+            "item": "twilightforest:steeleaf_ingot"
+          },
+          "#": {
+            "item": "minecraft:carrot"
+          }
         },
-        "result": { "item": "carrotlegacy:steeleaf_carrot" }
+        "result": {
+          "item": "carrotlegacy:steeleaf_carrot"
+        }
       }
     }
   ]

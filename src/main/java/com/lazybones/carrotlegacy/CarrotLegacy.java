@@ -9,6 +9,7 @@ import com.lazybones.carrotlegacy.compat.eeeabsmobs.EeeabsMobsCompat;
 import com.lazybones.carrotlegacy.compat.enigmaticlegacy.EnigmaticLegacyCompat;
 import com.lazybones.carrotlegacy.compat.iceandfire.IceAndFireCompat;
 import com.lazybones.carrotlegacy.compat.l2complements.L2complementsCompat;
+import com.lazybones.carrotlegacy.compat.l2hostility.L2hostilityCompat;
 import com.lazybones.carrotlegacy.compat.legendarymonsters.LegendaryMonstersCompat;
 import com.lazybones.carrotlegacy.compat.meetyourfight.MeetYourFightCompat;
 import com.lazybones.carrotlegacy.compat.mowziesmobs.MowziesMobsCompat;
@@ -77,6 +78,9 @@ public class CarrotLegacy {
         MowziesMobsCompat.registerItems();
         EeeabsMobsCompat.EEEABSMOBS_COMPAT_ITEMS.register(modBus);
         EeeabsMobsCompat.registerItems();
+        // ========= 莱特兰-恶意 l2hostility 联动 =========
+        L2hostilityCompat.L2HOSTILITY_COMPAT_ITEMS.register(modBus);
+        L2hostilityCompat.registerItems();
         // 全局事件总线
         MinecraftForge.EVENT_BUS.register(ModEvents.class);
     }

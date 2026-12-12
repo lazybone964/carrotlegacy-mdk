@@ -4,6 +4,10 @@
     {
       "type": "forge:mod_loaded",
       "modid": "cataclysm"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "cataclysm:essence_of_the_storm"
     }
   ],
   "pattern": [
@@ -12,8 +16,12 @@
     "III"
   ],
   "key": {
-    "C": {"item": "minecraft:carrot"},
-    "I": {"item": "cataclysm:essence_of_the_storm"}
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "I": {
+      "item": "cataclysm:essence_of_the_storm"
+    }
   },
   "result": {
     "item": "carrotlegacy:essence_of_the_storm_carrot",

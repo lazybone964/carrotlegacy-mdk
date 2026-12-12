@@ -4,6 +4,10 @@
     {
       "type": "forge:mod_loaded",
       "modid": "celestial_core"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "celestial_core:sakura_fragment"
     }
   ],
   "pattern": [
@@ -12,8 +16,12 @@
     "XXX"
   ],
   "key": {
-    "C": {"item":"minecraft:carrot"},
-    "X": {"item":"celestial_core:sakura_fragment"}
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "X": {
+      "item": "celestial_core:sakura_fragment"
+    }
   },
   "result": {
     "item": "carrotlegacy:sakura_fragment_carrot",

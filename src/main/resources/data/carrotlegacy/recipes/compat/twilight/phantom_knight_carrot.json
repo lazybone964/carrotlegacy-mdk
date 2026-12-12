@@ -3,24 +3,83 @@
   "recipes": [
     {
       "conditions": [
-        { "type": "forge:mod_loaded", "modid": "twilightforest" }
+        {
+          "type": "forge:mod_loaded",
+          "modid": "twilightforest"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "twilightforest:knight_phantom_trophy"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "twilightforest:knightmetal_axe"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "twilightforest:knightmetal_boots"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "twilightforest:knightmetal_chestplate"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "twilightforest:knightmetal_helmet"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "twilightforest:knightmetal_leggings"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "twilightforest:knightmetal_pickaxe"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "twilightforest:knightmetal_sword"
+        }
       ],
       "recipe": {
         "type": "minecraft:crafting_shaped",
         "category": "misc",
-        "pattern": ["HTS", "K#P", "LBA"],
+        "pattern": [
+          "HTS",
+          "K#P",
+          "LBA"
+        ],
         "key": {
-          "H": { "item": "twilightforest:knightmetal_helmet" },
-          "T": { "item": "twilightforest:knight_phantom_trophy" },
-          "S": { "item": "twilightforest:knightmetal_sword" },
-          "K": { "item": "twilightforest:knightmetal_chestplate" },
-          "P": { "item": "twilightforest:knightmetal_pickaxe" },
-          "L": { "item": "twilightforest:knightmetal_leggings" },
-          "B": { "item": "twilightforest:knightmetal_boots" },
-          "A": { "item": "twilightforest:knightmetal_axe" },
-          "#": { "item": "minecraft:carrot" }
+          "H": {
+            "item": "twilightforest:knightmetal_helmet"
+          },
+          "T": {
+            "item": "twilightforest:knight_phantom_trophy"
+          },
+          "S": {
+            "item": "twilightforest:knightmetal_sword"
+          },
+          "K": {
+            "item": "twilightforest:knightmetal_chestplate"
+          },
+          "P": {
+            "item": "twilightforest:knightmetal_pickaxe"
+          },
+          "L": {
+            "item": "twilightforest:knightmetal_leggings"
+          },
+          "B": {
+            "item": "twilightforest:knightmetal_boots"
+          },
+          "A": {
+            "item": "twilightforest:knightmetal_axe"
+          },
+          "#": {
+            "item": "minecraft:carrot"
+          }
         },
-        "result": { "item": "carrotlegacy:phantom_knight_carrot" }
+        "result": {
+          "item": "carrotlegacy:phantom_knight_carrot"
+        }
       }
     }
   ]

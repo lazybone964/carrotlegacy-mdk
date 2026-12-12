@@ -4,6 +4,10 @@
     {
       "type": "forge:mod_loaded",
       "modid": "cataclysm"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "cataclysm:gauntlet_of_guard"
     }
   ],
   "pattern": [
@@ -12,8 +16,12 @@
     "III"
   ],
   "key": {
-    "C": {"item": "minecraft:carrot"},
-    "I": {"item": "cataclysm:gauntlet_of_guard"}
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "I": {
+      "item": "cataclysm:gauntlet_of_guard"
+    }
   },
   "result": {
     "item": "carrotlegacy:gauntlet_of_guard_carrot",

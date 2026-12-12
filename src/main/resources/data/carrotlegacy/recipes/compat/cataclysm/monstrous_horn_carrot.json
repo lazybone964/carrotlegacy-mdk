@@ -4,6 +4,10 @@
     {
       "type": "forge:mod_loaded",
       "modid": "cataclysm"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "cataclysm:monstrous_horn"
     }
   ],
   "pattern": [
@@ -12,8 +16,12 @@
     "III"
   ],
   "key": {
-    "C": {"item": "minecraft:carrot"},
-    "I": {"item": "cataclysm:monstrous_horn"}
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "I": {
+      "item": "cataclysm:monstrous_horn"
+    }
   },
   "result": {
     "item": "carrotlegacy:monstrous_horn_carrot",

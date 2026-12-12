@@ -3,6 +3,10 @@
     {
       "type": "forge:mod_loaded",
       "modid": "enigmaticlegacy"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:etherium_ingot"
     }
   ],
   "type": "minecraft:crafting_shaped",

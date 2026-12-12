@@ -9,6 +9,7 @@ import com.lazybones.carrotlegacy.compat.bomd.BossesOfMassDestructionCompat;
 import com.lazybones.carrotlegacy.compat.celestialcore.CelestialCoreCompat;
 import com.lazybones.carrotlegacy.compat.eeeabsmobs.EeeabsMobsCompat;
 import com.lazybones.carrotlegacy.compat.l2complements.L2complementsCompat;
+import com.lazybones.carrotlegacy.compat.l2hostility.L2hostilityCompat;
 import com.lazybones.carrotlegacy.compat.legendarymonsters.LegendaryMonstersCompat;
 import com.lazybones.carrotlegacy.compat.meetyourfight.MeetYourFightCompat;
 import com.lazybones.carrotlegacy.compat.mowziesmobs.MowziesMobsCompat;
@@ -72,6 +73,31 @@ public class CarrotAttributeHelper {
     public static final UUID UUID_HEART_OF_THE_SEA_CARROT = UUID.fromString("11111111-1111-1111-1111-111111111128");
     public static final UUID UUID_OBSIDIAN_CARROT = UUID.fromString("11111111-1111-1111-1111-111111111129");
     public static final UUID UUID_CRYING_OBSIDIAN_CARROT = UUID.fromString("11111111-1111-1111-1111-11111111112a");
+
+    // -------- 莱特兰-恶意 联动（静态属性部分，c0000001 段 04~24）----------
+    public static final UUID UUID_L2H_CHAOS_INGOT = UUID.fromString("c0000001-0000-0000-0000-000000000004");
+    public static final UUID UUID_L2H_MIRACLE_INGOT = UUID.fromString("c0000001-0000-0000-0000-000000000005");
+    public static final UUID UUID_L2H_MIRACLE_POWDER = UUID.fromString("c0000001-0000-0000-0000-000000000006");
+    public static final UUID UUID_L2H_HOSTILITY_ESSENCE = UUID.fromString("c0000001-0000-0000-0000-000000000007");
+    public static final UUID UUID_L2H_CHAOS_BLOCK = UUID.fromString("c0000001-0000-0000-0000-000000000008");
+    public static final UUID UUID_L2H_MIRACLE_BLOCK = UUID.fromString("c0000001-0000-0000-0000-000000000009");
+    public static final UUID UUID_L2H_REGENERATE = UUID.fromString("c0000001-0000-0000-0000-00000000000a");
+    public static final UUID UUID_L2H_PROTECTION = UUID.fromString("c0000001-0000-0000-0000-00000000000b");
+    public static final UUID UUID_L2H_SPEEDY = UUID.fromString("c0000001-0000-0000-0000-00000000000c");
+    public static final UUID UUID_L2H_TANK = UUID.fromString("c0000001-0000-0000-0000-00000000000d");
+    public static final UUID UUID_L2H_WITHERING = UUID.fromString("c0000001-0000-0000-0000-00000000000e");
+    public static final UUID UUID_L2H_FIERY = UUID.fromString("c0000001-0000-0000-0000-00000000000f");
+    public static final UUID UUID_L2H_DRAIN = UUID.fromString("c0000001-0000-0000-0000-000000000010");
+    public static final UUID UUID_L2H_REFLECT = UUID.fromString("c0000001-0000-0000-0000-000000000011");
+    public static final UUID UUID_L2H_DEMENTOR = UUID.fromString("c0000001-0000-0000-0000-000000000012");
+    public static final UUID UUID_L2H_DISPELLING = UUID.fromString("c0000001-0000-0000-0000-000000000013");
+    public static final UUID UUID_L2H_FREEZING = UUID.fromString("c0000001-0000-0000-0000-000000000014");
+    public static final UUID UUID_L2H_ADAPTIVE = UUID.fromString("c0000001-0000-0000-0000-000000000015");
+    public static final UUID UUID_L2H_CORROSION = UUID.fromString("c0000001-0000-0000-0000-000000000016");
+    public static final UUID UUID_L2H_EROSION = UUID.fromString("c0000001-0000-0000-0000-000000000017");
+    public static final UUID UUID_L2H_UNDYING = UUID.fromString("c0000001-0000-0000-0000-000000000018");
+    public static final UUID UUID_L2H_CURSED = UUID.fromString("c0000001-0000-0000-0000-000000000019");
+    public static final UUID UUID_L2H_SOUL_BURNER = UUID.fromString("c0000001-0000-0000-0000-00000000001a");
 
     private static Map<String, CarrotBonusEntry> createCarrotBonusMap() {
         // 使用LinkedHashMap保持定义顺序，生成的配置文件按胡萝卜顺序排列，便于查阅
@@ -187,7 +213,7 @@ public class CarrotAttributeHelper {
                 .addBonus(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH,
                         CarrotConfig.mod(UUID_NETHER_STAR_CARROT, "nether_star_carrot_hp",0.22D, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_FIRE_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(UUID_NETHER_STAR_CARROT, "nether_star_carrot_fireresist",0.20D, AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(UUID_NETHER_STAR_CARROT, "nether_star_carrot_fireresist",0.20D, AttributeModifier.Operation.ADDITION)));
 
 // ============回响碎片胡萝卜 ate_mod_echo_shard_carrot============
         map.put("ate_mod_echo_shard_carrot", new CarrotBonusEntry()
@@ -214,14 +240,14 @@ public class CarrotAttributeHelper {
         // ============黑曜石胡萝卜 ate_mod_obsidian_carrot ============
         map.put("ate_mod_obsidian_carrot", new CarrotBonusEntry()
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(UUID_OBSIDIAN_CARROT, "obsidian_carrot_dmg_resist",0.08D, AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(UUID_OBSIDIAN_CARROT, "obsidian_carrot_dmg_resist",0.08D, AttributeModifier.Operation.ADDITION)));
 
 // ============哭泣黑曜石胡萝卜 ate_mod_crying_obsidian_carrot ============
         map.put("ate_mod_crying_obsidian_carrot", new CarrotBonusEntry()
                 .addBonus(ModAttributes.GENERIC_EXPLOSION_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(UUID_CRYING_OBSIDIAN_CARROT, "crying_obsidian_carrot_explosion_resist",0.10D, AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(UUID_CRYING_OBSIDIAN_CARROT, "crying_obsidian_carrot_explosion_resist",0.10D, AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_NETHER_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(UUID_CRYING_OBSIDIAN_CARROT, "crying_obsidian_carrot_nether_resist",0.06D, AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(UUID_CRYING_OBSIDIAN_CARROT, "crying_obsidian_carrot_nether_resist",0.06D, AttributeModifier.Operation.ADDITION)));
         // ====================== 暮色森林联动胡萝卜 全部永久属性实装 ======================
 //铁木胡萝卜
         map.put("ate_carrotlegacy_ironwood_carrot", new CarrotBonusEntry()
@@ -368,14 +394,14 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE.get(),
                         CarrotConfig.mod(EnigmaticLegacyCompat.UUID_INFERNIUM_CARROT, "infernium_carrot_alldmg",0.07D, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_FIRE_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(EnigmaticLegacyCompat.UUID_INFERNIUM_CARROT, "infernium_carrot_fireresist",0.08D, AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(EnigmaticLegacyCompat.UUID_INFERNIUM_CARROT, "infernium_carrot_fireresist",0.08D, AttributeModifier.Operation.ADDITION)));
 
 //附魔极恶胡萝卜
         map.put("ate_carrotlegacy_ench_infernium_carrot", new CarrotBonusEntry()
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE.get(),
                         CarrotConfig.mod(EnigmaticLegacyCompat.UUID_ENC_INFERNIUM_CARROT, "ench_infernium_carrot_alldmg",0.12D, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_FIRE_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(EnigmaticLegacyCompat.UUID_ENC_INFERNIUM_CARROT, "ench_infernium_carrot_fireresist",0.13D, AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(EnigmaticLegacyCompat.UUID_ENC_INFERNIUM_CARROT, "ench_infernium_carrot_fireresist",0.13D, AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_MAGIC_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(EnigmaticLegacyCompat.UUID_ENC_INFERNIUM_CARROT, "ench_infernium_carrot_magic",0.06D, AttributeModifier.Operation.MULTIPLY_BASE)));
 
@@ -407,7 +433,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE.get(),
                         CarrotConfig.mod(EnigmaticLegacyCompat.UUID_SCROLL_CARROT, "scroll_carrot_alldmg",0.10D, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_LIFESTEAL_PERCENT.get(),
-                        CarrotConfig.mod(EnigmaticLegacyCompat.UUID_SCROLL_CARROT, "scroll_carrot_lifesteal",0.10D, AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(EnigmaticLegacyCompat.UUID_SCROLL_CARROT, "scroll_carrot_lifesteal",0.10D, AttributeModifier.Operation.ADDITION)));
 
 //古书胡萝卜【已修改】
         map.put("ate_carrotlegacy_ancient_tome_carrot", new CarrotBonusEntry()
@@ -416,7 +442,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_LUCK_PERCENT.get(),
                         CarrotConfig.mod(EnigmaticLegacyCompat.UUID_ANCIENT_TOME_CARROT, "ancient_tome_carrot_luck",0.10D, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(EnigmaticLegacyCompat.UUID_ANCIENT_TOME_CARROT, "ancient_tome_carrot_all_resist",0.15D, AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(EnigmaticLegacyCompat.UUID_ANCIENT_TOME_CARROT, "ancient_tome_carrot_all_resist",0.15D, AttributeModifier.Operation.ADDITION)));
 
 //灵液胡萝卜【已修改】
         map.put("ate_carrotlegacy_elixir_carrot", new CarrotBonusEntry()
@@ -430,7 +456,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE.get(),
                         CarrotConfig.mod(EnigmaticLegacyCompat.UUID_COSMIC_ACCESSORY_CARROT, "cosmic_acc_carrot_alldmg",0.25D, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_LIFESTEAL_PERCENT.get(),
-                        CarrotConfig.mod(EnigmaticLegacyCompat.UUID_COSMIC_ACCESSORY_CARROT, "cosmic_acc_carrot_lifesteal",0.10D, AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(EnigmaticLegacyCompat.UUID_COSMIC_ACCESSORY_CARROT, "cosmic_acc_carrot_lifesteal",0.10D, AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_LUCK_PERCENT.get(),
                         CarrotConfig.mod(EnigmaticLegacyCompat.UUID_COSMIC_ACCESSORY_CARROT, "cosmic_acc_carrot_luck",0.10D, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ARMOR_PERCENT.get(),
@@ -444,7 +470,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE.get(),
                         CarrotConfig.mod(CelestialCoreCompat.UUID_DEATH_ESSENCE_CARROT,"death_essence_carrot_damage",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_LIFESTEAL_PERCENT.get(),
-                        CarrotConfig.mod(CelestialCoreCompat.UUID_DEATH_ESSENCE_CARROT,"death_essence_carrot_lifesteal",0.15,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(CelestialCoreCompat.UUID_DEATH_ESSENCE_CARROT,"death_essence_carrot_lifesteal",0.15,AttributeModifier.Operation.ADDITION)));
 
         // earth_core_carrot 大地核心胡萝卜
         map.put("ate_carrotlegacy_earth_core_carrot", new CarrotBonusEntry()
@@ -515,9 +541,9 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_ARMOR_PERCENT.get(),
                         CarrotConfig.mod(CelestialCoreCompat.UUID_PURE_NETHER_STAR_CARROT,"pure_nether_star_carrot_armor",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_FIRE_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CelestialCoreCompat.UUID_PURE_NETHER_STAR_CARROT,"pure_nether_star_carrot_fireresist",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(CelestialCoreCompat.UUID_PURE_NETHER_STAR_CARROT,"pure_nether_star_carrot_fireresist",0.10,AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_NETHER_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CelestialCoreCompat.UUID_PURE_NETHER_STAR_CARROT,"pure_nether_star_carrot_nether_dmg",0.15,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(CelestialCoreCompat.UUID_PURE_NETHER_STAR_CARROT,"pure_nether_star_carrot_nether_dmg",0.15,AttributeModifier.Operation.ADDITION)));
 
         // sakura_fragment_carrot 樱花碎片胡萝卜
         map.put("ate_carrotlegacy_sakura_fragment_carrot", new CarrotBonusEntry()
@@ -547,14 +573,14 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(CelestialCoreCompat.UUID_SHULKER_SCRAP_CARROT,"shulker_scrap_carrot_toughness",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_FALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CelestialCoreCompat.UUID_SHULKER_SCRAP_CARROT,"shulker_scrap_carrot_fallresist",0.20,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(CelestialCoreCompat.UUID_SHULKER_SCRAP_CARROT,"shulker_scrap_carrot_fallresist",0.20,AttributeModifier.Operation.ADDITION)));
 
         // soaring_wings_carrot 翱翔之翼胡萝卜
         map.put("ate_carrotlegacy_soaring_wings_carrot", new CarrotBonusEntry()
                 .addBonus(ModAttributes.GENERIC_FLY_SPEED_PERCENT.get(),
                         CarrotConfig.mod(CelestialCoreCompat.UUID_SOARING_WINGS_CARROT,"soaring_wings_carrot_fly_speed",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_FALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CelestialCoreCompat.UUID_SOARING_WINGS_CARROT,"soaring_wings_carrot_fallresist",0.10,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(CelestialCoreCompat.UUID_SOARING_WINGS_CARROT,"soaring_wings_carrot_fallresist",0.10,AttributeModifier.Operation.ADDITION)));
 
         // the_end_dust_carrot 末地尘胡萝卜
         map.put("ate_carrotlegacy_the_end_dust_carrot", new CarrotBonusEntry()
@@ -597,7 +623,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_ABYSSAL_EGG_CARROT, "abyssal_egg_tough", 0.40, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_ABYSSAL_EGG_CARROT, "abyssal_egg_all_resist", 0.10, AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(CataclysmCompat.UUID_ABYSSAL_EGG_CARROT, "abyssal_egg_all_resist", 0.10, AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_AQUATIC_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_ABYSSAL_EGG_CARROT, "abyssal_egg_aquatic", 0.40, AttributeModifier.Operation.MULTIPLY_BASE)));
@@ -611,7 +637,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_ANCIENT_METAL_INGOT_CARROT, "ancient_metal_ingot_tough", 0.40, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_ANCIENT_METAL_INGOT_CARROT, "ancient_metal_ingot_all_resist", 0.10, AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(CataclysmCompat.UUID_ANCIENT_METAL_INGOT_CARROT, "ancient_metal_ingot_all_resist", 0.10, AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_REGENERATION_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_ANCIENT_METAL_INGOT_CARROT, "ancient_metal_ingot_regen", 0.20, AttributeModifier.Operation.MULTIPLY_BASE)));
@@ -626,7 +652,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_ANCIENT_METAL_BLOCK_CARROT, "ancient_metal_block_tough", 1.00, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_ANCIENT_METAL_BLOCK_CARROT, "ancient_metal_block_all_resist", 0.20, AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(CataclysmCompat.UUID_ANCIENT_METAL_BLOCK_CARROT, "ancient_metal_block_all_resist", 0.20, AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_REGENERATION_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_ANCIENT_METAL_BLOCK_CARROT, "ancient_metal_block_regen", 0.30, AttributeModifier.Operation.MULTIPLY_BASE)));
@@ -640,10 +666,10 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_CURSIUM_INGOT_CARROT, "cursium_ingot_tough", 0.40, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_CURSIUM_INGOT_CARROT, "cursium_ingot_all_resist", 0.10, AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(CataclysmCompat.UUID_CURSIUM_INGOT_CARROT, "cursium_ingot_all_resist", 0.10, AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_LIFESTEAL_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_CURSIUM_INGOT_CARROT, "cursium_ingot_lifesteal", 0.25, AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(CataclysmCompat.UUID_CURSIUM_INGOT_CARROT, "cursium_ingot_lifesteal", 0.25, AttributeModifier.Operation.ADDITION)));
 
         // cursium_block_carrot 诅咒块【附魔】
         map.put("ate_carrotlegacy_cursium_block_carrot", new CarrotBonusEntry()
@@ -654,10 +680,10 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_CURSIUM_BLOCK_CARROT, "cursium_block_tough", 1.00, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_CURSIUM_BLOCK_CARROT, "cursium_block_all_resist", 0.20, AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(CataclysmCompat.UUID_CURSIUM_BLOCK_CARROT, "cursium_block_all_resist", 0.20, AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_LIFESTEAL_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_CURSIUM_BLOCK_CARROT, "cursium_block_lifesteal", 0.40, AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(CataclysmCompat.UUID_CURSIUM_BLOCK_CARROT, "cursium_block_lifesteal", 0.40, AttributeModifier.Operation.ADDITION)));
 
         // essence_of_the_storm_carrot 风暴精华【普通无附魔】
         map.put("ate_carrotlegacy_essence_storm_carrot", new CarrotBonusEntry()
@@ -668,7 +694,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_ESSENCE_STORM_CARROT, "essence_storm_tough", 0.40, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_ESSENCE_STORM_CARROT, "essence_storm_all_resist", 0.10, AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(CataclysmCompat.UUID_ESSENCE_STORM_CARROT, "essence_storm_all_resist", 0.10, AttributeModifier.Operation.ADDITION))
                 //专属：攻击速度+水生伤害
                 .addBonus(Attributes.ATTACK_SPEED,
                         CarrotConfig.mod(CataclysmCompat.UUID_ESSENCE_STORM_CARROT, "essence_storm_atkspd",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -684,7 +710,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_GAUNTLET_GUARD_CARROT, "gauntlet_guard_tough", 0.40, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_GAUNTLET_GUARD_CARROT, "gauntlet_guard_all_resist", 0.10, AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(CataclysmCompat.UUID_GAUNTLET_GUARD_CARROT, "gauntlet_guard_all_resist", 0.10, AttributeModifier.Operation.ADDITION))
                 //专属幸运
                 .addBonus(ModAttributes.GENERIC_LUCK_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_GAUNTLET_GUARD_CARROT, "gauntlet_guard_luck",0.20,AttributeModifier.Operation.MULTIPLY_BASE)));
@@ -698,10 +724,10 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_IGNITIUM_INGOT_CARROT, "ignitium_ingot_tough", 0.40, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_IGNITIUM_INGOT_CARROT, "ignitium_ingot_all_resist", 0.10, AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(CataclysmCompat.UUID_IGNITIUM_INGOT_CARROT, "ignitium_ingot_all_resist", 0.10, AttributeModifier.Operation.ADDITION))
                 //专属：火焰抗性、燃烧目标增伤
                 .addBonus(ModAttributes.GENERIC_FIRE_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_IGNITIUM_INGOT_CARROT, "ignitium_ingot_fireresist",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(CataclysmCompat.UUID_IGNITIUM_INGOT_CARROT, "ignitium_ingot_fireresist",0.20,AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_BURNING_TARGET_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_IGNITIUM_INGOT_CARROT, "ignitium_ingot_burning_dmg",0.20,AttributeModifier.Operation.MULTIPLY_BASE)));
 
@@ -714,10 +740,10 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_IGNITIUM_BLOCK_CARROT, "ignitium_block_tough", 1.00, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_IGNITIUM_BLOCK_CARROT, "ignitium_block_all_resist", 0.20, AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(CataclysmCompat.UUID_IGNITIUM_BLOCK_CARROT, "ignitium_block_all_resist", 0.20, AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_FIRE_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_IGNITIUM_BLOCK_CARROT, "ignitium_block_fireresist",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(CataclysmCompat.UUID_IGNITIUM_BLOCK_CARROT, "ignitium_block_fireresist",0.40,AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_BURNING_TARGET_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_IGNITIUM_BLOCK_CARROT, "ignitium_block_burning_dmg",0.20,AttributeModifier.Operation.MULTIPLY_BASE)));
 
@@ -730,7 +756,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_MONSTROUS_HORN_CARROT, "monstrous_horn_tough", 0.40, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_MONSTROUS_HORN_CARROT, "monstrous_horn_all_resist", 0.10, AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(CataclysmCompat.UUID_MONSTROUS_HORN_CARROT, "monstrous_horn_all_resist", 0.10, AttributeModifier.Operation.ADDITION))
                 //专属：最大生命值+50%，再生+20%
                 .addBonus(Attributes.MAX_HEALTH,
                         CarrotConfig.mod(CataclysmCompat.UUID_MONSTROUS_HORN_CARROT, "monstrous_horn_maxhp",0.50,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -746,10 +772,10 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_WITHERITE_INGOT_CARROT, "witherite_ingot_tough", 0.40, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_WITHERITE_INGOT_CARROT, "witherite_ingot_all_resist", 0.10, AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(CataclysmCompat.UUID_WITHERITE_INGOT_CARROT, "witherite_ingot_all_resist", 0.10, AttributeModifier.Operation.ADDITION))
                 //专属 凋灵抗性+飞行速度
                 .addBonus(ModAttributes.GENERIC_WITHER_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_WITHERITE_INGOT_CARROT, "witherite_ingot_wither_resist",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(CataclysmCompat.UUID_WITHERITE_INGOT_CARROT, "witherite_ingot_wither_resist",0.20,AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_FLY_SPEED_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_WITHERITE_INGOT_CARROT, "witherite_ingot_fly_speed",0.20,AttributeModifier.Operation.MULTIPLY_BASE)));
 
@@ -762,10 +788,10 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_WITHERITE_BLOCK_CARROT, "witherite_block_tough", 1.00, AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_WITHERITE_BLOCK_CARROT, "witherite_block_all_resist", 0.20, AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(CataclysmCompat.UUID_WITHERITE_BLOCK_CARROT, "witherite_block_all_resist", 0.20, AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_WITHER_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(CataclysmCompat.UUID_WITHERITE_BLOCK_CARROT, "witherite_block_wither_resist",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(CataclysmCompat.UUID_WITHERITE_BLOCK_CARROT, "witherite_block_wither_resist",0.40,AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_FLY_SPEED_PERCENT.get(),
                         CarrotConfig.mod(CataclysmCompat.UUID_WITHERITE_BLOCK_CARROT, "witherite_block_fly_speed",0.40,AttributeModifier.Operation.MULTIPLY_BASE)));
         // ====================== 灾变联动胡萝卜 结束 ======================
@@ -781,7 +807,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONBONE_CARROT, "dragonbone_tough",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONBONE_CARROT, "dragonbone_all_resist",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONBONE_CARROT, "dragonbone_all_resist",0.10,AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_UNDEAD_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONBONE_CARROT, "dragonbone_undead_dmg",0.30,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -798,7 +824,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONBONE_BLOCK_CARROT, "dragonbone_block_tough",1.00,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONBONE_BLOCK_CARROT, "dragonbone_block_all_resist",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONBONE_BLOCK_CARROT, "dragonbone_block_all_resist",0.20,AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_UNDEAD_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONBONE_BLOCK_CARROT, "dragonbone_block_undead_dmg",0.50,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -814,14 +840,14 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_FIRE_INGOT_CARROT, "ds_fire_ingot_tough",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_FIRE_INGOT_CARROT, "ds_fire_ingot_all_resist",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_FIRE_INGOT_CARROT, "ds_fire_ingot_all_resist",0.10,AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_DAY_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_FIRE_INGOT_CARROT, "ds_fire_ingot_day_dmg",0.30,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_BURNING_TARGET_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_FIRE_INGOT_CARROT, "ds_fire_ingot_burning_dmg",0.30,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_FIRE_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_FIRE_INGOT_CARROT, "ds_fire_ingot_fire_resist",0.25,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_FIRE_INGOT_CARROT, "ds_fire_ingot_fire_resist",0.25,AttributeModifier.Operation.ADDITION)));
 
         // dragonsteel_fire_block_carrot 火龙钢块附魔
         map.put("ate_carrotlegacy_dragonsteel_fire_block_carrot", new CarrotBonusEntry()
@@ -832,14 +858,14 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_FIRE_BLOCK_CARROT, "ds_fire_block_tough",1.00,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_FIRE_BLOCK_CARROT, "ds_fire_block_all_resist",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_FIRE_BLOCK_CARROT, "ds_fire_block_all_resist",0.20,AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_DAY_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_FIRE_BLOCK_CARROT, "ds_fire_block_day_dmg",0.50,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_BURNING_TARGET_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_FIRE_BLOCK_CARROT, "ds_fire_block_burning_dmg",0.50,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_FIRE_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_FIRE_BLOCK_CARROT, "ds_fire_block_fire_resist",0.45,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_FIRE_BLOCK_CARROT, "ds_fire_block_fire_resist",0.45,AttributeModifier.Operation.ADDITION)));
 
         // dragonsteel_ice_ingot_carrot 冰龙钢锭普通
         map.put("ate_carrotlegacy_dragonsteel_ice_ingot_carrot", new CarrotBonusEntry()
@@ -850,12 +876,12 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_ICE_INGOT_CARROT, "ds_ice_ingot_tough",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_ICE_INGOT_CARROT, "ds_ice_ingot_all_resist",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_ICE_INGOT_CARROT, "ds_ice_ingot_all_resist",0.10,AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_NIGHT_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_ICE_INGOT_CARROT, "ds_ice_ingot_night_dmg",0.30,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_FALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_ICE_INGOT_CARROT, "ds_ice_ingot_fall_resist",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_ICE_INGOT_CARROT, "ds_ice_ingot_fall_resist",0.25,AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_SWIM_SPEED_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_ICE_INGOT_CARROT, "ds_ice_ingot_swim",0.20,AttributeModifier.Operation.MULTIPLY_BASE)));
 
@@ -868,12 +894,12 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_ICE_BLOCK_CARROT, "ds_ice_block_tough",1.00,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_ICE_BLOCK_CARROT, "ds_ice_block_all_resist",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_ICE_BLOCK_CARROT, "ds_ice_block_all_resist",0.20,AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_NIGHT_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_ICE_BLOCK_CARROT, "ds_ice_block_night_dmg",0.50,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_FALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_ICE_BLOCK_CARROT, "ds_ice_block_fall_resist",0.45,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_ICE_BLOCK_CARROT, "ds_ice_block_fall_resist",0.45,AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_SWIM_SPEED_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_ICE_BLOCK_CARROT, "ds_ice_block_swim",0.35,AttributeModifier.Operation.MULTIPLY_BASE)));
 
@@ -886,7 +912,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_LIGHTNING_INGOT_CARROT, "ds_light_ingot_tough",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_LIGHTNING_INGOT_CARROT, "ds_light_ingot_all_resist",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_LIGHTNING_INGOT_CARROT, "ds_light_ingot_all_resist",0.10,AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_DAY_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_LIGHTNING_INGOT_CARROT, "ds_light_ingot_day_dmg",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -904,7 +930,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_LIGHTNING_BLOCK_CARROT, "ds_light_block_tough",1.00,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_LIGHTNING_BLOCK_CARROT, "ds_light_block_all_resist",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_LIGHTNING_BLOCK_CARROT, "ds_light_block_all_resist",0.20,AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_DAY_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DRAGONSTEEL_LIGHTNING_BLOCK_CARROT, "ds_light_block_day_dmg",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -922,14 +948,14 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_FIRE_DRAGON_BLOOD_CARROT, "fire_blood_tough",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_FIRE_DRAGON_BLOOD_CARROT, "fire_blood_all_resist",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(IceAndFireCompat.UUID_FIRE_DRAGON_BLOOD_CARROT, "fire_blood_all_resist",0.10,AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_DAY_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_FIRE_DRAGON_BLOOD_CARROT, "fire_blood_day_dmg",0.35,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_BURNING_TARGET_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_FIRE_DRAGON_BLOOD_CARROT, "fire_blood_burning_dmg",0.35,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_FIRE_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_FIRE_DRAGON_BLOOD_CARROT, "fire_blood_fire_resist",0.30,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(IceAndFireCompat.UUID_FIRE_DRAGON_BLOOD_CARROT, "fire_blood_fire_resist",0.30,AttributeModifier.Operation.ADDITION)));
 
         // ice_dragon_blood_carrot 冰龙血普通
         map.put("ate_carrotlegacy_ice_dragon_blood_carrot", new CarrotBonusEntry()
@@ -940,12 +966,12 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_ICE_DRAGON_BLOOD_CARROT, "ice_blood_tough",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_ICE_DRAGON_BLOOD_CARROT, "ice_blood_all_resist",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(IceAndFireCompat.UUID_ICE_DRAGON_BLOOD_CARROT, "ice_blood_all_resist",0.10,AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_NIGHT_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_ICE_DRAGON_BLOOD_CARROT, "ice_blood_night_dmg",0.35,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_FALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_ICE_DRAGON_BLOOD_CARROT, "ice_blood_fall_resist",0.30,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(IceAndFireCompat.UUID_ICE_DRAGON_BLOOD_CARROT, "ice_blood_fall_resist",0.30,AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_SWIM_SPEED_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_ICE_DRAGON_BLOOD_CARROT, "ice_blood_swim",0.25,AttributeModifier.Operation.MULTIPLY_BASE)));
 
@@ -958,7 +984,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_LIGHTNING_DRAGON_BLOOD_CARROT, "light_blood_tough",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_LIGHTNING_DRAGON_BLOOD_CARROT, "light_blood_all_resist",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(IceAndFireCompat.UUID_LIGHTNING_DRAGON_BLOOD_CARROT, "light_blood_all_resist",0.10,AttributeModifier.Operation.ADDITION))
                 //专属
                 .addBonus(ModAttributes.GENERIC_DAY_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_LIGHTNING_DRAGON_BLOOD_CARROT, "light_blood_day_dmg",0.30,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -978,7 +1004,7 @@ public class CarrotAttributeHelper {
         // deathworm_tooth_carrot 死亡蠕虫牙
         map.put("ate_carrotlegacy_deathworm_tooth_carrot", new CarrotBonusEntry()
                 .addBonus(ModAttributes.GENERIC_LIFESTEAL_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_DEATHWORM_TOOTH_CARROT, "deathworm_tooth_lifesteal",0.18,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(IceAndFireCompat.UUID_DEATHWORM_TOOTH_CARROT, "deathworm_tooth_lifesteal",0.18,AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_MINING_SPEED_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_DEATHWORM_TOOTH_CARROT, "deathworm_tooth_mining",0.15,AttributeModifier.Operation.MULTIPLY_BASE)));
 
@@ -1008,7 +1034,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_AQUATIC_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(IceAndFireCompat.UUID_SEA_SERPENT_TOOTH_CARROT, "seaserpent_tooth_aquatic",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_LIFESTEAL_PERCENT.get(),
-                        CarrotConfig.mod(IceAndFireCompat.UUID_SEA_SERPENT_TOOTH_CARROT, "seaserpent_tooth_lifesteal",0.15,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(IceAndFireCompat.UUID_SEA_SERPENT_TOOTH_CARROT, "seaserpent_tooth_lifesteal",0.15,AttributeModifier.Operation.ADDITION)));
 
         // siren_tear_carrot 塞壬之泪
         map.put("ate_carrotlegacy_siren_tear_carrot", new CarrotBonusEntry()
@@ -1044,7 +1070,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(L2complementsCompat.UUID_ETERNIUM_INGOT_CARROT, "eternium_ingot_tough",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(L2complementsCompat.UUID_ETERNIUM_INGOT_CARROT, "eternium_ingot_all_resist",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(L2complementsCompat.UUID_ETERNIUM_INGOT_CARROT, "eternium_ingot_all_resist",0.10,AttributeModifier.Operation.ADDITION))
                 //专属：幸运+15%
                 .addBonus(ModAttributes.GENERIC_LUCK_PERCENT.get(),
                         CarrotConfig.mod(L2complementsCompat.UUID_ETERNIUM_INGOT_CARROT, "eternium_ingot_luck",0.15,AttributeModifier.Operation.MULTIPLY_BASE)));
@@ -1058,7 +1084,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(L2complementsCompat.UUID_ETERNIUM_BLOCK_CARROT, "eternium_block_tough",0.60,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(L2complementsCompat.UUID_ETERNIUM_BLOCK_CARROT, "eternium_block_all_resist",0.15,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(L2complementsCompat.UUID_ETERNIUM_BLOCK_CARROT, "eternium_block_all_resist",0.15,AttributeModifier.Operation.ADDITION))
                 //专属：幸运+25%
                 .addBonus(ModAttributes.GENERIC_LUCK_PERCENT.get(),
                         CarrotConfig.mod(L2complementsCompat.UUID_ETERNIUM_BLOCK_CARROT, "eternium_block_luck",0.25,AttributeModifier.Operation.MULTIPLY_BASE)));
@@ -1094,12 +1120,12 @@ public class CarrotAttributeHelper {
         // shulkerate_ingot_carrot｜潜影锭普通，无四基础，仅专属
         map.put("ate_carrotlegacy_shulkerate_ingot_carrot", new CarrotBonusEntry()
                 .addBonus(ModAttributes.GENERIC_FALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(L2complementsCompat.UUID_SHULKERATE_INGOT_CARROT, "shulkerate_ingot_fallresist",0.40,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(L2complementsCompat.UUID_SHULKERATE_INGOT_CARROT, "shulkerate_ingot_fallresist",0.40,AttributeModifier.Operation.ADDITION)));
 
         // shulkerate_block_carrot｜附魔潜影块，无四基础，仅专属
         map.put("ate_carrotlegacy_shulkerate_block_carrot", new CarrotBonusEntry()
                 .addBonus(ModAttributes.GENERIC_FALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(L2complementsCompat.UUID_SHULKERATE_BLOCK_CARROT, "shulkerate_block_fallresist",0.60,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(L2complementsCompat.UUID_SHULKERATE_BLOCK_CARROT, "shulkerate_block_fallresist",0.60,AttributeModifier.Operation.ADDITION)));
         // ====================== l2complements 莱特兰‑恶意扩展联动胡萝卜 结束 ======================
         // ====================== MeetYourFight 迎战强敌联动胡萝卜 开始 ======================
         // mossy_tooth_carrot｜苔藓巨牙【前期BOSS，压低基础四属性】
@@ -1111,7 +1137,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(MeetYourFightCompat.UUID_MOSSY_TOOTH_CARROT, "mossy_tooth_tough",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(MeetYourFightCompat.UUID_MOSSY_TOOTH_CARROT, "mossy_tooth_all_resist",0.05,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(MeetYourFightCompat.UUID_MOSSY_TOOTH_CARROT, "mossy_tooth_all_resist",0.05,AttributeModifier.Operation.ADDITION))
                 //专属：水生伤害+20%，亡灵伤害+15%
                 .addBonus(ModAttributes.GENERIC_AQUATIC_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(MeetYourFightCompat.UUID_MOSSY_TOOTH_CARROT, "mossy_tooth_aquatic",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -1127,7 +1153,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(MeetYourFightCompat.UUID_PHANTOPLASM_CARROT, "phantoplasm_tough",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(MeetYourFightCompat.UUID_PHANTOPLASM_CARROT, "phantoplasm_all_resist",0.05,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(MeetYourFightCompat.UUID_PHANTOPLASM_CARROT, "phantoplasm_all_resist",0.05,AttributeModifier.Operation.ADDITION))
                 //专属：魔法伤害+20%，夜间伤害+15%
                 .addBonus(ModAttributes.GENERIC_MAGIC_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(MeetYourFightCompat.UUID_PHANTOPLASM_CARROT, "phantoplasm_magic",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -1143,7 +1169,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(MeetYourFightCompat.UUID_FORTUNES_FAVOR_CARROT, "fortunes_favor_tough",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(MeetYourFightCompat.UUID_FORTUNES_FAVOR_CARROT, "fortunes_favor_all_resist",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(MeetYourFightCompat.UUID_FORTUNES_FAVOR_CARROT, "fortunes_favor_all_resist",0.10,AttributeModifier.Operation.ADDITION))
                 //专属：幸运+30%，全伤害额外+12%
                 .addBonus(ModAttributes.GENERIC_LUCK_PERCENT.get(),
                         CarrotConfig.mod(MeetYourFightCompat.UUID_FORTUNES_FAVOR_CARROT, "fortunes_favor_luck",0.30,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -1159,12 +1185,12 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(MeetYourFightCompat.UUID_VIOLET_BLOOM_CARROT, "violet_bloom_tough",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(MeetYourFightCompat.UUID_VIOLET_BLOOM_CARROT, "violet_bloom_all_resist",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(MeetYourFightCompat.UUID_VIOLET_BLOOM_CARROT, "violet_bloom_all_resist",0.10,AttributeModifier.Operation.ADDITION))
                 //专属：飞行速度+22%，近战吸血+18%
                 .addBonus(net.minecraft.world.entity.ai.attributes.Attributes.FLYING_SPEED,
                         CarrotConfig.mod(MeetYourFightCompat.UUID_VIOLET_BLOOM_CARROT, "violet_bloom_speed",0.2,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_LIFESTEAL_PERCENT.get(),
-                        CarrotConfig.mod(MeetYourFightCompat.UUID_VIOLET_BLOOM_CARROT, "violet_bloom_lifesteal",0.2,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(MeetYourFightCompat.UUID_VIOLET_BLOOM_CARROT, "violet_bloom_lifesteal",0.2,AttributeModifier.Operation.ADDITION)));
         // ====================== MeetYourFight 迎战强敌联动胡萝卜 结束 ======================
         // ====================== Aquaculture2 水产业2联动胡萝卜 开始 ======================
         // neptunium_ingot_carrot｜海王锭‑普通版【移除四基础，仅保留海洋专属】
@@ -1193,7 +1219,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_AIR_RUNE_CARROT, "air_rune_tough",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_AIR_RUNE_CARROT, "air_rune_all_resist",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_AIR_RUNE_CARROT, "air_rune_all_resist",0.10,AttributeModifier.Operation.ADDITION))
                 //专属：综合飞行速度+30%，移动速度+20%
                 .addBonus(ModAttributes.GENERIC_FLY_SPEED_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_AIR_RUNE_CARROT, "air_rune_fly_speed",0.30,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -1209,12 +1235,12 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_CORRUPTED_SOUL_CARROT, "corrupted_soul_tough",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_CORRUPTED_SOUL_CARROT, "corrupted_soul_all_resist",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_CORRUPTED_SOUL_CARROT, "corrupted_soul_all_resist",0.10,AttributeModifier.Operation.ADDITION))
                 //专属：亡灵伤害+35%，近战吸血倍率+20%
                 .addBonus(ModAttributes.GENERIC_UNDEAD_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_CORRUPTED_SOUL_CARROT, "corrupted_soul_undead",0.35,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_LIFESTEAL_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_CORRUPTED_SOUL_CARROT, "corrupted_soul_lifesteal",0.20,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_CORRUPTED_SOUL_CARROT, "corrupted_soul_lifesteal",0.20,AttributeModifier.Operation.ADDITION)));
 
         // anchor_handle_carrot｜湮灭构造体【真BOSS完整四基础】
         map.put("ate_carrotlegacy_anchor_handle_carrot", new CarrotBonusEntry()
@@ -1225,12 +1251,12 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_ANCHOR_HANDLE_CARROT, "anchor_handle_tough",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_ANCHOR_HANDLE_CARROT, "anchor_handle_all_resist",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_ANCHOR_HANDLE_CARROT, "anchor_handle_all_resist",0.10,AttributeModifier.Operation.ADDITION))
                 //专属：吸血倍率+20%，凋零伤害抗性+30%
                 .addBonus(ModAttributes.GENERIC_LIFESTEAL_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_ANCHOR_HANDLE_CARROT, "anchor_handle_lifesteal",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_ANCHOR_HANDLE_CARROT, "anchor_handle_lifesteal",0.20,AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_WITHER_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_ANCHOR_HANDLE_CARROT, "anchor_handle_wither_resist",0.30,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_ANCHOR_HANDLE_CARROT, "anchor_handle_wither_resist",0.30,AttributeModifier.Operation.ADDITION)));
 
         // chorus_crystal_carrot｜紫颂水晶【小BOSS削弱四基础】
         map.put("ate_carrotlegacy_chorus_crystal_carrot", new CarrotBonusEntry()
@@ -1241,12 +1267,12 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_CHORUS_CRYSTAL_CARROT, "chorus_crystal_tough",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_CHORUS_CRYSTAL_CARROT, "chorus_crystal_all_resist",0.05,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_CHORUS_CRYSTAL_CARROT, "chorus_crystal_all_resist",0.05,AttributeModifier.Operation.ADDITION))
                 //专属：夜间伤害+25%，摔落伤害减免+20%
                 .addBonus(ModAttributes.GENERIC_NIGHT_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_CHORUS_CRYSTAL_CARROT, "chorus_crystal_night",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_FALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_CHORUS_CRYSTAL_CARROT, "chorus_crystal_fallresist",0.20,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_CHORUS_CRYSTAL_CARROT, "chorus_crystal_fallresist",0.20,AttributeModifier.Operation.ADDITION)));
 
         // crystal_of_sandstorm_carrot｜沙暴水晶【小BOSS削弱四基础】
         map.put("ate_carrotlegacy_crystal_of_sandstorm_carrot", new CarrotBonusEntry()
@@ -1257,7 +1283,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_CRYSTAL_OF_SANDSTORM_CARROT, "sandstorm_tough",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_CRYSTAL_OF_SANDSTORM_CARROT, "sandstorm_all_resist",0.05,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_CRYSTAL_OF_SANDSTORM_CARROT, "sandstorm_all_resist",0.05,AttributeModifier.Operation.ADDITION))
                 //专属：白天伤害+25%，移动速度+20%
                 .addBonus(ModAttributes.GENERIC_DAY_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_CRYSTAL_OF_SANDSTORM_CARROT, "sandstorm_day",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -1273,7 +1299,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_DINOSAUR_BONE_CARROT, "dino_bone_tough",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_DINOSAUR_BONE_CARROT, "dino_bone_all_resist",0.05,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_DINOSAUR_BONE_CARROT, "dino_bone_all_resist",0.05,AttributeModifier.Operation.ADDITION))
                 //专属：全部伤害额外+20%，挖掘速度+15%
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_DINOSAUR_BONE_CARROT, "dino_bone_extra_dmg",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -1289,7 +1315,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_ENTITY_WARPER_CARROT, "warper_tough",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_ENTITY_WARPER_CARROT, "warper_all_resist",0.05,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_ENTITY_WARPER_CARROT, "warper_all_resist",0.05,AttributeModifier.Operation.ADDITION))
                 //专属：魔法伤害+20%，夜间伤害+15%
                 .addBonus(ModAttributes.GENERIC_MAGIC_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_ENTITY_WARPER_CARROT, "warper_magic",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -1305,10 +1331,10 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_LARGE_SHULKER_SHELL_CARROT, "shulker_shell_tough",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_LARGE_SHULKER_SHELL_CARROT, "shulker_shell_all_resist",0.05,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_LARGE_SHULKER_SHELL_CARROT, "shulker_shell_all_resist",0.05,AttributeModifier.Operation.ADDITION))
                 //专属：摔落伤害减免+25%，综合飞行速度+15%
                 .addBonus(ModAttributes.GENERIC_FALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_LARGE_SHULKER_SHELL_CARROT, "shulker_shell_fallresist",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_LARGE_SHULKER_SHELL_CARROT, "shulker_shell_fallresist",0.25,AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_FLY_SPEED_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_LARGE_SHULKER_SHELL_CARROT, "shulker_shell_fly",0.15,AttributeModifier.Operation.MULTIPLY_BASE)));
 
@@ -1321,12 +1347,12 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_LAVA_EATERS_SKIN_CARROT, "lava_skin_tough",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_LAVA_EATERS_SKIN_CARROT, "lava_skin_all_resist",0.05,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_LAVA_EATERS_SKIN_CARROT, "lava_skin_all_resist",0.05,AttributeModifier.Operation.ADDITION))
                 //专属：对燃烧目标伤害+30%，火焰伤害抗性+30%
                 .addBonus(ModAttributes.GENERIC_BURNING_TARGET_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_LAVA_EATERS_SKIN_CARROT, "lava_skin_burning",0.30,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_FIRE_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_LAVA_EATERS_SKIN_CARROT, "lava_skin_fire_resist",0.30,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_LAVA_EATERS_SKIN_CARROT, "lava_skin_fire_resist",0.30,AttributeModifier.Operation.ADDITION)));
 
         // nature_crystal_lush_carrot｜繁茂自然水晶【小BOSS削弱四基础】
         map.put("ate_carrotlegacy_nature_crystal_lush_carrot", new CarrotBonusEntry()
@@ -1337,7 +1363,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_NATURE_CRYSTAL_LUSH_CARROT, "nature_crystal_tough",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_NATURE_CRYSTAL_LUSH_CARROT, "nature_crystal_all_resist",0.05,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_NATURE_CRYSTAL_LUSH_CARROT, "nature_crystal_all_resist",0.05,AttributeModifier.Operation.ADDITION))
                 //专属：再生倍率+15%，游泳速度+20%
                 .addBonus(ModAttributes.GENERIC_REGENERATION_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_NATURE_CRYSTAL_LUSH_CARROT, "nature_crystal_regen",0.15,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -1353,10 +1379,10 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_PORTAL_SHARD_CARROT, "portal_shard_tough",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_PORTAL_SHARD_CARROT, "portal_shard_all_resist",0.05,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_PORTAL_SHARD_CARROT, "portal_shard_all_resist",0.05,AttributeModifier.Operation.ADDITION))
                 //专属：下界伤害抗性+25%，幸运倍率+15%
                 .addBonus(ModAttributes.GENERIC_NETHER_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_PORTAL_SHARD_CARROT, "portal_shard_nether_resist",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_PORTAL_SHARD_CARROT, "portal_shard_nether_resist",0.25,AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_LUCK_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_PORTAL_SHARD_CARROT, "portal_shard_luck",0.15,AttributeModifier.Operation.MULTIPLY_BASE)));
 
@@ -1369,10 +1395,10 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_PRIMAL_ICE_SHARD_CARROT, "ice_shard_tough",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_PRIMAL_ICE_SHARD_CARROT, "ice_shard_all_resist",0.05,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_PRIMAL_ICE_SHARD_CARROT, "ice_shard_all_resist",0.05,AttributeModifier.Operation.ADDITION))
                 //专属：摔落伤害减免+25%，游泳速度+18%
                 .addBonus(ModAttributes.GENERIC_FALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_PRIMAL_ICE_SHARD_CARROT, "ice_shard_fallresist",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_PRIMAL_ICE_SHARD_CARROT, "ice_shard_fallresist",0.25,AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_SWIM_SPEED_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_PRIMAL_ICE_SHARD_CARROT, "ice_shard_swim",0.18,AttributeModifier.Operation.MULTIPLY_BASE)));
 
@@ -1385,12 +1411,12 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_WITHERED_BONE_CARROT, "withered_bone_tough",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_WITHERED_BONE_CARROT, "withered_bone_all_resist",0.05,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_WITHERED_BONE_CARROT, "withered_bone_all_resist",0.05,AttributeModifier.Operation.ADDITION))
                 //专属：亡灵伤害+30%，凋零伤害抗性+20%
                 .addBonus(ModAttributes.GENERIC_UNDEAD_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(LegendaryMonstersCompat.UUID_WITHERED_BONE_CARROT, "withered_bone_undead",0.30,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_WITHER_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_WITHERED_BONE_CARROT, "withered_bone_wither_resist",0.20,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(LegendaryMonstersCompat.UUID_WITHERED_BONE_CARROT, "withered_bone_wither_resist",0.20,AttributeModifier.Operation.ADDITION)));
         // ====================== LegendaryMonsters 传奇怪物联动胡萝卜 结束 ======================
         // ====================== BossesOfMassDestruction 祸乱鬼魅联动胡萝卜 开始 ======================
         // ancient_anima_carrot｜远古灵骸【削弱版四基础】
@@ -1402,7 +1428,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_ANCIENT_ANIMA_CARROT, "ancient_anima_tough",0.15,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_ANCIENT_ANIMA_CARROT, "ancient_anima_all_resist",0.04,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_ANCIENT_ANIMA_CARROT, "ancient_anima_all_resist",0.04,AttributeModifier.Operation.ADDITION))
                 //专属：再生倍率+18%，亡灵伤害+22%
                 .addBonus(ModAttributes.GENERIC_REGENERATION_PERCENT.get(),
                         CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_ANCIENT_ANIMA_CARROT, "ancient_anima_regen",0.18,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -1418,12 +1444,12 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_BLAZING_EYE_CARROT, "blazing_eye_tough",0.15,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_BLAZING_EYE_CARROT, "blazing_eye_all_resist",0.04,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_BLAZING_EYE_CARROT, "blazing_eye_all_resist",0.04,AttributeModifier.Operation.ADDITION))
                 //专属：燃烧目标伤害+25%，火焰抗性+22%
                 .addBonus(ModAttributes.GENERIC_BURNING_TARGET_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_BLAZING_EYE_CARROT, "blazing_eye_burning",0.25,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_FIRE_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_BLAZING_EYE_CARROT, "blazing_eye_fire_resist",0.22,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_BLAZING_EYE_CARROT, "blazing_eye_fire_resist",0.22,AttributeModifier.Operation.ADDITION)));
 
         // obsidian_heart_carrot｜黑曜石之心【削弱版四基础】
         map.put("ate_carrotlegacy_obsidian_heart_carrot", new CarrotBonusEntry()
@@ -1434,10 +1460,10 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_OBSIDIAN_HEART_CARROT, "obsidian_heart_tough",0.15,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_OBSIDIAN_HEART_CARROT, "obsidian_heart_all_resist",0.04,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_OBSIDIAN_HEART_CARROT, "obsidian_heart_all_resist",0.04,AttributeModifier.Operation.ADDITION))
                 //专属：爆炸抗性+20%，韧性额外+12%
                 .addBonus(ModAttributes.GENERIC_EXPLOSION_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_OBSIDIAN_HEART_CARROT, "obsidian_heart_explosion",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_OBSIDIAN_HEART_CARROT, "obsidian_heart_explosion",0.20,AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_OBSIDIAN_HEART_CARROT, "obsidian_heart_tough_extra",0.12,AttributeModifier.Operation.MULTIPLY_BASE)));
 
@@ -1450,10 +1476,10 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_VOID_THORN_CARROT, "void_thorn_tough",0.15,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_VOID_THORN_CARROT, "void_thorn_all_resist",0.04,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_VOID_THORN_CARROT, "void_thorn_all_resist",0.04,AttributeModifier.Operation.ADDITION))
                 //专属：凋零抗性+24%，移动速度+16%
                 .addBonus(ModAttributes.GENERIC_WITHER_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_VOID_THORN_CARROT, "void_thorn_wither_resist",0.24,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_VOID_THORN_CARROT, "void_thorn_wither_resist",0.24,AttributeModifier.Operation.ADDITION))
                 .addBonus(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED,
                         CarrotConfig.mod(BossesOfMassDestructionCompat.UUID_VOID_THORN_CARROT, "void_thorn_speed",0.16,AttributeModifier.Operation.MULTIPLY_BASE)));
         // ====================== BossesOfMassDestruction 祸乱鬼魅联动胡萝卜 结束 ======================
@@ -1467,12 +1493,12 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(MowziesMobsCompat.UUID_GRANT_SUNS_BLESSING_CARROT, "sun_blessing_tough",0.15,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(MowziesMobsCompat.UUID_GRANT_SUNS_BLESSING_CARROT, "sun_blessing_all_resist",0.04,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(MowziesMobsCompat.UUID_GRANT_SUNS_BLESSING_CARROT, "sun_blessing_all_resist",0.04,AttributeModifier.Operation.ADDITION))
                 //专属：白天伤害增幅+20%，火焰抗性+15%
                 .addBonus(ModAttributes.GENERIC_DAY_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(MowziesMobsCompat.UUID_GRANT_SUNS_BLESSING_CARROT, "sun_blessing_day_dmg",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_FIRE_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(MowziesMobsCompat.UUID_GRANT_SUNS_BLESSING_CARROT, "sun_blessing_fire_resist",0.15,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(MowziesMobsCompat.UUID_GRANT_SUNS_BLESSING_CARROT, "sun_blessing_fire_resist",0.15,AttributeModifier.Operation.ADDITION)));
 
         // icecrystal_carrot｜冰晶【削弱版四基础】
         map.put("ate_carrotlegacy_icecrystal_carrot", new CarrotBonusEntry()
@@ -1483,12 +1509,12 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(MowziesMobsCompat.UUID_ICECRYSTAL_CARROT, "icecrystal_tough",0.15,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(MowziesMobsCompat.UUID_ICECRYSTAL_CARROT, "icecrystal_all_resist",0.04,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(MowziesMobsCompat.UUID_ICECRYSTAL_CARROT, "icecrystal_all_resist",0.04,AttributeModifier.Operation.ADDITION))
                 //专属：夜晚伤害增幅+20%，摔落抗性+15%
                 .addBonus(ModAttributes.GENERIC_NIGHT_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(MowziesMobsCompat.UUID_ICECRYSTAL_CARROT, "icecrystal_night_dmg",0.20,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_FALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(MowziesMobsCompat.UUID_ICECRYSTAL_CARROT, "icecrystal_fall_resist",0.15,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(MowziesMobsCompat.UUID_ICECRYSTAL_CARROT, "icecrystal_fall_resist",0.15,AttributeModifier.Operation.ADDITION)));
 
         // wrought_helmet_carrot｜锻铁头盔【削弱版四基础】
         map.put("ate_carrotlegacy_wrought_helmet_carrot", new CarrotBonusEntry()
@@ -1499,7 +1525,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(MowziesMobsCompat.UUID_WROUGHT_HELMET_CARROT, "wrought_tough",0.15,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(MowziesMobsCompat.UUID_WROUGHT_HELMET_CARROT, "wrought_all_resist",0.04,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(MowziesMobsCompat.UUID_WROUGHT_HELMET_CARROT, "wrought_all_resist",0.04,AttributeModifier.Operation.ADDITION))
                 //专属：护甲倍率+10%，击退抗性（原版ADDITION）
                 .addBonus(ModAttributes.GENERIC_ARMOR_PERCENT.get(),
                         CarrotConfig.mod(MowziesMobsCompat.UUID_WROUGHT_HELMET_CARROT, "wrought_armor_extra",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -1516,7 +1542,7 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(EeeabsMobsCompat.UUID_CHAIN_GEAR, "chain_tough",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(EeeabsMobsCompat.UUID_CHAIN_GEAR, "chain_resist",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(EeeabsMobsCompat.UUID_CHAIN_GEAR, "chain_resist",0.10,AttributeModifier.Operation.ADDITION))
                 //专属：攻速+15%、亡灵伤害+20%
                 .addBonus(Attributes.ATTACK_SPEED,
                         CarrotConfig.mod(EeeabsMobsCompat.UUID_CHAIN_GEAR, "chain_atk_speed",0.15,AttributeModifier.Operation.MULTIPLY_BASE))
@@ -1532,12 +1558,12 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(EeeabsMobsCompat.UUID_GUARDIAN_CORE, "core_tough",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(EeeabsMobsCompat.UUID_GUARDIAN_CORE, "core_resist",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(EeeabsMobsCompat.UUID_GUARDIAN_CORE, "core_resist",0.10,AttributeModifier.Operation.ADDITION))
                 //专属：吸血+15%、凋零抗性+20%
                 .addBonus(ModAttributes.GENERIC_LIFESTEAL_PERCENT.get(),
-                        CarrotConfig.mod(EeeabsMobsCompat.UUID_GUARDIAN_CORE, "core_lifesteal",0.15,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(EeeabsMobsCompat.UUID_GUARDIAN_CORE, "core_lifesteal",0.15,AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_WITHER_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(EeeabsMobsCompat.UUID_GUARDIAN_CORE, "core_wither_resist",0.20,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(EeeabsMobsCompat.UUID_GUARDIAN_CORE, "core_wither_resist",0.20,AttributeModifier.Operation.ADDITION)));
 
         // guardian_cube_carrot｜守卫方块【慷慨版四基础】
         map.put("ate_carrotlegacy_guardian_cube_carrot", new CarrotBonusEntry()
@@ -1548,13 +1574,126 @@ public class CarrotAttributeHelper {
                 .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
                         CarrotConfig.mod(EeeabsMobsCompat.UUID_GUARDIAN_CUBE, "cube_tough",0.40,AttributeModifier.Operation.MULTIPLY_BASE))
                 .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(EeeabsMobsCompat.UUID_GUARDIAN_CUBE, "cube_resist",0.10,AttributeModifier.Operation.MULTIPLY_BASE))
+                        CarrotConfig.mod(EeeabsMobsCompat.UUID_GUARDIAN_CUBE, "cube_resist",0.10,AttributeModifier.Operation.ADDITION))
                 //专属：原版击退抗性、爆炸伤害减免20%
                 .addBonus(Attributes.KNOCKBACK_RESISTANCE,
                         CarrotConfig.mod(EeeabsMobsCompat.UUID_GUARDIAN_CUBE, "cube_knockback",0.20,AttributeModifier.Operation.ADDITION))
                 .addBonus(ModAttributes.GENERIC_EXPLOSION_RESIST_PERCENT.get(),
-                        CarrotConfig.mod(EeeabsMobsCompat.UUID_GUARDIAN_CUBE, "cube_explosion_resist",0.20,AttributeModifier.Operation.MULTIPLY_BASE)));
+                        CarrotConfig.mod(EeeabsMobsCompat.UUID_GUARDIAN_CUBE, "cube_explosion_resist",0.20,AttributeModifier.Operation.ADDITION)));
         // ====================== EEEAB's Mobs 联动胡萝卜 结束 ======================
+
+        // ====================== 莱特兰-恶意 联动胡萝卜 开始 ======================
+        // 材料胡萝卜：伤害高、但带来额外承伤（addPenalty 允许负减免，不做绝对值归一）
+        map.put("ate_l2hostility_chaos_ingot_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_ALL_DAMAGE.get(),
+                        CarrotConfig.mod(UUID_L2H_CHAOS_INGOT, "l2h_chaos_ingot_damage", 0.25D, AttributeModifier.Operation.MULTIPLY_BASE))
+                .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_CHAOS_INGOT, "l2h_chaos_ingot_resist", 0.10D, AttributeModifier.Operation.ADDITION)));
+
+        map.put("ate_l2hostility_miracle_ingot_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_ALL_DAMAGE.get(),
+                        CarrotConfig.mod(UUID_L2H_MIRACLE_INGOT, "l2h_miracle_ingot_damage", 0.25D, AttributeModifier.Operation.MULTIPLY_BASE))
+                .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_MIRACLE_INGOT, "l2h_miracle_ingot_resist", 0.10D, AttributeModifier.Operation.ADDITION)));
+
+        map.put("ate_l2hostility_miracle_powder_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_ALL_DAMAGE.get(),
+                        CarrotConfig.mod(UUID_L2H_MIRACLE_POWDER, "l2h_miracle_powder_damage", 0.12D, AttributeModifier.Operation.MULTIPLY_BASE))
+                .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_MIRACLE_POWDER, "l2h_miracle_powder_resist", 0.05D, AttributeModifier.Operation.ADDITION)));
+
+        map.put("ate_l2hostility_hostility_essence_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_ALL_DAMAGE.get(),
+                        CarrotConfig.mod(UUID_L2H_HOSTILITY_ESSENCE, "l2h_essence_damage", 0.12D, AttributeModifier.Operation.MULTIPLY_BASE))
+                .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_HOSTILITY_ESSENCE, "l2h_essence_resist", 0.05D, AttributeModifier.Operation.ADDITION)));
+
+        map.put("ate_l2hostility_chaos_block_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_ALL_DAMAGE.get(),
+                        CarrotConfig.mod(UUID_L2H_CHAOS_BLOCK, "l2h_chaos_block_damage", 0.40D, AttributeModifier.Operation.MULTIPLY_BASE))
+                .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_CHAOS_BLOCK, "l2h_chaos_block_resist", 0.18D, AttributeModifier.Operation.ADDITION)));
+
+        map.put("ate_l2hostility_miracle_block_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_ALL_DAMAGE.get(),
+                        CarrotConfig.mod(UUID_L2H_MIRACLE_BLOCK, "l2h_miracle_block_damage", 0.40D, AttributeModifier.Operation.MULTIPLY_BASE))
+                .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_MIRACLE_BLOCK, "l2h_miracle_block_resist", 0.18D, AttributeModifier.Operation.ADDITION)));
+
+        // 词条胡萝卜
+        map.put("ate_l2hostility_regenerate_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_REGENERATION_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_REGENERATE, "l2h_regenerate_regen", 0.15D, AttributeModifier.Operation.MULTIPLY_BASE)));
+
+        map.put("ate_l2hostility_protection_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_PROTECTION, "l2h_protection_resist", 0.05D, AttributeModifier.Operation.ADDITION)));
+
+        map.put("ate_l2hostility_speedy_carrot", new CarrotBonusEntry()
+                .addBonus(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED,
+                        CarrotConfig.mod(UUID_L2H_SPEEDY, "l2h_speedy_speed", 0.03D, AttributeModifier.Operation.MULTIPLY_BASE)));
+
+        map.put("ate_l2hostility_tank_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_ARMOR_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_TANK, "l2h_tank_armor", 0.08D, AttributeModifier.Operation.MULTIPLY_BASE))
+                .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_TANK, "l2h_tank_toughness", 0.10D, AttributeModifier.Operation.MULTIPLY_BASE)));
+
+        map.put("ate_l2hostility_withering_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_WITHER_DAMAGE_RESIST_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_WITHERING, "l2h_withering_resist", 0.15D, AttributeModifier.Operation.ADDITION)));
+
+        map.put("ate_l2hostility_flame_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_BURNING_TARGET_DAMAGE_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_FIERY, "l2h_fiery_damage", 0.10D, AttributeModifier.Operation.MULTIPLY_BASE)));
+
+        map.put("ate_l2hostility_drain_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_DEBUFFED_TARGET_DAMAGE_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_DRAIN, "l2h_drain_damage", 0.10D, AttributeModifier.Operation.MULTIPLY_BASE)));
+
+        map.put("ate_l2hostility_reflect_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_DAMAGE_REFLECT_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_REFLECT, "l2h_reflect_ratio", 0.20D, AttributeModifier.Operation.ADDITION)));
+
+        map.put("ate_l2hostility_dementor_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_PHYSICAL_DAMAGE_RESIST_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_DEMENTOR, "l2h_dementor_resist", 1.00D, AttributeModifier.Operation.ADDITION)));
+
+        map.put("ate_l2hostility_dispelling_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_MAGIC_DAMAGE_RESIST_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_DISPELLING, "l2h_dispelling_resist", 1.00D, AttributeModifier.Operation.ADDITION)));
+
+        map.put("ate_l2hostility_freezing_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_FREEZE_DAMAGE_RESIST_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_FREEZING, "l2h_freezing_resist", 0.25D, AttributeModifier.Operation.ADDITION)));
+
+        map.put("ate_l2hostility_adaptive_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_ADAPTIVE, "l2h_adaptive_resist", 0.10D, AttributeModifier.Operation.ADDITION)));
+
+        map.put("ate_l2hostility_corrosion_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_ARMOR_PIERCE_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_CORROSION, "l2h_corrosion_pierce", 0.08D, AttributeModifier.Operation.ADDITION)));
+
+        map.put("ate_l2hostility_erosion_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_ARMOR_PIERCE_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_EROSION, "l2h_erosion_pierce", 0.15D, AttributeModifier.Operation.ADDITION)));
+
+        map.put("ate_l2hostility_undying_carrot", new CarrotBonusEntry()
+                .addBonus(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH,
+                        CarrotConfig.mod(UUID_L2H_UNDYING, "l2h_undying_health", 0.25D, AttributeModifier.Operation.MULTIPLY_BASE))
+                .addBonus(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_UNDYING, "l2h_undying_resist", 0.10D, AttributeModifier.Operation.ADDITION)));
+
+        map.put("ate_l2hostility_cursed_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_UNDEAD_DAMAGE_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_CURSED, "l2h_cursed_undead_damage", 0.10D, AttributeModifier.Operation.MULTIPLY_BASE)));
+
+        map.put("ate_l2hostility_soul_burner_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_BURNING_TARGET_DAMAGE_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_SOUL_BURNER, "l2h_soul_burner_damage", 0.20D, AttributeModifier.Operation.MULTIPLY_BASE)));
+        // ====================== 莱特兰-恶意 联动胡萝卜 结束 ======================
+
         return map;
     }
 
@@ -1570,67 +1709,141 @@ public class CarrotAttributeHelper {
         }
         // 特殊减速胡萝卜的层数独立于"仅一次"体系，需一并重载
         refreshSlowStacks(player);
+        // 动态数值胡萝卜（生长/诸神黄昏/复印）不在静态表里，单独从玩家数据恢复
+        L2hostilityCompat.reapplyDynamic(player);
     }
 
-    // ======================= 特殊减速胡萝卜（每根都生效，可无限叠加） =======================
-    /** 每食用一根减少的移动速度比例（0.9 = 减少90%） */
-    public static final double SLOW_MOVE_REDUCTION = 0.9D;
-    /** 每食用一根减少的游泳速度比例（0.9 = 减少90%） */
-    public static final double SLOW_SWIM_REDUCTION = 0.9D;
+    // ======================= 特殊上限胡萝卜（每根都生效，可无限叠加） =======================
+    /**
+     * 迟缓胡萝卜（陆地）：食用第 1 根把移动速度上限压到 0.05（原版 0.1 的一半），
+     * 此后每多吃一根上限 +0.05；吃到第 2 根时上限回到原版速度，再吃则是放宽。
+     */
+    public static final double SLOW_MOVE_CAP_BASE = 0.05D;
+    public static final double SLOW_MOVE_CAP_STEP = 0.05D;
+    /**
+     * 滞水胡萝卜（游泳）：食用第 1 根把游泳速度倍率上限压到 1.0（回到原速，抹平所有加速），
+     * 此后每多吃一根上限 +0.1。
+     */
+    public static final double SLOW_SWIM_CAP_BASE = 1.0D;
+    public static final double SLOW_SWIM_CAP_STEP = 0.1D;
 
-    private static final String SLOW_MOVE_MODIFIER_NAME = "carrotlegacy_slow_move";
-    private static final String SLOW_SWIM_MODIFIER_NAME = "carrotlegacy_slow_swim";
+    private static final String SLOW_MOVE_MODIFIER_NAME = "carrotlegacy_slow_move_cap";
+    private static final String SLOW_SWIM_MODIFIER_NAME = "carrotlegacy_slow_swim_cap";
+    private static final UUID SLOW_MOVE_MODIFIER_ID =
+            UUID.nameUUIDFromBytes(SLOW_MOVE_MODIFIER_NAME.getBytes(StandardCharsets.UTF_8));
+    private static final UUID SLOW_SWIM_MODIFIER_ID =
+            UUID.nameUUIDFromBytes(SLOW_SWIM_MODIFIER_NAME.getBytes(StandardCharsets.UTF_8));
+
+    /** 旧版"每根 -90%"使用的修饰符名，重载时顺手清掉 */
+    private static final String LEGACY_SLOW_MOVE_NAME = "carrotlegacy_slow_move";
+    private static final String LEGACY_SLOW_SWIM_NAME = "carrotlegacy_slow_swim";
 
     /**
-     * 食用一根减速胡萝卜：移动速度再减少一层
+     * 计算当前层数对应的速度上限
+     * @return 层数 <= 0 时返回 -1，表示不设上限
+     */
+    public static double getSlowCap(int stacks, boolean swim) {
+        if (stacks <= 0) return -1.0D;
+        if (swim) {
+            double base = CarrotConfig.value("slow_swim_cap_base", SLOW_SWIM_CAP_BASE);
+            double step = CarrotConfig.value("slow_swim_cap_step", SLOW_SWIM_CAP_STEP);
+            return base + (stacks - 1) * step;
+        }
+        double base = CarrotConfig.value("slow_move_cap_base", SLOW_MOVE_CAP_BASE);
+        double step = CarrotConfig.value("slow_move_cap_step", SLOW_MOVE_CAP_STEP);
+        return base + (stacks - 1) * step;
+    }
+
+    /**
+     * 食用一根上限胡萝卜：层数 +1，并按新层数收紧/放宽上限
      * @return 叠加后的总层数
      */
     public static int addSlowStack(Player player, boolean swim) {
         int stacks = PlayerCarrotData.addSlowStack(player, swim);
-        applySlowStacks(player, swim, stacks);
+        applySlowCap(player, swim, stacks);
         return stacks;
     }
 
-    /** 按已记录的层数重新应用减速（登录、复活、切换维度时调用，Transient修饰符需要重建） */
+    /** 按已记录的层数重新应用上限（登录、复活、切换维度时调用，Transient修饰符需要重建） */
     public static void refreshSlowStacks(Player player) {
-        applySlowStacks(player, false, PlayerCarrotData.getSlowStacks(player, false));
-        applySlowStacks(player, true, PlayerCarrotData.getSlowStacks(player, true));
+        applySlowCap(player, false, PlayerCarrotData.getSlowStacks(player, false));
+        applySlowCap(player, true, PlayerCarrotData.getSlowStacks(player, true));
     }
 
-    /** 读取当前减速层数（swim=true 为游泳减速，false 为移动减速） */
+    /** 读取当前层数（swim=true 为滞水胡萝卜，false 为迟缓胡萝卜） */
     public static int getSlowStacks(Player player, boolean swim) {
         return PlayerCarrotData.getSlowStacks(player, swim);
     }
 
-    /** 清空减速层数：重置计数并移除全部对应修饰符 */
+    /** 清空层数：重置计数并移除上限修饰符 */
     public static void clearSlowStacks(Player player, boolean swim) {
         PlayerCarrotData.clearSlowStacks(player, swim);
-        applySlowStacks(player, swim, 0);
+        applySlowCap(player, swim, 0);
     }
 
-    private static void applySlowStacks(Player player, boolean swim, int stacks) {
+    /**
+     * 把属性值压到上限之内。
+     * <p>
+     * 属性最终值 = clamp(base + ΣADDITION, min, max) × Π(1 + MULTIPLY_*)，
+     * 因此用一条 ADDITION 修饰符反解出"刚好落到上限"的加法量：
+     * base + addOthers + target = cap / Π(1 + MULTIPLY_*)。
+     * 之后再叠加的加移速修饰符（药水、其它模组）都会被这条修饰符抵消，上限依然成立。
+     */
+    private static void applySlowCap(Player player, boolean swim, int stacks) {
         Attribute attribute = swim ? ModAttributes.GENERIC_SWIM_SPEED_PERCENT.get() : Attributes.MOVEMENT_SPEED;
         AttributeInstance instance = player.getAttribute(attribute);
         if (instance == null) return;
 
-        String modifierName = swim ? SLOW_SWIM_MODIFIER_NAME : SLOW_MOVE_MODIFIER_NAME;
+        UUID id = swim ? SLOW_SWIM_MODIFIER_ID : SLOW_MOVE_MODIFIER_ID;
+        String name = swim ? SLOW_SWIM_MODIFIER_NAME : SLOW_MOVE_MODIFIER_NAME;
+        String legacyName = swim ? LEGACY_SLOW_SWIM_NAME : LEGACY_SLOW_MOVE_NAME;
 
-        // 先清掉旧的全部同名修饰符，避免重复登入/重载时层数翻倍
+        removeModifiersByName(instance, legacyName);
+
+        double cap = getSlowCap(stacks, swim);
+        AttributeModifier existing = instance.getModifier(id);
+        if (cap < 0) {
+            if (existing != null) instance.removeModifier(id);
+            return;
+        }
+
+        // 没有上限修饰符且当前值本来就低于上限：不用做任何事
+        double currentValue = instance.getValue();
+        if (existing == null && currentValue <= cap + 1.0E-6) return;
+
+        double base = instance.getBaseValue();
+        double addOthers = 0.0D;
+        for (AttributeModifier modifier : instance.getModifiers()) {
+            if (modifier.getOperation() == AttributeModifier.Operation.ADDITION && !id.equals(modifier.getId())) {
+                addOthers += modifier.getAmount();
+            }
+        }
+        double previous = existing == null ? 0.0D : existing.getAmount();
+        double additiveNow = base + addOthers + previous;
+        double multiplier = additiveNow > 1.0E-9 ? currentValue / additiveNow : 0.0D;
+        if (multiplier <= 1.0E-9) return;
+
+        double target = cap / multiplier - (base + addOthers);
+        // 上限本身就等于当前速度时不需要任何修饰符
+        if (Math.abs(target) < 1.0E-7) {
+            if (existing != null) instance.removeModifier(id);
+            return;
+        }
+        // 数值没变就别反复增删，避免每 20 tick 都发一次属性同步包
+        if (existing != null && Math.abs(existing.getAmount() - target) < 1.0E-7) return;
+        if (existing != null) instance.removeModifier(id);
+        instance.addTransientModifier(new AttributeModifier(id, name, target, AttributeModifier.Operation.ADDITION));
+    }
+
+    private static void removeModifiersByName(AttributeInstance instance, String name) {
         List<UUID> toRemove = new ArrayList<>();
         for (AttributeModifier modifier : instance.getModifiers()) {
-            if (modifierName.equals(modifier.getName())) {
+            if (name.equals(modifier.getName())) {
                 toRemove.add(modifier.getId());
             }
         }
         for (UUID id : toRemove) {
             instance.removeModifier(id);
-        }
-
-        // 每层使用唯一UUID独立叠加，MULTIPLY_TOTAL保证每层都在当前速度基础上再减少90%
-        double amount = swim ? -SLOW_SWIM_REDUCTION : -SLOW_MOVE_REDUCTION;
-        for (int i = 0; i < stacks; i++) {
-            UUID id = UUID.nameUUIDFromBytes((modifierName + "_" + i).getBytes(StandardCharsets.UTF_8));
-            instance.addTransientModifier(CarrotConfig.mod(id, modifierName, amount, AttributeModifier.Operation.MULTIPLY_TOTAL));
         }
     }
 
@@ -1710,7 +1923,7 @@ public class CarrotAttributeHelper {
         String alias = CARROT_ALIASES.get(nbtKey);
         if (alias != null) return alias;
         String id = nbtKey;
-        for (String prefix : new String[]{"ate_vanilla_", "ate_carrotlegacy_", "ate_mod_"}) {
+        for (String prefix : new String[]{"ate_vanilla_", "ate_carrotlegacy_", "ate_l2hostility_", "ate_mod_"}) {
             if (id.startsWith(prefix)) {
                 id = id.substring(prefix.length());
                 break;
@@ -1731,11 +1944,15 @@ public class CarrotAttributeHelper {
                 CarrotConfig.put(carrotName, attributeLabel(bonus.getKey()), bonus.getValue());
             }
         }
-        // 特殊减速胡萝卜每层的比例也纳入配置
-        CarrotConfig.putIfMissing(SLOW_MOVE_MODIFIER_NAME, -SLOW_MOVE_REDUCTION,
-                "特殊减速胡萝卜：每层移动速度减少比例（-0.9 表示每层减少90%）");
-        CarrotConfig.putIfMissing(SLOW_SWIM_MODIFIER_NAME, -SLOW_SWIM_REDUCTION,
-                "特殊减速胡萝卜：每层游泳速度减少比例（-0.9 表示每层减少90%）");
+        // 特殊上限胡萝卜：每层的速度上限也纳入配置
+        CarrotConfig.putIfMissing("slow_move_cap_base", SLOW_MOVE_CAP_BASE,
+                "迟缓胡萝卜：食用第1根后的移动速度上限（0.05 = 原版 0.1 的一半）");
+        CarrotConfig.putIfMissing("slow_move_cap_step", SLOW_MOVE_CAP_STEP,
+                "迟缓胡萝卜：之后每多吃一根，移动速度上限的增加量");
+        CarrotConfig.putIfMissing("slow_swim_cap_base", SLOW_SWIM_CAP_BASE,
+                "滞水胡萝卜：食用第1根后的游泳速度倍率上限（1.0 = 原速）");
+        CarrotConfig.putIfMissing("slow_swim_cap_step", SLOW_SWIM_CAP_STEP,
+                "滞水胡萝卜：之后每多吃一根，游泳速度倍率上限的增加量");
         CarrotConfig.save();
     }
 
@@ -1748,8 +1965,20 @@ public class CarrotAttributeHelper {
         private final Map<Attribute, AttributeModifier> bonuses = new HashMap<>();
 
         public CarrotBonusEntry addBonus(Attribute attr, AttributeModifier mod) {
-            bonuses.put(attr, mod);
+            bonuses.put(attr, normalizeResist(attr, mod));
             return this;
+        }
+
+        /**
+         * 减伤类属性（*_damage_resist_percent）统一为「减免比例」语义：base=0，数值即减免百分比。
+         * 旧配置可能残留负数（旧版「×承受倍率」写法下手动修正的写法），这里取绝对值兼容，
+         * 否则会被 RangedAttribute 夹到 0，减伤直接失效。
+         */
+        private static AttributeModifier normalizeResist(Attribute attr, AttributeModifier mod) {
+            if (attr.getDescriptionId().endsWith("_damage_resist_percent") && mod.getAmount() < 0.0D) {
+                return new AttributeModifier(mod.getId(), mod.getName(), Math.abs(mod.getAmount()), mod.getOperation());
+            }
+            return mod;
         }
 
         public void apply(Player player) {

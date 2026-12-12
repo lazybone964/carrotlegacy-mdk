@@ -34,6 +34,21 @@ public class PlayerCarrotData {
         getRoot(player).putInt(swim ? SLOW_SWIM_KEY : SLOW_MOVE_KEY, 0);
     }
 
+    /** 动态数值胡萝卜（生长/复印）：读取一个 double */
+    public static double getDouble(Player player, String key) {
+        return getRoot(player).getDouble(key);
+    }
+
+    /** 动态数值胡萝卜（生长/复印）：写入一个 double，0 视为清除 */
+    public static void setDouble(Player player, String key, double value) {
+        CompoundTag root = getRoot(player);
+        if (value == 0.0D) {
+            root.remove(key);
+        } else {
+            root.putDouble(key, value);
+        }
+    }
+
     private static final String SLOW_MOVE_KEY = "slow_move_stacks";
     private static final String SLOW_SWIM_KEY = "slow_swim_stacks";
 

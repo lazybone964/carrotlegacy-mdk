@@ -4,6 +4,10 @@
     {
       "type": "forge:mod_loaded",
       "modid": "celestial_core"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "celestial_artifacts:the_end_dust"
     }
   ],
   "pattern": [
@@ -12,8 +16,12 @@
     "XXX"
   ],
   "key": {
-    "C": {"item":"minecraft:carrot"},
-    "X": {"item":"celestial_artifacts.the_end_dust"}
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "X": {
+      "item": "celestial_artifacts:the_end_dust"
+    }
   },
   "result": {
     "item": "carrotlegacy:the_end_dust_carrot",

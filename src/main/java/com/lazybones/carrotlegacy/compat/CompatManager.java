@@ -19,6 +19,8 @@ public class CompatManager {
     //新增字段
     public static boolean MOWZIESMOBS_LOADED;
     public static boolean EEEABSMOBS_LOADED;
+    // 莱特兰-恶意 l2hostility
+    public static boolean L2HOSTILITY_LOADED;
     public static void init() {
         TWILIGHT_FOREST_LOADED = ModList.get().isLoaded("twilightforest");
         ICE_AND_FIRE_LOADED = ModList.get().isLoaded("iceandfire");
@@ -28,10 +30,11 @@ public class CompatManager {
         L2complements_LOADED = ModList.get().isLoaded("l2complements");
         MEETYOURFIGHT_LOADED = ModList.get().isLoaded("meetyourfight");
         AQUACULTURE2_LOADED = ModList.get().isLoaded("aquaculture");
-        LEGENDARY_MONSTERS_LOADED = ModList.get().isLoaded("legendarymonsters");
+        LEGENDARY_MONSTERS_LOADED = ModList.get().isLoaded("legendary_monsters");
         BOSSES_OF_MASS_DESTRUCTION_LOADED = ModList.get().isLoaded("bosses_of_mass_destruction");
         MOWZIESMOBS_LOADED = ModList.get().isLoaded("mowziesmobs");
         EEEABSMOBS_LOADED = ModList.get().isLoaded("eeeabsmobs");
+        L2HOSTILITY_LOADED = ModList.get().isLoaded("l2hostility");
     }
 
     public static boolean isTwilightForestLoaded() { return TWILIGHT_FOREST_LOADED; }
@@ -46,4 +49,5 @@ public class CompatManager {
     public static boolean isBossesOfMassDestructionLoaded() { return BOSSES_OF_MASS_DESTRUCTION_LOADED; }
     public static boolean isMowziesMobsLoaded() { return MOWZIESMOBS_LOADED; }
     public static boolean isEeeabsMobsLoaded() { return EEEABSMOBS_LOADED; }
+    public static boolean isL2hostilityLoaded() { return L2HOSTILITY_LOADED; }
 }

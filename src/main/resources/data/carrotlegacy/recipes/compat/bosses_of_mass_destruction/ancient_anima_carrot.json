@@ -1,7 +1,30 @@
 {
   "type": "minecraft:crafting_shaped",
-  "conditions": [{"type":"forge:mod_loaded","modid":"bosses_of_mass_destruction"}],
-  "pattern":["III","ICI","III"],
-  "key":{"C":{"item":"minecraft:carrot"},"I":{"item":"bosses_of_mass_destruction:ancient_anima"}},
-  "result":{"item":"carrotlegacy:ancient_anima_carrot","count":1}
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "bosses_of_mass_destruction"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "bosses_of_mass_destruction:ancient_anima"
+    }
+  ],
+  "pattern": [
+    "III",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "I": {
+      "item": "bosses_of_mass_destruction:ancient_anima"
+    }
+  },
+  "result": {
+    "item": "carrotlegacy:ancient_anima_carrot",
+    "count": 1
+  }
 }

@@ -3,19 +3,44 @@
   "recipes": [
     {
       "conditions": [
-        { "type": "forge:mod_loaded", "modid": "twilightforest" }
+        {
+          "type": "forge:mod_loaded",
+          "modid": "twilightforest"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "twilightforest:fortification_scepter"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "twilightforest:lich_trophy"
+        }
       ],
       "recipe": {
         "type": "minecraft:crafting_shaped",
         "category": "misc",
-        "pattern": ["WLW", "G#G", "WGW"],
+        "pattern": [
+          "WLW",
+          "G#G",
+          "WGW"
+        ],
         "key": {
-          "W": { "item": "twilightforest:fortification_scepter" },
-          "L": { "item": "twilightforest:lich_trophy" },
-          "G": { "item": "minecraft:gold_ingot" },
-          "#": { "item": "minecraft:carrot" }
+          "W": {
+            "item": "twilightforest:fortification_scepter"
+          },
+          "L": {
+            "item": "twilightforest:lich_trophy"
+          },
+          "G": {
+            "item": "minecraft:gold_ingot"
+          },
+          "#": {
+            "item": "minecraft:carrot"
+          }
         },
-        "result": { "item": "carrotlegacy:lich_carrot" }
+        "result": {
+          "item": "carrotlegacy:lich_carrot"
+        }
       }
     }
   ]

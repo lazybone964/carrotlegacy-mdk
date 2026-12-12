@@ -10,12 +10,17 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid = CarrotLegacy.MOD_ID)
 public class ModEvents {
@@ -53,6 +58,16 @@ public class ModEvents {
         if(player.level().isClientSide()) return;
         CarrotAttributeHelper.reloadAllCarrotBonuses(player);
     }
+    /**
+     * 死亡重生时把胡萝卜相关的持久数据带到新玩家实体。
+     * 不复制的话，生长/复印这类按参数结算的胡萝卜（以及所有“已吃过”标记）会在死亡后归零。
+     */
+    @SubscribeEvent
+    public static void onPlayerClone(PlayerEvent.Clone event) {
+        if(event.isWasDeath()) {
+            event.getEntity().getPersistentData().merge(event.getOriginal().getPersistentData());
+        }
+    }
     // endregion
 
     // region 受伤事件：输出伤害、护甲韧性近似倍率、火焰减伤
@@ -73,13 +88,15 @@ public class ModEvents {
                     || event.getSource().is(DamageTypes.ON_FIRE)
                     || event.getSource().is(DamageTypes.HOT_FLOOR);
             if(fireDmg){
-                double fireMul = player.getAttributeValue(ModAttributes.GENERIC_FIRE_DAMAGE_RESIST_PERCENT.get());
-                dmg = (float)(dmg * fireMul);
+                double fireResist = Math.min(1.0D, Math.max(0.0D,
+                        player.getAttributeValue(ModAttributes.GENERIC_FIRE_DAMAGE_RESIST_PERCENT.get())));
+                dmg = (float)(dmg * (1.0D - fireResist));
             }
             //摔落伤害抗性
             if(event.getSource().is(DamageTypes.FALL)){
-                double fallResist = player.getAttributeValue(ModAttributes.GENERIC_FALL_DAMAGE_RESIST_PERCENT.get());
-                dmg = (float)(dmg * fallResist);
+                double fallResist = Math.min(1.0D, Math.max(0.0D,
+                        player.getAttributeValue(ModAttributes.GENERIC_FALL_DAMAGE_RESIST_PERCENT.get())));
+                dmg = (float)(dmg * (1.0D - fallResist));
             }
             // ----【修复双重计算BUG】简易近似方案：对已经护甲计算后的伤害做缩放，不重跑原版护甲公式
             double armMul = player.getAttributeValue(ModAttributes.GENERIC_ARMOR_PERCENT.get());
@@ -188,7 +205,8 @@ public class ModEvents {
         float dmg = event.getAmount();
         var resistAttr = player.getAttribute(ModAttributes.GENERIC_ALL_DAMAGE_RESIST_PERCENT.get());
         if(resistAttr != null){
-            dmg = (float)(dmg * resistAttr.getValue());
+            double resist = Math.min(1.0D, Math.max(0.0D, resistAttr.getValue()));
+            dmg = (float)(dmg * (1.0D - resist));
         }
         event.setAmount(Math.max(dmg,1.0F));
     }
@@ -204,7 +222,8 @@ public class ModEvents {
         float dmg = event.getAmount();
         var expResistAttr = player.getAttribute(ModAttributes.GENERIC_EXPLOSION_RESIST_PERCENT.get());
         if(expResistAttr != null){
-            dmg = (float)(dmg * expResistAttr.getValue());
+            double resist = Math.min(1.0D, Math.max(0.0D, expResistAttr.getValue()));
+            dmg = (float)(dmg * (1.0D - resist));
         }
         event.setAmount(Math.max(dmg,1.0F));
     }
@@ -222,7 +241,8 @@ public class ModEvents {
         float dmg = event.getAmount();
         var netherResistAttr = player.getAttribute(ModAttributes.GENERIC_NETHER_DAMAGE_RESIST_PERCENT.get());
         if(netherResistAttr != null){
-            dmg = (float)(dmg * netherResistAttr.getValue());
+            double resist = Math.min(1.0D, Math.max(0.0D, netherResistAttr.getValue()));
+            dmg = (float)(dmg * (1.0D - resist));
         }
         event.setAmount(Math.max(dmg,1.0F));
     }
@@ -307,6 +327,22 @@ public class ModEvents {
     }
     // endregion
     /**
+     * 特殊上限胡萝卜（迟缓 / 滞水）：每 20 tick 复查一次上限。
+     * 药水、其它模组等外部来源给的速度修饰符会改变属性值，这里把它重新压回上限之内。
+     * 未食用过上限胡萝卜的玩家直接跳过。
+     */
+    @SubscribeEvent
+    public static void onPlayerTickSlowCap(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        Player player = event.player;
+        if (player.level().isClientSide()) return;
+        if (player.tickCount % 20 != 0) return;
+        if (CarrotAttributeHelper.getSlowStacks(player, false) > 0
+                || CarrotAttributeHelper.getSlowStacks(player, true) > 0) {
+            CarrotAttributeHelper.refreshSlowStacks(player);
+        }
+    }
+    /**
      * GENERIC_BURNING_TARGET_DAMAGE_PERCENT：对正在燃烧的目标增伤
      * 仅目标实体剩余燃烧tick>0才会触发倍率；目标没着火属性无效果
      */
@@ -339,6 +375,194 @@ public class ModEvents {
         double resist = attr.getValue();
         double finalMultiplier = 1.0 - resist;
         event.setAmount((float) (event.getAmount() * finalMultiplier));
+    }
+    // endregion
+
+    // ==================== 莱特兰-恶意 联动：伤害口径事件 ====================
+
+    /** 反射事件的防递归标记（打在攻击者身上，反射伤害不会再次触发反射） */
+    private static final String REFLECT_MARK = "carrotlegacy_reflecting";
+
+    private static boolean isMagicDamage(net.minecraft.world.damagesource.DamageSource src) {
+        return src.is(DamageTypes.MAGIC) || src.is(DamageTypes.INDIRECT_MAGIC);
+    }
+
+    /** 摄魂：物理伤害减免（有伤害实体、且非魔法/非寒冰/非凋零的都算物理） */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void physicalDamageResist(LivingHurtEvent event) {
+        if (!(event.getEntity() instanceof Player player) || player.level().isClientSide()) return;
+        var src = event.getSource();
+        if (isMagicDamage(src) || src.is(DamageTypes.FREEZE) || src.is(DamageTypes.WITHER)) return;
+        if (src.getEntity() == null) return;
+        var attr = player.getAttribute(ModAttributes.GENERIC_PHYSICAL_DAMAGE_RESIST_PERCENT.get());
+        if (attr == null) return;
+        double resist = net.minecraft.util.Mth.clamp(attr.getValue(), 0.0D, 1.0D);
+        if (Math.abs(resist) < 1.0E-4D) return;
+        event.setAmount((float) (event.getAmount() * (1.0D - resist)));
+    }
+
+    /** 破魔：魔法伤害减免 */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void magicDamageResist(LivingHurtEvent event) {
+        if (!(event.getEntity() instanceof Player player) || player.level().isClientSide()) return;
+        if (!isMagicDamage(event.getSource())) return;
+        var attr = player.getAttribute(ModAttributes.GENERIC_MAGIC_DAMAGE_RESIST_PERCENT.get());
+        if (attr == null) return;
+        double resist = net.minecraft.util.Mth.clamp(attr.getValue(), 0.0D, 1.0D);
+        if (Math.abs(resist) < 1.0E-4D) return;
+        event.setAmount((float) (event.getAmount() * (1.0D - resist)));
+    }
+
+    /** 寒流：寒冰伤害减免（细雪等） */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void freezeDamageResist(LivingHurtEvent event) {
+        if (!(event.getEntity() instanceof Player player) || player.level().isClientSide()) return;
+        if (!event.getSource().is(DamageTypes.FREEZE)) return;
+        var attr = player.getAttribute(ModAttributes.GENERIC_FREEZE_DAMAGE_RESIST_PERCENT.get());
+        if (attr == null) return;
+        double resist = net.minecraft.util.Mth.clamp(attr.getValue(), 0.0D, 1.0D);
+        if (Math.abs(resist) < 1.0E-4D) return;
+        event.setAmount((float) (event.getAmount() * (1.0D - resist)));
+    }
+
+    /**
+     * 腐蚀 / 风蚀：护甲穿透。
+     * 在护甲结算之前（LivingHurtEvent）把伤害预放大，使最终结果等效于目标护甲降低 X%。
+     */
+    @SubscribeEvent
+    public static void armorPierceBoost(LivingHurtEvent event) {
+        if (!(event.getSource().getEntity() instanceof Player player) || player.level().isClientSide()) return;
+        var attr = player.getAttribute(ModAttributes.GENERIC_ARMOR_PIERCE_PERCENT.get());
+        if (attr == null) return;
+        double pierce = net.minecraft.util.Mth.clamp(attr.getValue(), 0.0D, 1.0D);
+        if (pierce <= 1.0E-4D) return;
+        net.minecraft.world.entity.LivingEntity target = event.getEntity();
+        float armor = target.getArmorValue();
+        if (armor <= 0.0F) return;
+        float toughness = (float) target.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS);
+        float raw = event.getAmount();
+        float after = net.minecraft.world.damagesource.CombatRules.getDamageAfterAbsorb(raw, armor, toughness);
+        float afterPierce = net.minecraft.world.damagesource.CombatRules.getDamageAfterAbsorb(
+                raw, (float) (armor * (1.0D - pierce)), toughness);
+        if (after <= 1.0E-4F) return;
+        event.setAmount(raw * (afterPierce / after));
+    }
+
+    /** 反射：把承受伤害的一定比例反弹给伤害来源 */
+    @SubscribeEvent
+    public static void damageReflect(LivingHurtEvent event) {
+        if (!(event.getEntity() instanceof Player player) || player.level().isClientSide()) return;
+        var attr = player.getAttribute(ModAttributes.GENERIC_DAMAGE_REFLECT_PERCENT.get());
+        if (attr == null) return;
+        double ratio = net.minecraft.util.Mth.clamp(attr.getValue(), 0.0D, 1.0D);
+        if (ratio <= 1.0E-4D) return;
+        if (!(event.getSource().getEntity() instanceof net.minecraft.world.entity.LivingEntity attacker)) return;
+        if (attacker == player) return;
+        if (attacker.getPersistentData().getBoolean(REFLECT_MARK)) return;
+        float dmg = (float) (event.getAmount() * ratio);
+        if (dmg <= 0.0F) return;
+        attacker.getPersistentData().putBoolean(REFLECT_MARK, true);
+        try {
+            attacker.hurt(player.damageSources().thorns(player), dmg);
+        } finally {
+            attacker.getPersistentData().remove(REFLECT_MARK);
+        }
+    }
+
+    /** 嗜魔：对带有负面效果的目标增伤 */
+    @SubscribeEvent
+    public static void debuffedTargetDamageBoost(LivingHurtEvent event) {
+        if (!(event.getSource().getEntity() instanceof Player player) || player.level().isClientSide()) return;
+        net.minecraft.world.entity.LivingEntity target = event.getEntity();
+        var attr = player.getAttribute(ModAttributes.GENERIC_DEBUFFED_TARGET_DAMAGE_PERCENT.get());
+        if (attr == null) return;
+        double mult = attr.getValue();
+        if (Math.abs(mult - 1.0D) < 1.0E-4D) return;
+        boolean debuffed = target.getActiveEffects().stream()
+                .anyMatch(e -> !e.getEffect().isBeneficial());
+        if (!debuffed) return;
+        event.setAmount((float) (event.getAmount() * mult));
+    }
+
+    /**
+     * 诅咒胡萝卜：食用后 8 秒内，攻击命中给目标挂 l2complements:cursed。
+     */
+    @SubscribeEvent
+    public static void cursedWindowHit(LivingHurtEvent event) {
+        if (!(event.getSource().getEntity() instanceof Player player) || player.level().isClientSide()) return;
+        double until = PlayerCarrotData.getDouble(player, com.lazybones.carrotlegacy.item.CursedCarrotItem.NBT_CURSED_UNTIL);
+        if (until <= 0.0D) return;
+        if (player.level().getGameTime() > until) return;
+        var effect = com.lazybones.carrotlegacy.compat.l2hostility.L2hostilityCompat.getCursedEffect();
+        if (effect == null) return;
+        net.minecraft.world.entity.LivingEntity target = event.getEntity();
+        if (target == player) return;
+        target.addEffect(new net.minecraft.world.effect.MobEffectInstance(effect, 200, 0));
+    }
+
+    // ==================== 不死图腾：背包任意位置生效 ====================
+
+    /** 防止同一 tick 内多次触发（多段伤害 / 连续死亡事件） */
+    private static final Map<UUID, Long> TOTEM_LAST_USE = new HashMap<>();
+
+    /**
+     * 首选拦截点：在扣血之前就把致命伤害吃掉，玩家根本不会进入死亡流程。
+     * 用 LOW 优先级是刻意的——排在减伤处理之后，拿到的是最终数值，
+     * 否则高减伤角色会被“原始致命伤害”误判，白掉一个图腾。
+     */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void inventoryTotemHurt(LivingHurtEvent event) {
+        if (!(event.getEntity() instanceof Player player) || player.level().isClientSide()) return;
+        float amount = event.getAmount();
+        if (amount <= 0.0F) return;
+        // 连血量 + 伤害吸收都打不穿，不触发
+        if (amount < player.getHealth() + player.getAbsorptionAmount()) return;
+        if (!tryConsumeTotem(player)) return;
+
+        event.setAmount(0.0F);
+        event.setCanceled(true);
+        applyTotemRescue(player);
+    }
+
+    /** 兜底：绕过 hurt 直接判定死亡的路径（如虚空）仍走这里 */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void inventoryTotemRescue(LivingDeathEvent event) {
+        if (!(event.getEntity() instanceof Player player) || player.level().isClientSide()) return;
+        if (!tryConsumeTotem(player)) return;
+        event.setCanceled(true);
+        applyTotemRescue(player);
+    }
+
+    /** 冷却检查 + 在背包任意格子找一个图腾并消耗，成功返回 true */
+    private static boolean tryConsumeTotem(Player player) {
+        // 只有吃过不死胡萝卜的玩家才享受“背包任意位置触发”
+        if (!PlayerCarrotData.hasAteCarrot(player, "ate_l2hostility_undying_carrot")) return false;
+        long now = player.level().getGameTime();
+        Long last = TOTEM_LAST_USE.get(player.getUUID());
+        if (last != null && now - last < 20L) return false;
+
+        var inventory = player.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            if (inventory.getItem(i).is(Items.TOTEM_OF_UNDYING)) {
+                inventory.getItem(i).shrink(1);
+                TOTEM_LAST_USE.put(player.getUUID(), now);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** 图腾触发表现，与原版一致 */
+    private static void applyTotemRescue(Player player) {
+        player.setHealth(1.0F);
+        player.removeAllEffects();
+        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                net.minecraft.world.effect.MobEffects.REGENERATION, 900, 1));
+        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                net.minecraft.world.effect.MobEffects.ABSORPTION, 100, 1));
+        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 800, 0));
+        player.level().broadcastEntityEvent(player, (byte) 35);
     }
     // endregion
 }

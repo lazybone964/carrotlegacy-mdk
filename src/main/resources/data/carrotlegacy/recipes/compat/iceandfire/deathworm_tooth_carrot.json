@@ -4,6 +4,10 @@
     {
       "type": "forge:mod_loaded",
       "modid": "iceandfire"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "iceandfire:deathworm_tounge"
     }
   ],
   "pattern": [
@@ -12,8 +16,12 @@
     "III"
   ],
   "key": {
-    "C": {"item":"minecraft:carrot"},
-    "I": {"item":"iceandfire:deathworm_tounge"}
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "I": {
+      "item": "iceandfire:deathworm_tounge"
+    }
   },
   "result": {
     "item": "carrotlegacy:deathworm_tooth_carrot",

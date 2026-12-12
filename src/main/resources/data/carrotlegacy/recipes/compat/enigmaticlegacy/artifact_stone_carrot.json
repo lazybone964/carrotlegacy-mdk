@@ -3,6 +3,34 @@
     {
       "type": "forge:mod_loaded",
       "modid": "enigmaticlegacy"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:angel_blessing"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:blazing_core"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:cosmic_heart"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:eye_of_nebula"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:golem_heart"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:ocean_stone"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:void_pearl"
     }
   ],
   "type": "minecraft:crafting_shaped",

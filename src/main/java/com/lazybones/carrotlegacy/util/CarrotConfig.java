@@ -58,8 +58,18 @@ public final class CarrotConfig {
         CommentedFileConfig cfg = config();
         if (!cfg.contains(key)) {
             cfg.set(key, modifier.getAmount());
+        } else if (isResistLabel(attributeName)) {
+            // 减伤类属性已统一为「减免比例」语义，旧配置里的负值（旧写法）转成正数写回
+            Object raw = cfg.get(key);
+            if (raw instanceof Number number && number.doubleValue() < 0.0D) {
+                cfg.set(key, Math.abs(number.doubleValue()));
+            }
         }
         cfg.setComment(key, carrotName + "：" + attributeName);
+    }
+
+    private static boolean isResistLabel(String attributeName) {
+        return attributeName != null && (attributeName.contains("减免") || attributeName.contains("抗性"));
     }
 
     /** 补一个独立配置项（不属于胡萝卜属性表） */

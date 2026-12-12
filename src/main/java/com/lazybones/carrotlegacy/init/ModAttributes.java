@@ -54,9 +54,9 @@ public class ModAttributes {
     public static final RegistryObject<Attribute> GENERIC_MINING_SPEED_PERCENT = ATTRIBUTES.register("generic_mining_speed_percent",
             () -> new RangedAttribute("attribute.carrotlegacy.generic_mining_speed_percent", 1.0D, 0.0D, 10.0D).setSyncable(true));
     // ==========新增 BOSS胡萝卜用到的两个自定义属性==========
-    /** 火焰伤害承受倍率 base=1.0，+0.2 → 受到火焰伤害*0.8，减免20% */
+    /** 火焰伤害减免比例 base=0.0，0.2 → 受到火焰伤害*0.8，减免20% */
     public static final RegistryObject<Attribute> GENERIC_FIRE_DAMAGE_RESIST_PERCENT = ATTRIBUTES.register("generic_fire_damage_resist_percent",
-            () -> new RangedAttribute("attribute.carrotlegacy.generic_fire_damage_resist_percent", 1.0D, 0.0D, 2.0D).setSyncable(true));
+            () -> new RangedAttribute("attribute.carrotlegacy.generic_fire_damage_resist_percent", 0.0D, 0.0D, 1.0D).setSyncable(true));
 
     /** 鞘翅飞行速度倍率 base=1.0，+0.2 → ×1.2，飞行速度+20% */
     public static final RegistryObject<Attribute> GENERIC_ELYTRA_SPEED_PERCENT = ATTRIBUTES.register("generic_elytra_speed_percent",
@@ -68,17 +68,17 @@ public class ModAttributes {
     /** 对水生生物伤害倍率 base=1.0，攻击水生目标增伤 */
     public static final RegistryObject<Attribute> GENERIC_AQUATIC_DAMAGE_PERCENT = ATTRIBUTES.register("generic_aquatic_damage_percent",
             () -> new RangedAttribute("attribute.carrotlegacy.generic_aquatic_damage_percent", 1.0D,0.0D,10.0D).setSyncable(true));
-    /** 全部伤害承受倍率 base=1.0；+0.08 → 受到所有伤害 ×0.92，全伤害减免8% */
+    /** 全部伤害减免比例 base=0.0；0.08 → 受到所有伤害 ×0.92，全伤害减免8% */
     public static final RegistryObject<Attribute> GENERIC_ALL_DAMAGE_RESIST_PERCENT = ATTRIBUTES.register("generic_all_damage_resist_percent",
-            () -> new RangedAttribute("attribute.carrotlegacy.generic_all_damage_resist_percent",1.0D,0.0D,2.0D).setSyncable(true));
+            () -> new RangedAttribute("attribute.carrotlegacy.generic_all_damage_resist_percent",0.0D,0.0D,1.0D).setSyncable(true));
 
-    /** 爆炸伤害承受倍率 base=1.0；+0.10 → 爆炸伤害 ×0.9，爆炸减免10% */
+    /** 爆炸伤害减免比例 base=0.0；0.10 → 爆炸伤害 ×0.9，爆炸减免10% */
     public static final RegistryObject<Attribute> GENERIC_EXPLOSION_RESIST_PERCENT = ATTRIBUTES.register("generic_explosion_resist_percent",
-            () -> new RangedAttribute("attribute.carrotlegacy.generic_explosion_resist_percent",1.0D,0.0D,2.0D).setSyncable(true));
+            () -> new RangedAttribute("attribute.carrotlegacy.generic_explosion_resist_percent",0.0D,0.0D,1.0D).setSyncable(true));
 
-    /** 下界维度伤害承受倍率 base=1.0；仅处于下界生效，+0.06 → 下界受到全部伤害 ×0.94，减免6% */
+    /** 下界维度伤害减免比例 base=0.0；仅处于下界生效，0.06 → 下界受到全部伤害 ×0.94，减免6% */
     public static final RegistryObject<Attribute> GENERIC_NETHER_DAMAGE_RESIST_PERCENT = ATTRIBUTES.register("generic_nether_damage_resist_percent",
-            () -> new RangedAttribute("attribute.carrotlegacy.generic_nether_damage_resist_percent",1.0D,0.0D,2.0D).setSyncable(true));
+            () -> new RangedAttribute("attribute.carrotlegacy.generic_nether_damage_resist_percent",0.0D,0.0D,1.0D).setSyncable(true));
     /**
      * 综合飞行速度倍率 base=1.0；同时作用于【创造飞行】与【鞘翅滑翔】
      * 与旧 GENERIC_ELYTRA_SPEED_PERCENT（仅鞘翅）互相独立，互不覆盖
@@ -113,11 +113,11 @@ public class ModAttributes {
                     1.0D, 0.1D, 10.0D).setSyncable(true));
 
     /**
-     * 摔落伤害承受倍率 base=1.0；+0.2 → 摔落伤害 ×0.8，减免20%摔落伤害
+     * 摔落伤害减免比例 base=0.0；0.2 → 摔落伤害 ×0.8，减免20%摔落伤害
      */
     public static final RegistryObject<Attribute> GENERIC_FALL_DAMAGE_RESIST_PERCENT = ATTRIBUTES.register("generic_fall_damage_resist_percent",
             () -> new RangedAttribute("attribute.carrotlegacy.generic_fall_damage_resist_percent",
-                    1.0D, 0.0D, 2.0D).setSyncable(true));
+                    0.0D, 0.0D, 1.0D).setSyncable(true));
     /**
      * 对正在着火的目标伤害输出倍率 base=1.0；
      * 仅当被攻击目标 isBurning() = true 才生效；+0.2 → ×1.2伤害
@@ -152,6 +152,41 @@ public class ModAttributes {
             () -> new RangedAttribute("attribute.carrotlegacy.generic_undead_damage_percent",
                     1.0D, 0.0D, 10.0D).setSyncable(true));
 
+    // ======================= 莱特兰-恶意 联动新增 =======================
+
+    /**
+     * 物理伤害减免比例 base=0.0；1.0 → 完全免疫物理伤害
+     * 判定口径：伤害来源存在造成伤害的实体（近战、投射物、爆炸等），且不属于魔法伤害
+     */
+    public static final RegistryObject<Attribute> GENERIC_PHYSICAL_DAMAGE_RESIST_PERCENT = ATTRIBUTES.register("generic_physical_damage_resist_percent",
+            () -> new RangedAttribute("attribute.carrotlegacy.generic_physical_damage_resist_percent",
+                    0.0D, 0.0D, 1.0D).setSyncable(true));
+
+    /** 魔法伤害减免比例 base=0.0；1.0 → 完全免疫魔法伤害（瞬间伤害、末影珍珠等） */
+    public static final RegistryObject<Attribute> GENERIC_MAGIC_DAMAGE_RESIST_PERCENT = ATTRIBUTES.register("generic_magic_damage_resist_percent",
+            () -> new RangedAttribute("attribute.carrotlegacy.generic_magic_damage_resist_percent",
+                    0.0D, 0.0D, 1.0D).setSyncable(true));
+
+    /** 寒冰伤害减免比例 base=0.0；0.25 → 细雪等寒冰伤害 ×0.75 */
+    public static final RegistryObject<Attribute> GENERIC_FREEZE_DAMAGE_RESIST_PERCENT = ATTRIBUTES.register("generic_freeze_damage_resist_percent",
+            () -> new RangedAttribute("attribute.carrotlegacy.generic_freeze_damage_resist_percent",
+                    0.0D, 0.0D, 1.0D).setSyncable(true));
+
+    /** 护甲穿透比例 base=0.0；0.08 → 攻击时无视目标 8% 护甲（等效降低其护甲值） */
+    public static final RegistryObject<Attribute> GENERIC_ARMOR_PIERCE_PERCENT = ATTRIBUTES.register("generic_armor_pierce_percent",
+            () -> new RangedAttribute("attribute.carrotlegacy.generic_armor_pierce_percent",
+                    0.0D, 0.0D, 1.0D).setSyncable(true));
+
+    /** 伤害反弹比例 base=0.0；0.2 → 承受伤害的 20% 反弹给伤害来源 */
+    public static final RegistryObject<Attribute> GENERIC_DAMAGE_REFLECT_PERCENT = ATTRIBUTES.register("generic_damage_reflect_percent",
+            () -> new RangedAttribute("attribute.carrotlegacy.generic_damage_reflect_percent",
+                    0.0D, 0.0D, 1.0D).setSyncable(true));
+
+    /** 对带负面效果目标的伤害倍率 base=1.0；+0.1 → ×1.1 */
+    public static final RegistryObject<Attribute> GENERIC_DEBUFFED_TARGET_DAMAGE_PERCENT = ATTRIBUTES.register("generic_debuffed_target_damage_percent",
+            () -> new RangedAttribute("attribute.carrotlegacy.generic_debuffed_target_damage_percent",
+                    1.0D, 0.0D, 10.0D).setSyncable(true));
+
     @SubscribeEvent
     public static void addPlayerAttributes(EntityAttributeModificationEvent event) {
         var playerType = EntityType.PLAYER;
@@ -182,5 +217,11 @@ public class ModAttributes {
         event.add(playerType, GENERIC_DAY_DAMAGE_PERCENT.get());
         event.add(playerType, GENERIC_NIGHT_DAMAGE_PERCENT.get());
         event.add(playerType, GENERIC_UNDEAD_DAMAGE_PERCENT.get());
+        event.add(playerType, GENERIC_PHYSICAL_DAMAGE_RESIST_PERCENT.get());
+        event.add(playerType, GENERIC_MAGIC_DAMAGE_RESIST_PERCENT.get());
+        event.add(playerType, GENERIC_FREEZE_DAMAGE_RESIST_PERCENT.get());
+        event.add(playerType, GENERIC_ARMOR_PIERCE_PERCENT.get());
+        event.add(playerType, GENERIC_DAMAGE_REFLECT_PERCENT.get());
+        event.add(playerType, GENERIC_DEBUFFED_TARGET_DAMAGE_PERCENT.get());
     }
 }

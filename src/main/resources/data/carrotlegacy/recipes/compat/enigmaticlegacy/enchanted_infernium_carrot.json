@@ -3,6 +3,14 @@
     {
       "type": "forge:mod_loaded",
       "modid": "enigmaticlegacy"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "carrotlegacy:infernium_carrot"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:evil_ingot"
     }
   ],
   "type": "minecraft:crafting_shaped",

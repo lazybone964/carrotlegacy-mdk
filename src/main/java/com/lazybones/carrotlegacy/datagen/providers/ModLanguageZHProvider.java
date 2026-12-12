@@ -176,7 +176,7 @@ public class ModLanguageZHProvider extends LanguageProvider {
         add("item.carrotlegacy.guardian_cube_carrot","界域戍卫胡萝卜");
         //新增两个属性翻译
         add("attribute.carrotlegacy.generic_regeneration_percent","自然再生倍率");
-        add("attribute.carrotlegacy.generic_fall_damage_resist_percent","摔落伤害抗性倍率");
+        add("attribute.carrotlegacy.generic_fall_damage_resist_percent","摔落伤害减免");
 
         // ===== 属性 =====
         add("attribute.carrotlegacy.generic_armor_percent","护甲倍率");
@@ -185,19 +185,25 @@ public class ModLanguageZHProvider extends LanguageProvider {
         add("attribute.carrotlegacy.generic_luck_percent","幸运倍率");
         add("attribute.carrotlegacy.generic_magic_damage_percent","魔法伤害倍率");
         add("attribute.carrotlegacy.generic_mining_speed_percent","挖掘速度加成");
-        add("attribute.carrotlegacy.generic_fire_damage_resist_percent","火焰伤害抗性倍率");
+        add("attribute.carrotlegacy.generic_fire_damage_resist_percent","火焰伤害减免");
         add("attribute.carrotlegacy.generic_elytra_speed_percent","鞘翅飞行速度倍率");
         add("attribute.carrotlegacy.generic_fly_speed_percent","综合飞行速度倍率");
         add("attribute.carrotlegacy.generic_swim_speed_percent","游泳速度倍率");
         add("attribute.carrotlegacy.generic_aquatic_damage_percent","水下攻击伤害倍率");
-        add("attribute.carrotlegacy.generic_all_damage_resist_percent","全伤害减免倍率");
-        add("attribute.carrotlegacy.generic_explosion_resist_percent","爆炸伤害减免倍率");
-        add("attribute.carrotlegacy.generic_nether_damage_resist_percent","下界伤害减免倍率");
+        add("attribute.carrotlegacy.generic_all_damage_resist_percent","全伤害减免");
+        add("attribute.carrotlegacy.generic_explosion_resist_percent","爆炸伤害减免");
+        add("attribute.carrotlegacy.generic_nether_damage_resist_percent","下界伤害减免");
         add("attribute.carrotlegacy.generic_burning_target_damage_percent","对燃烧目标伤害倍率");
-        add("attribute.carrotlegacy.generic_wither_damage_resist_percent","凋零伤害抗性倍率");
+        add("attribute.carrotlegacy.generic_wither_damage_resist_percent","凋零伤害减免");
         add("attribute.carrotlegacy.generic_day_damage_percent","白天伤害倍率");
         add("attribute.carrotlegacy.generic_night_damage_percent","夜晚伤害倍率");
         add("attribute.carrotlegacy.generic_undead_damage_percent","对亡灵生物伤害倍率");
+        add("attribute.carrotlegacy.generic_physical_damage_resist_percent","物理伤害减免");
+        add("attribute.carrotlegacy.generic_magic_damage_resist_percent","魔法伤害减免");
+        add("attribute.carrotlegacy.generic_freeze_damage_resist_percent","寒冰伤害减免");
+        add("attribute.carrotlegacy.generic_armor_pierce_percent","护甲穿透");
+        add("attribute.carrotlegacy.generic_damage_reflect_percent","伤害反弹");
+        add("attribute.carrotlegacy.generic_debuffed_target_damage_percent","对负面效果目标伤害倍率");
 
         add("tooltip.carrotlegacy.eat_once","每个玩家仅可获得一次永久加成");
         add("tooltip.carrotlegacy.ate_new","你吸收了%s的力量！");
@@ -206,10 +212,50 @@ public class ModLanguageZHProvider extends LanguageProvider {
         // ===== 特殊减速胡萝卜 =====
         add("item.carrotlegacy.slow_move_carrot","迟缓胡萝卜");
         add("item.carrotlegacy.slow_swim_carrot","滞水胡萝卜");
-        add("tooltip.carrotlegacy.slow_move_desc","食用后永久减少90%移动速度，效果可重复叠加");
-        add("tooltip.carrotlegacy.slow_swim_desc","食用后永久减少90%游泳速度，效果可重复叠加");
-        add("tooltip.carrotlegacy.slow_move_applied","你的行动变得迟缓……（移动减速层数：%s）");
-        add("tooltip.carrotlegacy.slow_swim_applied","你的身体在水中变得沉重……（游泳减速层数：%s）");
+        add("item.carrotlegacy.growth_carrot","生长胡萝卜");
+        add("item.carrotlegacy.ragnarok_carrot","诸神黄昏胡萝卜");
+        add("item.carrotlegacy.reprint_carrot","复印胡萝卜");
+        add("item.carrotlegacy.soul_burner_carrot","业火胡萝卜");
+        add("tooltip.carrotlegacy.cursed_window","诅咒窗口已开启：8 秒内命中会给目标附加诅咒");
+        add("item.carrotlegacy.chaos_ingot_carrot","混沌锭胡萝卜");
+        add("item.carrotlegacy.miracle_ingot_carrot","奇迹锭胡萝卜");
+        add("item.carrotlegacy.miracle_powder_carrot","奇迹粉末胡萝卜");
+        add("item.carrotlegacy.hostility_essence_carrot","恶意精华胡萝卜");
+        add("item.carrotlegacy.chaos_block_carrot","附魔混沌胡萝卜");
+        add("item.carrotlegacy.miracle_block_carrot","附魔奇迹胡萝卜");
+        add("item.carrotlegacy.regenerate_carrot","再生胡萝卜");
+        add("item.carrotlegacy.protection_carrot","保护胡萝卜");
+        add("item.carrotlegacy.speedy_carrot","神速胡萝卜");
+        add("item.carrotlegacy.tank_carrot","重装胡萝卜");
+        add("item.carrotlegacy.withering_carrot","凋零胡萝卜");
+        add("item.carrotlegacy.flame_carrot","烈焰胡萝卜");
+        add("item.carrotlegacy.drain_carrot","嗜魔胡萝卜");
+        add("item.carrotlegacy.reflect_carrot","反射胡萝卜");
+        add("item.carrotlegacy.dementor_carrot","摄魂胡萝卜");
+        add("item.carrotlegacy.dispelling_carrot","破魔胡萝卜");
+        add("item.carrotlegacy.freezing_carrot","寒流胡萝卜");
+        add("item.carrotlegacy.adaptive_carrot","适应胡萝卜");
+        add("item.carrotlegacy.corrosion_carrot","腐蚀胡萝卜");
+        add("item.carrotlegacy.erosion_carrot","风蚀胡萝卜");
+        add("item.carrotlegacy.undying_carrot","不死胡萝卜");
+        add("item.carrotlegacy.cursed_carrot","诅咒胡萝卜");
+        add("tooltip.carrotlegacy.undying_totem","获得 1 个不死图腾");
+        add("tooltip.carrotlegacy.undying_repeatable","每次食用都会获得一个不死图腾（不限次）");
+        add("tooltip.carrotlegacy.growth_desc","按你在本世界的累计游玩时长增加全属性，满 %1$s 小时达到 +%2$s%% 上限");
+        add("tooltip.carrotlegacy.growth_repeat","可以重复食用，后一次会按当时的游玩时长重新结算并覆盖");
+        add("tooltip.carrotlegacy.growth_applied","生长：全属性 +%1$s");
+        add("tooltip.carrotlegacy.ragnarok_desc","永久获得全属性 +%1$s%%（一次性）");
+        add("tooltip.carrotlegacy.ragnarok_applied","诸神黄昏：全属性 +%1$s");
+        add("tooltip.carrotlegacy.reprint_desc","记录生物 %1$s%% 的攻击、生命与护甲");
+        add("tooltip.carrotlegacy.reprint_howto","手持胡萝卜左键攻击生物记录，吃下后永久获得记录值");
+        add("tooltip.carrotlegacy.reprint_recorded","已记录 %1$s 的属性");
+        add("tooltip.carrotlegacy.reprint_nothing","%1$s 没有可复制的属性");
+        add("tooltip.carrotlegacy.reprint_empty","还没有记录任何生物，先左键攻击一个生物");
+        add("tooltip.carrotlegacy.reprint_applied","复印：已获得记录到的属性加成");
+        add("tooltip.carrotlegacy.slow_move_desc","食用后把移动速度上限压到 0.05（原版的一半），此后每吃一根上限 +0.05");
+        add("tooltip.carrotlegacy.slow_swim_desc","食用后把游泳速度上限压到 1.0 倍（原速），此后每吃一根上限 +0.1 倍");
+        add("tooltip.carrotlegacy.slow_move_applied","你的行动变得迟缓……（移动速度上限：%s）");
+        add("tooltip.carrotlegacy.slow_swim_applied","你的身体在水中变得沉重……（游泳速度上限：%s 倍）");
 
         // ===== 减速层数相关指令 =====
         add("commands.carrotlegacy.clearslow.move","已清除 %s 的移动速度减速层数");

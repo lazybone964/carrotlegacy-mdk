@@ -111,7 +111,7 @@ public class ModLanguageENProvider extends LanguageProvider {
 
         //新增两个属性翻译
         add("attribute.carrotlegacy.generic_regeneration_percent","Natural Regeneration Multiplier");
-        add("attribute.carrotlegacy.generic_fall_damage_resist_percent","Fall Damage Resistance Multiplier");
+        add("attribute.carrotlegacy.generic_fall_damage_resist_percent","Fall Damage Resistance");
 
 
         //属性
@@ -121,19 +121,25 @@ public class ModLanguageENProvider extends LanguageProvider {
         add("attribute.carrotlegacy.generic_luck_percent","Luck Multiplier");
         add("attribute.carrotlegacy.generic_magic_damage_percent","Magic Damage Multiplier");
         add("attribute.carrotlegacy.generic_mining_speed_percent","Mining Speed Bonus");
-        add("attribute.carrotlegacy.generic_fire_damage_resist_percent","Fire Damage Resistance Multiplier");
+        add("attribute.carrotlegacy.generic_fire_damage_resist_percent","Fire Damage Resistance");
         add("attribute.carrotlegacy.generic_elytra_speed_percent","Elytra Flight Speed Multiplier");
         add("attribute.carrotlegacy.generic_fly_speed_percent","Flight Speed Multiplier");
         add("attribute.carrotlegacy.generic_swim_speed_percent","Swim Speed Multiplier");
         add("attribute.carrotlegacy.generic_aquatic_damage_percent","Under‑Water Attack Damage Multiplier");
-        add("attribute.carrotlegacy.generic_all_damage_resist_percent","All Damage Resistance Multiplier");
-        add("attribute.carrotlegacy.generic_explosion_resist_percent","Explosion Damage Resistance Multiplier");
-        add("attribute.carrotlegacy.generic_nether_damage_resist_percent","Nether Damage Resistance Multiplier");
+        add("attribute.carrotlegacy.generic_all_damage_resist_percent","All Damage Resistance");
+        add("attribute.carrotlegacy.generic_explosion_resist_percent","Explosion Damage Resistance");
+        add("attribute.carrotlegacy.generic_nether_damage_resist_percent","Nether Damage Resistance");
         add("attribute.carrotlegacy.generic_burning_target_damage_percent","Damage Multiplier vs Burning Targets");
-        add("attribute.carrotlegacy.generic_wither_damage_resist_percent","Wither Damage Resistance Multiplier");
+        add("attribute.carrotlegacy.generic_wither_damage_resist_percent","Wither Damage Resistance");
         add("attribute.carrotlegacy.generic_day_damage_percent","Day‑time Damage Multiplier");
         add("attribute.carrotlegacy.generic_night_damage_percent","Night‑time Damage Multiplier");
         add("attribute.carrotlegacy.generic_undead_damage_percent","Undead Damage Multiplier");
+        add("attribute.carrotlegacy.generic_physical_damage_resist_percent","Physical Damage Reduction");
+        add("attribute.carrotlegacy.generic_magic_damage_resist_percent","Magic Damage Reduction");
+        add("attribute.carrotlegacy.generic_freeze_damage_resist_percent","Freeze Damage Reduction");
+        add("attribute.carrotlegacy.generic_armor_pierce_percent","Armor Pierce");
+        add("attribute.carrotlegacy.generic_damage_reflect_percent","Damage Reflect");
+        add("attribute.carrotlegacy.generic_debuffed_target_damage_percent","Damage vs Debuffed Targets");
         // ========= IceAndFire 冰火传说联动【英文】 =========
         add("item.carrotlegacy.dragonbone_carrot","Dragonbone Carrot");
         add("item.carrotlegacy.dragonbone_block_carrot","Enchanted Dragonbone Block Carrot");
@@ -204,10 +210,50 @@ public class ModLanguageENProvider extends LanguageProvider {
         // ===== Special Slowing Carrots =====
         add("item.carrotlegacy.slow_move_carrot","Sluggish Carrot");
         add("item.carrotlegacy.slow_swim_carrot","Waterlogged Carrot");
-        add("tooltip.carrotlegacy.slow_move_desc","Permanently reduces movement speed by 90%. Stacks each time.");
-        add("tooltip.carrotlegacy.slow_swim_desc","Permanently reduces swim speed by 90%. Stacks each time.");
-        add("tooltip.carrotlegacy.slow_move_applied","Your movement becomes sluggish... (slow stacks: %s)");
-        add("tooltip.carrotlegacy.slow_swim_applied","Your body feels heavy in water... (swim slow stacks: %s)");
+        add("item.carrotlegacy.growth_carrot","Growth Carrot");
+        add("item.carrotlegacy.ragnarok_carrot","Ragnarok Carrot");
+        add("item.carrotlegacy.reprint_carrot","Reprint Carrot");
+        add("item.carrotlegacy.soul_burner_carrot","Soul Burner Carrot");
+        add("tooltip.carrotlegacy.cursed_window","Curse window opened: hits within 8 seconds inflict Curse");
+        add("item.carrotlegacy.chaos_ingot_carrot","Chaos Ingot Carrot");
+        add("item.carrotlegacy.miracle_ingot_carrot","Miracle Ingot Carrot");
+        add("item.carrotlegacy.miracle_powder_carrot","Miracle Powder Carrot");
+        add("item.carrotlegacy.hostility_essence_carrot","Hostility Essence Carrot");
+        add("item.carrotlegacy.chaos_block_carrot","Enchanted Chaos Carrot");
+        add("item.carrotlegacy.miracle_block_carrot","Enchanted Miracle Carrot");
+        add("item.carrotlegacy.regenerate_carrot","Regeneration Carrot");
+        add("item.carrotlegacy.protection_carrot","Protection Carrot");
+        add("item.carrotlegacy.speedy_carrot","Swiftness Carrot");
+        add("item.carrotlegacy.tank_carrot","Tank Carrot");
+        add("item.carrotlegacy.withering_carrot","Withering Carrot");
+        add("item.carrotlegacy.flame_carrot","Flame Carrot");
+        add("item.carrotlegacy.drain_carrot","Drain Carrot");
+        add("item.carrotlegacy.reflect_carrot","Reflection Carrot");
+        add("item.carrotlegacy.dementor_carrot","Dementor Carrot");
+        add("item.carrotlegacy.dispelling_carrot","Dispelling Carrot");
+        add("item.carrotlegacy.freezing_carrot","Freezing Carrot");
+        add("item.carrotlegacy.adaptive_carrot","Adaptive Carrot");
+        add("item.carrotlegacy.corrosion_carrot","Corrosion Carrot");
+        add("item.carrotlegacy.erosion_carrot","Erosion Carrot");
+        add("item.carrotlegacy.undying_carrot","Undying Carrot");
+        add("item.carrotlegacy.cursed_carrot","Cursed Carrot");
+        add("tooltip.carrotlegacy.undying_totem","Got 1 Totem of Undying");
+        add("tooltip.carrotlegacy.undying_repeatable","Each eating grants a Totem of Undying (unlimited)");
+        add("tooltip.carrotlegacy.growth_desc","Grants all attributes based on your total playtime in this world, up to +%2$s%% at %1$s hours");
+        add("tooltip.carrotlegacy.growth_repeat","Can be eaten again; the new bonus replaces the old one");
+        add("tooltip.carrotlegacy.growth_applied","Growth: all attributes +%1$s");
+        add("tooltip.carrotlegacy.ragnarok_desc","Permanently grants all attributes +%1$s%% (one-time)");
+        add("tooltip.carrotlegacy.ragnarok_applied","Ragnarok: all attributes +%1$s");
+        add("tooltip.carrotlegacy.reprint_desc","Records %1$s%% of a mob's attack, health and armor");
+        add("tooltip.carrotlegacy.reprint_howto","Left-click a mob while holding it to record, then eat to gain the values");
+        add("tooltip.carrotlegacy.reprint_recorded","Recorded attributes of %1$s");
+        add("tooltip.carrotlegacy.reprint_nothing","%1$s has no attributes to copy");
+        add("tooltip.carrotlegacy.reprint_empty","Nothing recorded yet - left-click a mob first");
+        add("tooltip.carrotlegacy.reprint_applied","Reprint: gained the recorded attribute bonus");
+        add("tooltip.carrotlegacy.slow_move_desc","Caps movement speed at 0.05 (half of vanilla). Each additional carrot raises the cap by 0.05.");
+        add("tooltip.carrotlegacy.slow_swim_desc","Caps swim speed at 1.0x (normal speed). Each additional carrot raises the cap by 0.1x.");
+        add("tooltip.carrotlegacy.slow_move_applied","Your movement becomes sluggish... (movement speed cap: %s)");
+        add("tooltip.carrotlegacy.slow_swim_applied","Your body feels heavy in water... (swim speed cap: %sx)");
 
         // ===== Commands for slowness stacks =====
         add("commands.carrotlegacy.clearslow.move","Cleared %s's movement slowness stacks");

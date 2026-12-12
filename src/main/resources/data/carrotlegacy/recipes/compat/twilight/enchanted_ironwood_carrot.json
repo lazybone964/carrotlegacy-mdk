@@ -3,17 +3,34 @@
   "recipes": [
     {
       "conditions": [
-        { "type": "forge:mod_loaded", "modid": "twilightforest" }
+        {
+          "type": "forge:mod_loaded",
+          "modid": "twilightforest"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "twilightforest:ironwood_block"
+        }
       ],
       "recipe": {
         "type": "minecraft:crafting_shaped",
         "category": "misc",
-        "pattern": ["AAA", "A#A", "AAA"],
+        "pattern": [
+          "AAA",
+          "A#A",
+          "AAA"
+        ],
         "key": {
-          "A": { "item": "twilightforest:ironwood_block" },
-          "#": { "item": "minecraft:carrot" }
+          "A": {
+            "item": "twilightforest:ironwood_block"
+          },
+          "#": {
+            "item": "minecraft:carrot"
+          }
         },
-        "result": { "item": "carrotlegacy:enchanted_ironwood_carrot" }
+        "result": {
+          "item": "carrotlegacy:enchanted_ironwood_carrot"
+        }
       }
     }
   ]

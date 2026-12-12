@@ -4,6 +4,10 @@
     {
       "type": "forge:mod_loaded",
       "modid": "iceandfire"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "iceandfire:dragonbone"
     }
   ],
   "pattern": [
@@ -12,8 +16,12 @@
     "III"
   ],
   "key": {
-    "C": {"item":"minecraft:carrot"},
-    "I": {"item":"iceandfire:dragonbone"}
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "I": {
+      "item": "iceandfire:dragonbone"
+    }
   },
   "result": {
     "item": "carrotlegacy:dragonbone_carrot",

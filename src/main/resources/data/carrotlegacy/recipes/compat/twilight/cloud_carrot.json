@@ -3,17 +3,34 @@
   "recipes": [
     {
       "conditions": [
-        { "type": "forge:mod_loaded", "modid": "twilightforest" }
+        {
+          "type": "forge:mod_loaded",
+          "modid": "twilightforest"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "twilightforest:fluffy_cloud"
+        }
       ],
       "recipe": {
         "type": "minecraft:crafting_shaped",
         "category": "misc",
-        "pattern": ["CCC", "C#C", "CCC"],
+        "pattern": [
+          "CCC",
+          "C#C",
+          "CCC"
+        ],
         "key": {
-          "C": { "item": "twilightforest:fluffy_cloud" },
-          "#": { "item": "minecraft:carrot" }
+          "C": {
+            "item": "twilightforest:fluffy_cloud"
+          },
+          "#": {
+            "item": "minecraft:carrot"
+          }
         },
-        "result": { "item": "carrotlegacy:cloud_carrot" }
+        "result": {
+          "item": "carrotlegacy:cloud_carrot"
+        }
       }
     }
   ]

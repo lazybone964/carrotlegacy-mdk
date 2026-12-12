@@ -3,6 +3,14 @@
     {
       "type": "forge:mod_loaded",
       "modid": "enigmaticlegacy"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "carrotlegacy:etherium_carrot"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "enigmaticlegacy:etherium_block"
     }
   ],
   "type": "minecraft:crafting_shaped",
