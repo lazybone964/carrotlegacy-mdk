@@ -21,6 +21,8 @@ public class CompatManager {
     public static boolean EEEABSMOBS_LOADED;
     // 莱特兰-恶意 l2hostility
     public static boolean L2HOSTILITY_LOADED;
+    // 诡厄巫法 goety
+    public static boolean GOETY_LOADED;
     public static void init() {
         TWILIGHT_FOREST_LOADED = ModList.get().isLoaded("twilightforest");
         ICE_AND_FIRE_LOADED = ModList.get().isLoaded("iceandfire");
@@ -35,6 +37,7 @@ public class CompatManager {
         MOWZIESMOBS_LOADED = ModList.get().isLoaded("mowziesmobs");
         EEEABSMOBS_LOADED = ModList.get().isLoaded("eeeabsmobs");
         L2HOSTILITY_LOADED = ModList.get().isLoaded("l2hostility");
+        GOETY_LOADED = ModList.get().isLoaded("goety");
     }
 
     public static boolean isTwilightForestLoaded() { return TWILIGHT_FOREST_LOADED; }
@@ -50,4 +53,5 @@ public class CompatManager {
     public static boolean isMowziesMobsLoaded() { return MOWZIESMOBS_LOADED; }
     public static boolean isEeeabsMobsLoaded() { return EEEABSMOBS_LOADED; }
     public static boolean isL2hostilityLoaded() { return L2HOSTILITY_LOADED; }
+    public static boolean isGoetyLoaded() { return GOETY_LOADED; }
 }

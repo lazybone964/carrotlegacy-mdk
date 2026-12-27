@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "goety:empty_focus"
+    }
+  ],
+  "pattern": [
+    "AAA",
+    "A#A",
+    "AAA"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:carrot"
+    },
+    "A": {
+      "item": "goety:empty_focus"
+    }
+  },
+  "result": {
+    "item": "carrotlegacy:empty_focus_carrot",
+    "count": 1
+  }
+}

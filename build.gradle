@@ -116,11 +116,10 @@ repositories {
     // Put repositories for dependencies here
     // ForgeGradle automatically adds the Forge maven and Maven Central for you
 
-    // If you have mod jar dependencies in ./libs, you can declare them as a repository like so.
-    // See https://docs.gradle.org/current/userguide/declaring_repositories.html#sub:flat_dir_resolver
-    // flatDir {
-    //     dir 'libs'
-    // }
+    // Local goety jar used only for compile-time Mixin compilation; NOT packaged into our jar.
+    flatDir {
+        dirs 'libs'
+    }
 }
 
 dependencies {
@@ -130,6 +129,15 @@ dependencies {
     // If the group id is "net.minecraft" and the artifact id is one of ["client", "server", "joined"],
     // then special handling is done to allow a setup of a vanilla dependency without the use of an external repository.
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    // goety 本体仅编译期可见（compileOnly），不打进我们的 jar，实现软依赖。
+    // Mixin 注入在运行期由条件插件判断 goety 是否加载后再决定是否应用。
+    compileOnly fg.deobf(files('libs/goety-2.5.61.1.jar'))
+
+    // Mixin 注解处理器：编译期生成 refmap，把注解里的 official 名映射到运行期 SRG，
+    // 保证生产环境注入点可匹配。
+    compileOnly 'org.spongepowered:mixin:0.8.5'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
     // Example mod dependency with JEI - using fg.deobf() ensures the dependency is remapped to your development mappings
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
@@ -176,7 +184,8 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Title'    : project.name,
                 'Implementation-Version'  : project.jar.archiveVersion,
                 'Implementation-Vendor'   : mod_authors,
-                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                'MixinConnector'          : 'com.lazybones.carrotlegacy.mixin.CarrotLegacyMixinConnector'
         ])
     }
 

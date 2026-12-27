@@ -187,6 +187,25 @@ public class ModAttributes {
             () -> new RangedAttribute("attribute.carrotlegacy.generic_debuffed_target_damage_percent",
                     1.0D, 0.0D, 10.0D).setSyncable(true));
 
+    /**
+     * 诡厄巫法聚晶效果强化倍率 base=1.0；+0.10 → ×1.10
+     * 覆盖伤害类聚晶增伤、仆从伤害、辅助类效果（弱化层数/铁皮护甲/治疗量等）。
+     * 仅作用于法术投射物与法术，不影响玩家普通近战；仆从伤害后续独立处理。
+     */
+    public static final RegistryObject<Attribute> GOETY_SPELL_POWER = ATTRIBUTES.register("generic_goety_spell_power",
+            () -> new RangedAttribute("attribute.carrotlegacy.generic_goety_spell_power",
+                    1.0D, 0.0D, 10.0D).setSyncable(true));
+
+    /**
+     * 诡厄巫法仆从伤害倍率 base=1.0；+0.10 → ×1.10
+     * 仅作用于玩家召唤的 goety 常驻仆从（Owned/Summoned 体系）近战伤害，
+     * 不影响玩家普通近战，也不与法术乙属性 {@link #GOETY_SPELL_POWER} 耦合。
+     * 挂在玩家身上，仆从攻击时经主人回溯读取；读取层隔离，将来若改挂仆从自身只需调整 Mixin 取值。
+     */
+    public static final RegistryObject<Attribute> GOETY_SERVANT_POWER = ATTRIBUTES.register("generic_goety_servant_power",
+            () -> new RangedAttribute("attribute.carrotlegacy.generic_goety_servant_power",
+                    1.0D, 0.0D, 10.0D).setSyncable(true));
+
     @SubscribeEvent
     public static void addPlayerAttributes(EntityAttributeModificationEvent event) {
         var playerType = EntityType.PLAYER;
@@ -223,5 +242,7 @@ public class ModAttributes {
         event.add(playerType, GENERIC_ARMOR_PIERCE_PERCENT.get());
         event.add(playerType, GENERIC_DAMAGE_REFLECT_PERCENT.get());
         event.add(playerType, GENERIC_DEBUFFED_TARGET_DAMAGE_PERCENT.get());
+        event.add(playerType, GOETY_SPELL_POWER.get());
+        event.add(playerType, GOETY_SERVANT_POWER.get());
     }
 }

@@ -1,11 +1,19 @@
 package com.lazybones.carrotlegacy.event;
 
 import com.lazybones.carrotlegacy.CarrotLegacy;
+import com.lazybones.carrotlegacy.compat.CompatManager;
 import com.lazybones.carrotlegacy.init.ModAttributes;
 import com.lazybones.carrotlegacy.util.CarrotAttributeHelper;
 import com.lazybones.carrotlegacy.util.PlayerCarrotData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.resources.ResourceKey;
+
+import java.util.Optional;
+import java.util.Set;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
@@ -252,22 +260,76 @@ public class ModEvents {
      * 生效：原版magic / indirect_magic（药水、中毒、唤魔尖牙、暮色巫妖权杖）
      * 注意：自建DamageType的魔法模组(铁魔法等)不会被捕获，预留兼容口子
      */
+    private static int magicBoostLogCount = 0;
+    private static int magicDiagCount = 0;
+
     @SubscribeEvent
     public static void magicDamageBoost(LivingHurtEvent event) {
-        if(!(event.getSource().getEntity() instanceof Player attacker)) return;
-        if(attacker.level().isClientSide()) return;
-
         var src = event.getSource();
-        boolean isMagicDamage = src.is(DamageTypes.MAGIC) || src.is(DamageTypes.INDIRECT_MAGIC);
-        if(!isMagicDamage){
+        Entity attacker = resolveAttacker(src);
+        boolean magic = isMagicDamage(src);
+
+        String diagKey = src.typeHolder().unwrapKey().map(k -> k.location().toString()).orElse("?");
+        boolean diagGoety = diagKey.startsWith("goety:");
+        if ((attacker != null || diagGoety) && magicDiagCount < 50) {
+            magicDiagCount++;
+            CarrotLegacy.LOGGER.info("[carrotlegacy] magicDiag srcClass={} key={} direct={} entity={} attacker={} magic={} player={}",
+                    src.getClass().getName(), diagKey,
+                    nullSafeName(src.getDirectEntity()), nullSafeName(src.getEntity()),
+                    attacker == null ? "null" : attacker.getClass().getName(),
+                    magic, attacker instanceof Player);
+        }
+
+        if(!(attacker instanceof Player player)) return;
+        if(player.level().isClientSide()) return;
+        if(!magic){
             return;
         }
 
-        var magicAttr = attacker.getAttribute(ModAttributes.GENERIC_MAGIC_DAMAGE_PERCENT.get());
+        var magicAttr = player.getAttribute(ModAttributes.GENERIC_MAGIC_DAMAGE_PERCENT.get());
         if(magicAttr == null) return;
 
         double mul = magicAttr.getValue();
+        if (magicBoostLogCount < 10) {
+            magicBoostLogCount++;
+            CarrotLegacy.LOGGER.info("[carrotlegacy] magicBoost player={} source={} attacker={} magicMul={} amount={}",
+                    player.getName().getString(),
+                    src.typeHolder().unwrapKey().map(k -> k.location().toString()).orElse("?"),
+                    attacker.getClass().getName(), mul, event.getAmount());
+        }
         event.setAmount((float)(event.getAmount() * mul));
+    }
+
+    private static String nullSafeName(Entity e) {
+        return e == null ? "null" : e.getClass().getName();
+    }
+
+    /**
+     * 从伤害源回溯真正的施害实体。
+     * 投射物伤害源里两个标准字段分别装投射物和主人（不同伤害源/模组顺序不一致），
+     * goety 自定义源还把主人存在 {@code getOwner()}。这里把所有候选字段都取出来，
+     * 优先返回其中的玩家；没有玩家再返回第一个非空实体。软依赖不硬引 goety 类。
+     */
+    private static Entity resolveAttacker(DamageSource src) {
+        if (src == null) return null;
+        Entity[] candidates = { src.getEntity(), src.getDirectEntity(), reflectOwner(src) };
+        for (Entity e : candidates) {
+            if (e instanceof Player) return e;
+        }
+        for (Entity e : candidates) {
+            if (e != null) return e;
+        }
+        return null;
+    }
+
+    private static Entity reflectOwner(DamageSource src) {
+        try {
+            var m = src.getClass().getMethod("getOwner");
+            Object owner = m.invoke(src);
+            if (owner instanceof Entity e) return e;
+        } catch (ReflectiveOperationException ignored) {
+        }
+        return null;
     }
     // endregion
     /**
@@ -383,8 +445,25 @@ public class ModEvents {
     /** 反射事件的防递归标记（打在攻击者身上，反射伤害不会再次触发反射） */
     private static final String REFLECT_MARK = "carrotlegacy_reflecting";
 
-    private static boolean isMagicDamage(net.minecraft.world.damagesource.DamageSource src) {
-        return src.is(DamageTypes.MAGIC) || src.is(DamageTypes.INDIRECT_MAGIC);
+    /** goety 中按仆从近战 / 爆炸处理、不纳入通用魔法增伤的伤害类型 */
+    private static final Set<String> GOETY_NON_MAGIC = Set.of("summon", "loot_explode", "loot_explode_owned");
+
+    private static boolean isMagicDamage(DamageSource src) {
+        return src.is(DamageTypes.MAGIC) || src.is(DamageTypes.INDIRECT_MAGIC) || isGoetySpellDamage(src);
+    }
+
+    /**
+     * goety 自建伤害类型：除仆从近战（summon）、爆炸（loot_explode 系列）外，
+     * 其余元素 / 灵魂 / 魔法火 / 酸毒刺 / 闪电等按法术魔法伤害计入通用魔法增伤。
+     * 未安装 goety 时直接返回 false，不触碰其类。
+     */
+    private static boolean isGoetySpellDamage(DamageSource src) {
+        if (!CompatManager.isGoetyLoaded()) return false;
+        Optional<ResourceKey<DamageType>> opt = src.typeHolder().unwrapKey();
+        if (opt.isEmpty()) return false;
+        ResourceLocation loc = opt.get().location();
+        if (!"goety".equals(loc.getNamespace())) return false;
+        return !GOETY_NON_MAGIC.contains(loc.getPath());
     }
 
     /** 摄魂：物理伤害减免（有伤害实体、且非魔法/非寒冰/非凋零的都算物理） */

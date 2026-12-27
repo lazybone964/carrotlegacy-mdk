@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "l2hostility"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "l2hostility:weakness"
+    }
+  ],
+  "pattern": [
+    "III",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "I": {
+      "item": "l2hostility:weakness"
+    }
+  },
+  "result": {
+    "item": "carrotlegacy:weakness_carrot",
+    "count": 1
+  }
+}

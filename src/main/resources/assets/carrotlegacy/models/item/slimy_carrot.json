@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "carrotlegacy:item/compat/goety/slimy_carrot"
+  }
+}

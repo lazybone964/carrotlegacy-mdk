@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "goety:geo_staff"
+    }
+  ],
+  "pattern": [
+    " A ",
+    "A#A",
+    " A "
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:carrot"
+    },
+    "A": {
+      "item": "goety:geo_staff"
+    }
+  },
+  "result": {
+    "item": "carrotlegacy:geo_staff_carrot",
+    "count": 1
+  }
+}

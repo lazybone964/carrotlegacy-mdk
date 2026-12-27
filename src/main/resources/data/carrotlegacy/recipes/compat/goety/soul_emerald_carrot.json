@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "goety:soul_emerald"
+    }
+  ],
+  "pattern": [
+    "AAA",
+    "A#A",
+    "AAA"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:carrot"
+    },
+    "A": {
+      "item": "goety:soul_emerald"
+    }
+  },
+  "result": {
+    "item": "carrotlegacy:soul_emerald_carrot",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "goety:unholy_fabric"
+    }
+  ],
+  "pattern": [
+    "AAA",
+    "A#A",
+    "AAA"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:carrot"
+    },
+    "A": {
+      "item": "goety:unholy_fabric"
+    }
+  },
+  "result": {
+    "item": "carrotlegacy:unholy_fabric_carrot",
+    "count": 1
+  }
+}

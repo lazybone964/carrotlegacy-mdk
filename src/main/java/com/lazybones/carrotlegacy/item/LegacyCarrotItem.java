@@ -69,6 +69,8 @@ public class LegacyCarrotItem extends Item {
         for(MobEffectInstance effect : tempEffects){
             player.addEffect(new MobEffectInstance(effect));
         }
+        // 联动即时效果（如 goety 灵魂能量回复）
+        CarrotAttributeHelper.onConsumeCarrot(player, nbtKey);
         boolean alreadyAte = PlayerCarrotData.hasAteCarrot(player, nbtKey);
         if(!alreadyAte){
             // 首次食用：写入标记并立即应用永久属性加成

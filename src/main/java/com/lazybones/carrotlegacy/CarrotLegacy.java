@@ -7,6 +7,7 @@ import com.lazybones.carrotlegacy.compat.cataclysm.CataclysmCompat;
 import com.lazybones.carrotlegacy.compat.celestialcore.CelestialCoreCompat;
 import com.lazybones.carrotlegacy.compat.eeeabsmobs.EeeabsMobsCompat;
 import com.lazybones.carrotlegacy.compat.enigmaticlegacy.EnigmaticLegacyCompat;
+import com.lazybones.carrotlegacy.compat.goety.GoetyCompat;
 import com.lazybones.carrotlegacy.compat.iceandfire.IceAndFireCompat;
 import com.lazybones.carrotlegacy.compat.l2complements.L2complementsCompat;
 import com.lazybones.carrotlegacy.compat.l2hostility.L2hostilityCompat;
@@ -81,6 +82,9 @@ public class CarrotLegacy {
         // ========= 莱特兰-恶意 l2hostility 联动 =========
         L2hostilityCompat.L2HOSTILITY_COMPAT_ITEMS.register(modBus);
         L2hostilityCompat.registerItems();
+        // ========= 诡厄巫法 goety 联动 =========
+        GoetyCompat.GOETY_COMPAT_ITEMS.register(modBus);
+        GoetyCompat.registerItems();
         // 全局事件总线
         MinecraftForge.EVENT_BUS.register(ModEvents.class);
     }

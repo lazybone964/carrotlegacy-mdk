@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {"type": "forge:mod_loaded", "modid": "goety"},
+    {"type": "forge:item_exists", "item": "goety:hunting_focus"}
+  ],
+  "pattern": [
+    " A ",
+    "A#A",
+    " A "
+  ],
+  "key": {
+    "#": {"item": "minecraft:carrot"},
+    "A": {"item": "goety:hunting_focus"}
+  },
+  "result": {"item": "carrotlegacy:hunting_carrot", "count": 1 }
+}

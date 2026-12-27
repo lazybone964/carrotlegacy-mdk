@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "goety:unholy_blood"
+    }
+  ],
+  "pattern": [
+    " A ",
+    "A#A",
+    " A "
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:carrot"
+    },
+    "A": {
+      "type": "forge:nbt",
+      "item": "goety:unholy_blood",
+      "nbt": "{\"Pure\": 1b}"
+    }
+  },
+  "result": {
+    "item": "carrotlegacy:pure_unholy_blood_carrot",
+    "count": 1
+  }
+}

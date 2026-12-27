@@ -26,6 +26,8 @@ public class AttributePanelScreen extends Screen {
     private static final int TEXT_COLOR = 0xFFDCDCDC;
     private static final int VALUE_COLOR = 0xFFFFFFFF;
     private static final int HINT_COLOR = 0xFF7A7A7A;
+    private static final int SCROLL_BAR_COLOR = 0xFF555555;
+    private static final int SCROLL_THUMB_COLOR = 0xFFBBBBBB;
 
     private static final int ROW_HEIGHT = 10;
     private static final int HEADER_HEIGHT = 14;
@@ -36,6 +38,7 @@ public class AttributePanelScreen extends Screen {
     private final List<Entry> vanilla = new ArrayList<>();
     private final List<Entry> modded = new ArrayList<>();
     private double scroll;
+    private double maxScroll;
 
     public AttributePanelScreen() {
         super(Component.translatable("screen.carrotlegacy.attributes"));
@@ -64,6 +67,10 @@ public class AttributePanelScreen extends Screen {
             String value = formatValue(id, player.getAttributeValue(attribute));
             (isVanilla ? vanilla : modded).add(new Entry(name, value));
         }
+
+        maxScroll = Math.max(0, contentHeight() - visibleHeight());
+        CarrotLegacy.LOGGER.info("[carrotlegacy] attribute panel init: vanilla={} modded={} contentHeight={} visibleHeight={} maxScroll={}",
+                vanilla.size(), modded.size(), contentHeight(), visibleHeight(), maxScroll);
     }
 
     /** 减免类显示成百分比，倍率类显示成倍率，普通数值保留两位小数 */
@@ -101,6 +108,8 @@ public class AttributePanelScreen extends Screen {
         drawColumn(graphics, modded, rightX, columnWidth, "screen.carrotlegacy.mod");
         graphics.disableScissor();
 
+        drawScrollBar(graphics);
+
         String hint = Component.translatable("screen.carrotlegacy.hint").getString();
         graphics.drawCenteredString(this.font, hint, this.width / 2, this.height - 10, HINT_COLOR);
     }
@@ -116,10 +125,26 @@ public class AttributePanelScreen extends Screen {
         }
     }
 
+    private void drawScrollBar(GuiGraphics graphics) {
+        if (maxScroll <= 0) return;
+        int barX = this.width - 6;
+        int barTop = TOP;
+        int barBottom = this.height - BOTTOM_RESERVE;
+        int barHeight = barBottom - barTop;
+        graphics.fill(barX, barTop, barX + 2, barBottom, SCROLL_BAR_COLOR);
+
+        double ratio = scroll / maxScroll;
+        int thumbHeight = Math.max(16, (int) ((double) barHeight * barHeight / contentHeight()));
+        int thumbTop = barTop + (int) ((barHeight - thumbHeight) * ratio);
+        graphics.fill(barX, thumbTop, barX + 2, thumbTop + thumbHeight, SCROLL_THUMB_COLOR);
+    }
+
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
-        int max = Math.max(0, contentHeight() - visibleHeight());
-        scroll = Mth.clamp(scroll - delta * ROW_HEIGHT * 2.0D, 0, max);
+        maxScroll = Math.max(0, contentHeight() - visibleHeight());
+        double prev = scroll;
+        scroll = Mth.clamp(scroll - delta * ROW_HEIGHT * 2.0D, 0, maxScroll);
+        CarrotLegacy.LOGGER.info("[carrotlegacy] panel scroll: delta={} prev={} -> {} max={}", delta, prev, scroll, maxScroll);
         return true;
     }
 

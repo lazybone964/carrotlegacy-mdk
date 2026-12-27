@@ -137,6 +137,24 @@ public class L2hostilityCompat {
         staticCarrot("soul_burner_carrot", false,
                 new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 1200, 0));
 
+        // ===== 恶意词条（负面目标增伤主题，各带一项主题属性与临时 buff）=====
+        staticCarrot("gravity_carrot", false,
+                new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.HEALTH_BOOST, 200, 2));
+        staticCarrot("blindness_carrot", false,
+                new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 160, 0));
+        staticCarrot("weakness_carrot", false,
+                new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST, 160, 0));
+        staticCarrot("levitation_carrot", false,
+                new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.JUMP, 200, 1));
+        staticCarrot("moonwalk_carrot", false,
+                new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 160, 1));
+        staticCarrot("nausea_carrot", false,
+                new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 160, 0));
+        staticCarrot("poison_carrot", false,
+                new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 160, 0));
+        staticCarrot("slowness_carrot", false,
+                new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 160, 0));
+
         // 不死：每次吃都给一个不死图腾，属性只在首次生效
         UNDYING_CARROT = register("undying_carrot", () -> new UndyingCarrotItem(
                 new Item.Properties().food(ModFoods.CARROT_FOOD).rarity(Rarity.COMMON),

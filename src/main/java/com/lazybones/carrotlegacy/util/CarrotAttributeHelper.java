@@ -8,6 +8,7 @@ import com.lazybones.carrotlegacy.compat.aquaculture2.Aquaculture2Compat;
 import com.lazybones.carrotlegacy.compat.bomd.BossesOfMassDestructionCompat;
 import com.lazybones.carrotlegacy.compat.celestialcore.CelestialCoreCompat;
 import com.lazybones.carrotlegacy.compat.eeeabsmobs.EeeabsMobsCompat;
+import com.lazybones.carrotlegacy.compat.goety.GoetyCompat;
 import com.lazybones.carrotlegacy.compat.l2complements.L2complementsCompat;
 import com.lazybones.carrotlegacy.compat.l2hostility.L2hostilityCompat;
 import com.lazybones.carrotlegacy.compat.legendarymonsters.LegendaryMonstersCompat;
@@ -98,6 +99,14 @@ public class CarrotAttributeHelper {
     public static final UUID UUID_L2H_UNDYING = UUID.fromString("c0000001-0000-0000-0000-000000000018");
     public static final UUID UUID_L2H_CURSED = UUID.fromString("c0000001-0000-0000-0000-000000000019");
     public static final UUID UUID_L2H_SOUL_BURNER = UUID.fromString("c0000001-0000-0000-0000-00000000001a");
+    public static final UUID UUID_L2H_GRAVITY = UUID.fromString("c0000001-0000-0000-0000-00000000001b");
+    public static final UUID UUID_L2H_BLINDNESS = UUID.fromString("c0000001-0000-0000-0000-00000000001c");
+    public static final UUID UUID_L2H_WEAKNESS = UUID.fromString("c0000001-0000-0000-0000-00000000001d");
+    public static final UUID UUID_L2H_LEVITATION = UUID.fromString("c0000001-0000-0000-0000-00000000001e");
+    public static final UUID UUID_L2H_MOONWALK = UUID.fromString("c0000001-0000-0000-0000-00000000001f");
+    public static final UUID UUID_L2H_NAUSEA = UUID.fromString("c0000001-0000-0000-0000-000000000020");
+    public static final UUID UUID_L2H_POISON = UUID.fromString("c0000001-0000-0000-0000-000000000021");
+    public static final UUID UUID_L2H_SLOWNESS = UUID.fromString("c0000001-0000-0000-0000-000000000022");
 
     private static Map<String, CarrotBonusEntry> createCarrotBonusMap() {
         // 使用LinkedHashMap保持定义顺序，生成的配置文件按胡萝卜顺序排列，便于查阅
@@ -1692,6 +1701,55 @@ public class CarrotAttributeHelper {
         map.put("ate_l2hostility_soul_burner_carrot", new CarrotBonusEntry()
                 .addBonus(ModAttributes.GENERIC_BURNING_TARGET_DAMAGE_PERCENT.get(),
                         CarrotConfig.mod(UUID_L2H_SOUL_BURNER, "l2h_soul_burner_damage", 0.20D, AttributeModifier.Operation.MULTIPLY_BASE)));
+
+        // ===== 恶意词条：负面目标增伤主题，各带一项主题属性 =====
+        map.put("ate_l2hostility_gravity_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_DEBUFFED_TARGET_DAMAGE_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_GRAVITY, "l2h_gravity_debuff_damage", 0.10D, AttributeModifier.Operation.MULTIPLY_BASE))
+                .addBonus(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE,
+                        CarrotConfig.mod(UUID_L2H_GRAVITY, "l2h_gravity_knock_resist", 0.10D, AttributeModifier.Operation.MULTIPLY_BASE)));
+
+        map.put("ate_l2hostility_blindness_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_DEBUFFED_TARGET_DAMAGE_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_BLINDNESS, "l2h_blindness_debuff_damage", 0.10D, AttributeModifier.Operation.MULTIPLY_BASE))
+                .addBonus(ModAttributes.GENERIC_TOUGHNESS_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_BLINDNESS, "l2h_blindness_toughness", 0.10D, AttributeModifier.Operation.MULTIPLY_BASE)));
+
+        map.put("ate_l2hostility_weakness_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_DEBUFFED_TARGET_DAMAGE_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_WEAKNESS, "l2h_weakness_debuff_damage", 0.10D, AttributeModifier.Operation.MULTIPLY_BASE))
+                .addBonus(ModAttributes.GENERIC_ALL_DAMAGE.get(),
+                        CarrotConfig.mod(UUID_L2H_WEAKNESS, "l2h_weakness_alldamage", 0.08D, AttributeModifier.Operation.MULTIPLY_BASE)));
+
+        map.put("ate_l2hostility_levitation_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_DEBUFFED_TARGET_DAMAGE_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_LEVITATION, "l2h_levitation_debuff_damage", 0.10D, AttributeModifier.Operation.MULTIPLY_BASE))
+                .addBonus(ModAttributes.GENERIC_ELYTRA_SPEED_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_LEVITATION, "l2h_levitation_elytra", 0.10D, AttributeModifier.Operation.MULTIPLY_BASE)));
+
+        map.put("ate_l2hostility_moonwalk_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_DEBUFFED_TARGET_DAMAGE_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_MOONWALK, "l2h_moonwalk_debuff_damage", 0.10D, AttributeModifier.Operation.MULTIPLY_BASE))
+                .addBonus(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED,
+                        CarrotConfig.mod(UUID_L2H_MOONWALK, "l2h_moonwalk_speed", 0.03D, AttributeModifier.Operation.MULTIPLY_BASE)));
+
+        map.put("ate_l2hostility_nausea_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_DEBUFFED_TARGET_DAMAGE_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_NAUSEA, "l2h_nausea_debuff_damage", 0.10D, AttributeModifier.Operation.MULTIPLY_BASE))
+                .addBonus(ModAttributes.GENERIC_LIFESTEAL_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_NAUSEA, "l2h_nausea_lifesteal", 0.06D, AttributeModifier.Operation.ADDITION)));
+
+        map.put("ate_l2hostility_poison_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_DEBUFFED_TARGET_DAMAGE_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_POISON, "l2h_poison_debuff_damage", 0.10D, AttributeModifier.Operation.MULTIPLY_BASE))
+                .addBonus(ModAttributes.GENERIC_REGENERATION_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_POISON, "l2h_poison_regen", 0.10D, AttributeModifier.Operation.MULTIPLY_BASE)));
+
+        map.put("ate_l2hostility_slowness_carrot", new CarrotBonusEntry()
+                .addBonus(ModAttributes.GENERIC_DEBUFFED_TARGET_DAMAGE_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_SLOWNESS, "l2h_slowness_debuff_damage", 0.10D, AttributeModifier.Operation.MULTIPLY_BASE))
+                .addBonus(ModAttributes.GENERIC_ARMOR_PERCENT.get(),
+                        CarrotConfig.mod(UUID_L2H_SLOWNESS, "l2h_slowness_armor", 0.08D, AttributeModifier.Operation.MULTIPLY_BASE)));
         // ====================== 莱特兰-恶意 联动胡萝卜 结束 ======================
 
         return map;
@@ -1711,6 +1769,8 @@ public class CarrotAttributeHelper {
         refreshSlowStacks(player);
         // 动态数值胡萝卜（生长/诸神黄昏/复印）不在静态表里，单独从玩家数据恢复
         L2hostilityCompat.reapplyDynamic(player);
+        // 诡厄巫法联动：属性按已吃标记重新挂载
+        GoetyCompat.reapply(player);
     }
 
     // ======================= 特殊上限胡萝卜（每根都生效，可无限叠加） =======================
@@ -1959,6 +2019,11 @@ public class CarrotAttributeHelper {
     public static void markAteCarrot(Player player, String nbtKey) {
         PlayerCarrotData.markAteCarrot(player, nbtKey);
         reloadAllCarrotBonuses(player);
+    }
+
+    /** 食用完成即时联动回调（如 goety 灵魂能量回复），由胡萝卜物品 finishUsingItem 调用。 */
+    public static void onConsumeCarrot(Player player, String nbtKey) {
+        GoetyCompat.consumeCarrot(player, nbtKey);
     }
 
     public static class CarrotBonusEntry {

@@ -1,0 +1,660 @@
+{
+  "mappings": {
+    "com/lazybones/carrotlegacy/mixin/goety/MagicBoltMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/MagicBolt;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/SoulBoltMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/SoulBolt;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/NecroBoltMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/NecroBolt;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/HellBoltMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/HellBolt;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/WitherBoltMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/WitherBolt;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/PoisonBoltMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/PoisonBolt;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/ModFireballMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/ModFireball;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/ModWitherSkullMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/ModWitherSkull;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/CorruptedBeamMixin": {
+      "damageEntities": "Lcom/Polarice3/Goety/common/entities/projectiles/CorruptedBeam;damageEntities(Ljava/util/Set;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/SpellLightningBoltMixin": {
+      "tick": "Lcom/Polarice3/Goety/common/entities/projectiles/SpellLightningBolt;m_8119_()V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/ElectroOrbMixin": {
+      "m_6532_": "Lcom/Polarice3/Goety/common/entities/projectiles/ElectroOrb;m_6532_(Lnet/minecraft/world/phys/HitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/SurgingOrbMixin": {
+      "m_6532_": "Lcom/Polarice3/Goety/common/entities/projectiles/SurgingOrb;m_6532_(Lnet/minecraft/world/phys/HitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/CorruptedBeamSpellDiagMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/CorruptedBeamSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/MonsoonCloudMixin": {
+      "hurtEntities": "Lcom/Polarice3/Goety/common/entities/projectiles/MonsoonCloud;hurtEntities(Lnet/minecraft/world/entity/LivingEntity;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/MagicLightningTrapMixin": {
+      "damageEntities": "Lcom/Polarice3/Goety/common/entities/util/MagicLightningTrap;damageEntities()V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/BoltingDashTaskMixin": {
+      "tickTask": "Lcom/Polarice3/Goety/common/magic/spells/storm/BoltingSpell$BoltingDashTask;tickTask()V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+      "Lnet/minecraft/world/level/Level;getEntity(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;": "Lnet/minecraft/world/level/Level;m_8791_(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/ShockingSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/storm/ShockingSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/ThunderboltSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/storm/ThunderboltSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/ChargeSpellMixin": {
+      "touchResult": "Lcom/Polarice3/Goety/common/magic/spells/storm/ChargeSpell;touchResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "chainCharge": "Lcom/Polarice3/Goety/common/magic/spells/storm/ChargeSpell;chainCharge(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;D)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/IceSpikeMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/IceSpike;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/IceSpearMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/IceSpear;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/HailCloudMixin": {
+      "hurtEntities": "Lcom/Polarice3/Goety/common/entities/projectiles/HailCloud;hurtEntities(Lnet/minecraft/world/entity/LivingEntity;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/IceChunkMixin": {
+      "damageTargets": "Lcom/Polarice3/Goety/common/entities/projectiles/IceChunk;damageTargets(Lnet/minecraft/world/entity/LivingEntity;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/IceStormMixin": {
+      "tick": "Lcom/Polarice3/Goety/common/entities/projectiles/IceStorm;m_8119_()V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/FrostBreathSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/frost/FrostBreathSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/SpellExplosionMixin": {
+      "explodeHurt": "Lcom/Polarice3/Goety/utils/SpellExplosion;explodeHurt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;DDDDF)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+      "Lnet/minecraft/world/damagesource/DamageSource;getEntity()Lnet/minecraft/world/entity/Entity;": "Lnet/minecraft/world/damagesource/DamageSource;m_7639_():Lnet/minecraft/world/entity/Entity;"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/FrostNovaSpellExplosionMixin": {
+      "explodeHurt": "Lcom/Polarice3/Goety/common/magic/spells/frost/FrostNovaSpell$1;explodeHurt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;DDDDF)V"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/HellBlastMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/HellBlast;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/LavaballMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/Lavaball;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/FireBreathSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/nether/FireBreathSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/RazorWindMixin": {
+      "damageEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/RazorWind;damageEntity(Lnet/minecraft/world/entity/Entity;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/VoidSlashMixin": {
+      "damageEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/VoidSlash;damageEntity(Lnet/minecraft/world/entity/Entity;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/CycloneMixin": {
+      "hurtMobs": "Lcom/Polarice3/Goety/common/entities/projectiles/Cyclone;hurtMobs(Lnet/minecraft/world/entity/LivingEntity;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/FireTornadoMixin": {
+      "hurtMobs": "Lcom/Polarice3/Goety/common/entities/projectiles/FireTornado;hurtMobs(Lnet/minecraft/world/entity/LivingEntity;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/PoisonQuillMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/PoisonQuill;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/BlossomBallMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/BlossomBall;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/BlossomThornMixin": {
+      "dealDamageTo": "Lcom/Polarice3/Goety/common/entities/projectiles/BlossomThorn;dealDamageTo(Lnet/minecraft/world/entity/LivingEntity;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/EarthFistMixin": {
+      "dealDamageTo": "Lcom/Polarice3/Goety/common/entities/projectiles/EarthFist;dealDamageTo(Lnet/minecraft/world/entity/LivingEntity;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/ScatterMineMixin": {
+      "explodeDamage": "Lcom/Polarice3/Goety/common/entities/projectiles/ScatterMine;explodeDamage(Lnet/minecraft/world/entity/LivingEntity;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/SmackStoneMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/SmackStone;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/BioMineMixin": {
+      "explodeDamage": "Lcom/Polarice3/Goety/common/entities/projectiles/BioMine;explodeDamage(Lnet/minecraft/world/entity/LivingEntity;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/BouncyBubbleMixin": {
+      "m_6532_": "Lcom/Polarice3/Goety/common/entities/projectiles/BouncyBubble;m_6532_(Lnet/minecraft/world/phys/HitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/SteamMissileMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/SteamMissile;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/TidalSurgeMixin": {
+      "attackEntities": "Lcom/Polarice3/Goety/common/entities/projectiles/TidalSurge;attackEntities(F)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/PrismaBeamSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/abyss/PrismaBeamSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/WaterJetSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/abyss/WaterJetSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/VoidShockMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/VoidShock;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/VoidShockBombMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/VoidShockBomb;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/VoidRiftMixin": {
+      "tick": "Lcom/Polarice3/Goety/common/entities/util/VoidRift;m_8119_()V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/LeechingSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/necromancy/LeechingSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/KillingSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/necromancy/KillingSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/IceBouquetMixin": {
+      "dealDamageTo": "Lcom/Polarice3/Goety/common/entities/projectiles/IceBouquet;dealDamageTo(Lnet/minecraft/world/entity/LivingEntity;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/SpikeMixin": {
+      "dealDamageTo": "Lcom/Polarice3/Goety/common/entities/projectiles/Spike;dealDamageTo(Lnet/minecraft/world/entity/LivingEntity;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/FangsMixin": {
+      "dealDamageTo": "Lcom/Polarice3/Goety/common/entities/projectiles/Fangs;dealDamageTo(Lnet/minecraft/world/entity/LivingEntity;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/MasterFangsMixin": {
+      "dealDamageTo": "Lcom/Polarice3/Goety/common/entities/projectiles/MasterFangs;dealDamageTo(Lnet/minecraft/world/entity/LivingEntity;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/ViciousToothMixin": {
+      "damageTargets": "Lcom/Polarice3/Goety/common/entities/projectiles/ViciousTooth;damageTargets(Lnet/minecraft/world/entity/LivingEntity;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/SwordProjectileMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/SwordProjectile;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/SonicBoomSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/SonicBoomSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/TelekinesisSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/TelekinesisSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/ArrowRainSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/ArrowRainSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "Lcom/Polarice3/Goety/common/entities/projectiles/RainArrow;setBaseDamage(D)V": "Lcom/Polarice3/Goety/common/entities/projectiles/RainArrow;m_36781_(D)V"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/GulfTentacleMixin": {
+      "damageEntities": "Lcom/Polarice3/Goety/common/entities/neutral/GulfTentacle;damageEntities(Ljava/util/Set;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/UpdraftBlastMixin": {
+      "tick": "Lcom/Polarice3/Goety/common/entities/util/UpdraftBlast;m_8119_()V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/FirePillarMixin": {
+      "tick": "Lcom/Polarice3/Goety/common/entities/util/FirePillar;m_8119_()V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/ViciousPikeMixin": {
+      "dealDamageTo": "Lcom/Polarice3/Goety/common/entities/projectiles/ViciousPike;dealDamageTo(Lnet/minecraft/world/entity/LivingEntity;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/WeakeningSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/WeakeningSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/IronHideSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/IronHideSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/BulwarkSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/BulwarkSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "Lcom/Polarice3/Goety/utils/MiscCapHelper;setShields(Lnet/minecraft/world/entity/LivingEntity;I)V": "Lcom/Polarice3/Goety/utils/MiscCapHelper;setShields(Lnet/minecraft/world/entity/LivingEntity;I)V"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/SoulHealSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/SoulHealSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "lambda$SpellResult$1": "Lcom/Polarice3/Goety/common/magic/spells/SoulHealSpell;lambda$SpellResult$1(FLnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;heal(F)V": "Lnet/minecraft/world/entity/LivingEntity;m_5634_(F)V"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/LaunchSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/wind/LaunchSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;setDeltaMovement(DDD)V": "Lnet/minecraft/world/entity/LivingEntity;m_20334_(DDD)V"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/FlyingSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/wind/FlyingSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;setDeltaMovement(DDD)V": "Lnet/minecraft/world/entity/LivingEntity;m_20334_(DDD)V"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/WindBlastSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/wind/WindBlastSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "Lcom/Polarice3/Goety/utils/MobUtil;knockBack(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;DDD)V": "Lcom/Polarice3/Goety/utils/MobUtil;knockBack(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;DDD)V"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/WhirlwindSpellMixin": {
+      "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/wind/WhirlwindSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+      "Lcom/Polarice3/Goety/utils/MobUtil;forcePush(Lnet/minecraft/world/entity/Entity;DDD)V": "Lcom/Polarice3/Goety/utils/MobUtil;forcePush(Lnet/minecraft/world/entity/Entity;DDD)V",
+      "Lcom/Polarice3/Goety/utils/MobUtil;push(Lnet/minecraft/world/entity/Entity;DDD)V": "Lcom/Polarice3/Goety/utils/MobUtil;push(Lnet/minecraft/world/entity/Entity;DDD)V"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/OwnedServantMixin": {
+      "doHurtTarget": "Lcom/Polarice3/Goety/common/entities/neutral/Owned;doHurtTarget(FLnet/minecraft/world/entity/Entity;)Z",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/SummonedServantMixin": {
+      "doHurtTarget": "Lcom/Polarice3/Goety/common/entities/ally/Summoned;doHurtTarget(FLnet/minecraft/world/entity/Entity;)Z",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/ReaperServantGoalMixin": {
+      "attackMobs": "Lcom/Polarice3/Goety/common/entities/neutral/AbstractReaper$MeleeGoal;attackMobs(Lnet/minecraft/world/entity/LivingEntity;Lcom/Polarice3/Goety/common/entities/neutral/AbstractReaper;)V",
+      "reaper": "Lcom/Polarice3/Goety/common/entities/neutral/AbstractReaper;reaper",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/SlimeServantDealDamageMixin": {
+      "dealDamage": "Lcom/Polarice3/Goety/common/entities/ally/SlimeServant;dealDamage(Lnet/minecraft/world/entity/LivingEntity;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/GuardianAttackGoalMixin": {
+      "tickTask": "Lcom/Polarice3/Goety/common/entities/ally/GuardianServant$GuardianAttackGoal;m_8037_()V",
+      "guardian": "Lcom/Polarice3/Goety/common/entities/ally/GuardianServant;guardian",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/EnderGooMixin": {
+      "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/EnderGoo;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/GhostArrowMixin": {
+      "onHitEntity": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/AcidPoolMixin": {
+      "poolTick": "Lcom/Polarice3/Goety/common/entities/projectiles/AcidPool;poolTick()V",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "com/lazybones/carrotlegacy/mixin/goety/SpriteMobMixin": {
+      "tick": "Lcom/Polarice3/Goety/common/entities/ally/SpriteMob;m_8119_()V"
+    }
+  },
+  "data": {
+    "searge": {
+      "com/lazybones/carrotlegacy/mixin/goety/MagicBoltMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/MagicBolt;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/SoulBoltMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/SoulBolt;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/NecroBoltMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/NecroBolt;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/HellBoltMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/HellBolt;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/WitherBoltMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/WitherBolt;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/PoisonBoltMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/PoisonBolt;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/ModFireballMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/ModFireball;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/ModWitherSkullMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/ModWitherSkull;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/CorruptedBeamMixin": {
+        "damageEntities": "Lcom/Polarice3/Goety/common/entities/projectiles/CorruptedBeam;damageEntities(Ljava/util/Set;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/SpellLightningBoltMixin": {
+        "tick": "Lcom/Polarice3/Goety/common/entities/projectiles/SpellLightningBolt;m_8119_()V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/ElectroOrbMixin": {
+        "m_6532_": "Lcom/Polarice3/Goety/common/entities/projectiles/ElectroOrb;m_6532_(Lnet/minecraft/world/phys/HitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/SurgingOrbMixin": {
+        "m_6532_": "Lcom/Polarice3/Goety/common/entities/projectiles/SurgingOrb;m_6532_(Lnet/minecraft/world/phys/HitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/CorruptedBeamSpellDiagMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/CorruptedBeamSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/MonsoonCloudMixin": {
+        "hurtEntities": "Lcom/Polarice3/Goety/common/entities/projectiles/MonsoonCloud;hurtEntities(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/MagicLightningTrapMixin": {
+        "damageEntities": "Lcom/Polarice3/Goety/common/entities/util/MagicLightningTrap;damageEntities()V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/BoltingDashTaskMixin": {
+        "tickTask": "Lcom/Polarice3/Goety/common/magic/spells/storm/BoltingSpell$BoltingDashTask;tickTask()V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+        "Lnet/minecraft/world/level/Level;getEntity(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;": "Lnet/minecraft/world/level/Level;m_8791_(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/ShockingSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/storm/ShockingSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/ThunderboltSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/storm/ThunderboltSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/ChargeSpellMixin": {
+        "touchResult": "Lcom/Polarice3/Goety/common/magic/spells/storm/ChargeSpell;touchResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "chainCharge": "Lcom/Polarice3/Goety/common/magic/spells/storm/ChargeSpell;chainCharge(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;D)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/IceSpikeMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/IceSpike;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/IceSpearMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/IceSpear;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/HailCloudMixin": {
+        "hurtEntities": "Lcom/Polarice3/Goety/common/entities/projectiles/HailCloud;hurtEntities(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/IceChunkMixin": {
+        "damageTargets": "Lcom/Polarice3/Goety/common/entities/projectiles/IceChunk;damageTargets(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/IceStormMixin": {
+        "tick": "Lcom/Polarice3/Goety/common/entities/projectiles/IceStorm;m_8119_()V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/FrostBreathSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/frost/FrostBreathSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/SpellExplosionMixin": {
+        "explodeHurt": "Lcom/Polarice3/Goety/utils/SpellExplosion;explodeHurt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;DDDDF)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+        "Lnet/minecraft/world/damagesource/DamageSource;getEntity()Lnet/minecraft/world/entity/Entity;": "Lnet/minecraft/world/damagesource/DamageSource;m_7639_():Lnet/minecraft/world/entity/Entity;"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/FrostNovaSpellExplosionMixin": {
+        "explodeHurt": "Lcom/Polarice3/Goety/common/magic/spells/frost/FrostNovaSpell$1;explodeHurt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;DDDDF)V"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/HellBlastMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/HellBlast;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/LavaballMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/Lavaball;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/FireBreathSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/nether/FireBreathSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/RazorWindMixin": {
+        "damageEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/RazorWind;damageEntity(Lnet/minecraft/world/entity/Entity;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/VoidSlashMixin": {
+        "damageEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/VoidSlash;damageEntity(Lnet/minecraft/world/entity/Entity;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/CycloneMixin": {
+        "hurtMobs": "Lcom/Polarice3/Goety/common/entities/projectiles/Cyclone;hurtMobs(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/FireTornadoMixin": {
+        "hurtMobs": "Lcom/Polarice3/Goety/common/entities/projectiles/FireTornado;hurtMobs(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/PoisonQuillMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/PoisonQuill;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/BlossomBallMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/BlossomBall;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/BlossomThornMixin": {
+        "dealDamageTo": "Lcom/Polarice3/Goety/common/entities/projectiles/BlossomThorn;dealDamageTo(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/EarthFistMixin": {
+        "dealDamageTo": "Lcom/Polarice3/Goety/common/entities/projectiles/EarthFist;dealDamageTo(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/ScatterMineMixin": {
+        "explodeDamage": "Lcom/Polarice3/Goety/common/entities/projectiles/ScatterMine;explodeDamage(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/SmackStoneMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/SmackStone;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/BioMineMixin": {
+        "explodeDamage": "Lcom/Polarice3/Goety/common/entities/projectiles/BioMine;explodeDamage(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/BouncyBubbleMixin": {
+        "m_6532_": "Lcom/Polarice3/Goety/common/entities/projectiles/BouncyBubble;m_6532_(Lnet/minecraft/world/phys/HitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/SteamMissileMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/SteamMissile;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/TidalSurgeMixin": {
+        "attackEntities": "Lcom/Polarice3/Goety/common/entities/projectiles/TidalSurge;attackEntities(F)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/PrismaBeamSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/abyss/PrismaBeamSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/WaterJetSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/abyss/WaterJetSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/VoidShockMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/VoidShock;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/VoidShockBombMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/VoidShockBomb;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/VoidRiftMixin": {
+        "tick": "Lcom/Polarice3/Goety/common/entities/util/VoidRift;m_8119_()V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/LeechingSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/necromancy/LeechingSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/KillingSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/necromancy/KillingSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/IceBouquetMixin": {
+        "dealDamageTo": "Lcom/Polarice3/Goety/common/entities/projectiles/IceBouquet;dealDamageTo(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/SpikeMixin": {
+        "dealDamageTo": "Lcom/Polarice3/Goety/common/entities/projectiles/Spike;dealDamageTo(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/FangsMixin": {
+        "dealDamageTo": "Lcom/Polarice3/Goety/common/entities/projectiles/Fangs;dealDamageTo(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/MasterFangsMixin": {
+        "dealDamageTo": "Lcom/Polarice3/Goety/common/entities/projectiles/MasterFangs;dealDamageTo(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/ViciousToothMixin": {
+        "damageTargets": "Lcom/Polarice3/Goety/common/entities/projectiles/ViciousTooth;damageTargets(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/SwordProjectileMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/SwordProjectile;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/SonicBoomSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/SonicBoomSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/TelekinesisSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/TelekinesisSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/ArrowRainSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/ArrowRainSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "Lcom/Polarice3/Goety/common/entities/projectiles/RainArrow;setBaseDamage(D)V": "Lcom/Polarice3/Goety/common/entities/projectiles/RainArrow;m_36781_(D)V"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/GulfTentacleMixin": {
+        "damageEntities": "Lcom/Polarice3/Goety/common/entities/neutral/GulfTentacle;damageEntities(Ljava/util/Set;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/UpdraftBlastMixin": {
+        "tick": "Lcom/Polarice3/Goety/common/entities/util/UpdraftBlast;m_8119_()V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/FirePillarMixin": {
+        "tick": "Lcom/Polarice3/Goety/common/entities/util/FirePillar;m_8119_()V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/ViciousPikeMixin": {
+        "dealDamageTo": "Lcom/Polarice3/Goety/common/entities/projectiles/ViciousPike;dealDamageTo(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/WeakeningSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/WeakeningSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/IronHideSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/IronHideSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/BulwarkSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/BulwarkSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "Lcom/Polarice3/Goety/utils/MiscCapHelper;setShields(Lnet/minecraft/world/entity/LivingEntity;I)V": "Lcom/Polarice3/Goety/utils/MiscCapHelper;setShields(Lnet/minecraft/world/entity/LivingEntity;I)V"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/SoulHealSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/SoulHealSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "lambda$SpellResult$1": "Lcom/Polarice3/Goety/common/magic/spells/SoulHealSpell;lambda$SpellResult$1(FLnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;heal(F)V": "Lnet/minecraft/world/entity/LivingEntity;m_5634_(F)V"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/LaunchSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/wind/LaunchSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;setDeltaMovement(DDD)V": "Lnet/minecraft/world/entity/LivingEntity;m_20334_(DDD)V"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/FlyingSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/wind/FlyingSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;setDeltaMovement(DDD)V": "Lnet/minecraft/world/entity/LivingEntity;m_20334_(DDD)V"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/WindBlastSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/wind/WindBlastSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "Lcom/Polarice3/Goety/utils/MobUtil;knockBack(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;DDD)V": "Lcom/Polarice3/Goety/utils/MobUtil;knockBack(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;DDD)V"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/WhirlwindSpellMixin": {
+        "SpellResult": "Lcom/Polarice3/Goety/common/magic/spells/wind/WhirlwindSpell;SpellResult(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lcom/Polarice3/Goety/common/magic/SpellStat;)V",
+        "Lcom/Polarice3/Goety/utils/MobUtil;forcePush(Lnet/minecraft/world/entity/Entity;DDD)V": "Lcom/Polarice3/Goety/utils/MobUtil;forcePush(Lnet/minecraft/world/entity/Entity;DDD)V",
+        "Lcom/Polarice3/Goety/utils/MobUtil;push(Lnet/minecraft/world/entity/Entity;DDD)V": "Lcom/Polarice3/Goety/utils/MobUtil;push(Lnet/minecraft/world/entity/Entity;DDD)V"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/OwnedServantMixin": {
+        "doHurtTarget": "Lcom/Polarice3/Goety/common/entities/neutral/Owned;doHurtTarget(FLnet/minecraft/world/entity/Entity;)Z",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/SummonedServantMixin": {
+        "doHurtTarget": "Lcom/Polarice3/Goety/common/entities/ally/Summoned;doHurtTarget(FLnet/minecraft/world/entity/Entity;)Z",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/ReaperServantGoalMixin": {
+        "attackMobs": "Lcom/Polarice3/Goety/common/entities/neutral/AbstractReaper$MeleeGoal;attackMobs(Lnet/minecraft/world/entity/LivingEntity;Lcom/Polarice3/Goety/common/entities/neutral/AbstractReaper;)V",
+        "reaper": "Lcom/Polarice3/Goety/common/entities/neutral/AbstractReaper;reaper",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/SlimeServantDealDamageMixin": {
+        "dealDamage": "Lcom/Polarice3/Goety/common/entities/ally/SlimeServant;dealDamage(Lnet/minecraft/world/entity/LivingEntity;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/GuardianAttackGoalMixin": {
+        "tickTask": "Lcom/Polarice3/Goety/common/entities/ally/GuardianServant$GuardianAttackGoal;m_8037_()V",
+        "guardian": "Lcom/Polarice3/Goety/common/entities/ally/GuardianServant;guardian",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/EnderGooMixin": {
+        "onHitEntity": "Lcom/Polarice3/Goety/common/entities/projectiles/EnderGoo;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/GhostArrowMixin": {
+        "onHitEntity": "Lnet/minecraft/world/entity/projectile/AbstractArrow;m_5790_(Lnet/minecraft/world/phys/EntityHitResult;)V",
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/AcidPoolMixin": {
+        "poolTick": "Lcom/Polarice3/Goety/common/entities/projectiles/AcidPool;poolTick()V",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "com/lazybones/carrotlegacy/mixin/goety/SpriteMobMixin": {
+        "tick": "Lcom/Polarice3/Goety/common/entities/ally/SpriteMob;m_8119_()V"
+      }
+    }
+  }
+}
